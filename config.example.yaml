@@ -1,0 +1,129 @@
+# Personal AI configuration example.
+# Copy this file to config.yaml (ignored by Git) and edit it.
+# Secrets never go here. Each secret is named by an environment variable (*_env).
+
+timezone: America/New_York
+
+# Every tool that writes runs in dry-run mode unless you pass --live.
+# Set this to false only after you have checked the dry-run output.
+dry_run_by_default: true
+
+# The AI runner used by scheduled workflows. "{prompt}" is replaced at run time.
+runner:
+  default: claude
+  commands:
+    claude: ["claude", "-p", "{prompt}"]
+    codex: ["codex", "exec", "{prompt}"]
+
+# Run times stay empty until you choose a runner and a scheduler.
+# Use 24-hour "HH:MM" in the timezone above.
+schedule:
+  cleaner: {cadence: nightly, time: null}
+  recruiter: {cadence: weekdays, time: null}
+  registrar: {cadence: daily, time: null}
+  advisor: {cadence: sunday, time: null}
+  librarian: {cadence: sunday, time: null}
+
+notion:
+  token_env: NOTION_TOKEN
+  databases:
+    books:
+      id_env: NOTION_BOOKS_DB
+      fields:
+        title: {name: Name, type: title}
+        author: {name: Author, type: rich_text}
+        cover: {name: Cover, type: page_cover}
+        genre: {name: Genre, type: select}
+        pages: {name: Pages, type: number}
+        published: {name: Published, type: date}
+        status: {name: Status, type: status}
+        progress: {name: Progress, type: number}
+        notes: {name: Notes, type: rich_text, user_authored: true}
+    media:
+      id_env: NOTION_MEDIA_DB
+      fields:
+        title: {name: Name, type: title}
+        kind: {name: Type, type: select}         # Movie, Show
+        cover: {name: Cover, type: page_cover}
+        year: {name: Year, type: number}
+        creator: {name: Creator, type: rich_text}
+        notes: {name: Notes, type: rich_text, user_authored: true}
+    resources:
+      id_env: NOTION_RESOURCES_DB
+      fields:
+        title: {name: Name, type: title}
+        link: {name: Link, type: url}
+        kind: {name: Type, type: select}
+        summary: {name: Summary, type: rich_text}
+        notes: {name: Notes, type: rich_text, user_authored: true}
+    applications:
+      id_env: NOTION_APPLICATIONS_DB
+      # Same official link, or same organization and role, means the same opportunity.
+      dedupe_on: [[link], [organization, role]]
+      fields:
+        role: {name: Name, type: title}
+        organization: {name: Organization, type: rich_text}
+        kind: {name: Type, type: select}         # Job, Internship, Lab, Research, Fellowship
+        status: {name: Status, type: status}     # Prospect, Apply, Review, Skip, Applying, Applied, Blocked
+        link: {name: Official Link, type: url}
+        location: {name: Location, type: rich_text}
+        deadline: {name: Deadline, type: date}
+        eligibility: {name: Eligibility, type: rich_text}
+        instructions: {name: Application Instructions, type: rich_text}
+        history: {name: History, type: rich_text, append_only: true}
+        notes: {name: Notes, type: rich_text, user_authored: true}
+    assignments:
+      id_env: NOTION_ASSIGNMENTS_DB
+      dedupe_on: [[canvas_id], [course, title]]
+      fields:
+        title: {name: Name, type: title}
+        course: {name: Course, type: select}
+        due: {name: Due, type: date}
+        instructions: {name: Instructions, type: rich_text}
+        canvas_id: {name: Canvas ID, type: rich_text}
+        canvas_link: {name: Canvas Link, type: url}
+        canvas_status: {name: Canvas Status, type: select}   # Active, Cancelled
+        # Planning fields belong to Kyra. Registrar never writes them.
+        status: {name: Status, type: status, user_authored: true}
+        planned: {name: Planned, type: date, user_authored: true}
+        priority: {name: Priority, type: select, user_authored: true}
+    memories:
+      id_env: NOTION_MEMORIES_DB
+      dedupe_on: [[name]]
+      fields:
+        name: {name: Name, type: title}
+        date: {name: Date, type: date}
+        type: {name: Type, type: select}
+        group: {name: Group, type: rich_text}
+        summary: {name: Summary, type: rich_text}
+        why: {name: Why It Matters, type: rich_text}
+    learning_memory:
+      id_env: NOTION_LEARNING_MEMORY_DB
+      dedupe_on: [[concept, course]]
+      fields:
+        concept: {name: Concept, type: title}
+        course: {name: Course, type: select}
+        state: {name: State, type: select}        # Weak, Learning, Mastered
+        mistakes: {name: Mistakes, type: rich_text}
+        explanation_style: {name: What Helps, type: rich_text}
+        last_practiced: {name: Last Practiced, type: date}
+        next_review: {name: Next Review, type: date}
+        history: {name: History, type: rich_text, append_only: true}
+
+canvas:
+  base_url_env: CANVAS_BASE_URL       # for example https://school.instructure.com
+  token_env: CANVAS_TOKEN
+  course_ids: []                      # empty means all active courses
+  course_names: {}                    # Canvas course ID -> Notion course name, e.g. {"12345": "Biology"}
+
+media:
+  books_source: apple                 # Apple's public book search, no key needed
+  tmdb_key_env: TMDB_API_KEY
+
+applicant:
+  # Keep false until mocked and test applications pass end to end.
+  live_submission_enabled: false
+  # Kyra must choose this before live submission: "decline_to_answer" or "use_context_file".
+  demographic_questions: null
+  screenshots_dir: .state/screenshots
+  state_dir: .state/applications
