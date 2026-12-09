@@ -1,0 +1,172 @@
+"""Phase 4: Applicant fills truthfully, blocks with a reason, and never submits twice.
+
+These tests use local HTML pages, so nothing leaves the machine.
+"""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from tools.browser.answers import answer_key_for, parse_answers
+from tools.browser.record import record_result
+from tools.errors import Blocked
+
+playwright = pytest.importorskip("playwright.sync_api")
+FORMS = Path(__file__).parent / "fixtures" / "forms"
+ANSWERS = {"first name": "Test", "last name": "Person", "email": "test@example.com", "graduation year": "2027"}
+WHY = {"why are you interested in this lab?": "A truthful answer written from context files."}
+
+
+@pytest.fixture(scope="module")
+def browser():
+    from tools.browser.applicant import launch_browser
+    with playwright.sync_playwright() as p:
+        try:
+            b = launch_browser(p)
+        except Exception as exc:  # no browser in this environment
+            pytest.skip(f"Chromium is not available: {exc}")
+        yield b
+        b.close()
+
+
+@pytest.fixture
+def page(browser):
+    page = browser.new_page()
+    yield page
+    page.close()
+
+
+@pytest.fixture
+def resume(tmp_path):
+    path = tmp_path / "resume.pdf"
+    path.write_bytes(b"%PDF-1.4 test")
+    return str(path)
+
+
+def runner(tmp_path, resume, **kw):
+    from tools.browser.applicant import ApplicationRunner
+    options = dict(answers=ANSWERS, documents={"resume": resume}, extra_answers=WHY, mode="test",
+                   state_dir=tmp_path / "state", screenshots_dir=tmp_path / "shots")
+    options.update(kw)
+    return ApplicationRunner(**options)
+
+
+def url(name):
+    return (FORMS / name).as_uri()
+
+
+def test_label_matching_prefers_longest_phrase():
+    assert answer_key_for("First name *") == "first name"
+    assert answer_key_for("Full name") == "full name"
+    assert answer_key_for("Are you legally authorized to work in the US?") == "work authorization"
+
+
+def test_parse_answers_treats_todo_as_missing(tmp_path):
+    f = tmp_path / "a.md"
+    f.write_text("- Email: me@example.com\n- Phone: TODO\n- School:\n")
+    assert parse_answers(f) == {"email": "me@example.com"}
+
+
+def test_submits_on_test_page_and_confirms(tmp_path, resume, page):
+    state = runner(tmp_path, resume).run(page, "app-1", url("simple.html"))
+    assert state.step == "confirmed"
+    assert "Thank you for applying" in state.confirmation
+    assert all(Path(s).exists() for s in state.screenshots)
+    sources = {f["label"]: f["source"] for f in state.filled}
+    assert sources["Resume / CV"] == "document:resume"
+    assert "How did you hear about us?" not in sources      # optional and unknown: left blank
+
+
+def test_state_file_never_holds_answer_values(tmp_path, resume, page):
+    runner(tmp_path, resume).run(page, "app-1", url("simple.html"))
+    saved = (tmp_path / "state" / "app-1.json").read_text()
+    assert "test@example.com" not in saved and "truthful answer" not in saved
+
+
+def test_rerun_never_submits_twice(tmp_path, resume, page):
+    r = runner(tmp_path, resume)
+    r.run(page, "app-1", url("simple.html"))
+    page.goto("about:blank")
+    state = r.run(page, "app-1", url("simple.html"))
+    assert state.step == "confirmed"
+    assert page.url == "about:blank"
+
+
+def test_dry_run_fills_but_does_not_submit(tmp_path, resume, page):
+    state = runner(tmp_path, resume, mode="dry-run").run(page, "app-2", url("simple.html"))
+    assert state.step == "filled"
+    assert page.url.endswith("simple.html")
+
+
+def test_test_mode_never_submits_to_a_real_site(tmp_path, resume, page, monkeypatch):
+    import tools.browser.applicant as applicant
+    monkeypatch.setattr(applicant, "is_test_url", lambda u: False)
+    state = runner(tmp_path, resume).run(page, "app-3", url("simple.html"))
+    assert state.step == "filled"
+
+
+@pytest.mark.parametrize("form,reason", [("captcha.html", "captcha"), ("assessment.html", "assessment"),
+                                         ("login.html", "login_verification")])
+def test_blocking_pages(tmp_path, resume, page, form, reason):
+    with pytest.raises(Blocked) as err:
+        runner(tmp_path, resume).run(page, f"app-{reason}", url(form))
+    assert err.value.reason == reason
+    assert Path(err.value.details["screenshot"]).exists()
+
+
+def test_missing_required_fact_blocks_with_field(tmp_path, resume, page):
+    with pytest.raises(Blocked) as err:
+        runner(tmp_path, resume, extra_answers={}).run(page, "app-4", url("simple.html"))
+    assert err.value.reason == "missing_fact"
+    assert err.value.details["field"] == "Why are you interested in this lab?"
+
+
+def test_missing_required_document_blocks(tmp_path, resume, page):
+    with pytest.raises(Blocked) as err:
+        runner(tmp_path, resume, documents={}).run(page, "app-5", url("simple.html"))
+    assert err.value.reason == "missing_fact"
+
+
+def test_demographics_block_until_configured(tmp_path, resume, page):
+    with pytest.raises(Blocked) as err:
+        runner(tmp_path, resume).run(page, "app-6", url("demographic.html"))
+    assert err.value.reason == "demographics_not_configured"
+
+
+def test_decline_policy_picks_decline_options(tmp_path, resume, page):
+    state = runner(tmp_path, resume, demographic_policy="decline_to_answer").run(
+        page, "app-7", url("demographic.html"))
+    assert state.step == "confirmed"
+    assert [f["source"] for f in state.filled if f["source"].startswith("policy")] == ["policy:decline"] * 2
+
+
+def test_live_mode_is_blocked_when_disabled(tmp_path, resume, page):
+    with pytest.raises(Blocked) as err:
+        runner(tmp_path, resume, mode="live", live_enabled=False).run(page, "app-8", url("simple.html"))
+    assert err.value.reason == "live_submission_disabled"
+
+
+def test_results_are_recorded_in_history(tmp_path, resume, page, table, seed):
+    seed("applications", {"role": "Research Intern", "organization": "Lab", "status": "Apply"})
+    apps = table("applications")
+    record = apps.all()[0]
+    state = runner(tmp_path, resume).run(page, record.id, url("simple.html"))
+    assert record_result(apps, record, state, {"resume": resume}) == "Applied"
+    saved = apps.all(refresh=True)[0]
+    assert saved.get("status") == "Applied"
+    assert "Confirmation" in saved.get("history") and "resume.pdf" in saved.get("history")
+
+
+def test_blocked_result_is_recorded(tmp_path, resume, page, table, seed):
+    seed("applications", {"role": "Intern", "organization": "Lab", "status": "Apply"})
+    apps = table("applications")
+    record = apps.all()[0]
+    r = runner(tmp_path, resume)
+    with pytest.raises(Blocked):
+        r.run(page, record.id, url("captcha.html"))
+    from tools.browser.applicant import ApplicationState
+    state = ApplicationState.load(r.state_dir, record.id, url("captcha.html"))
+    assert record_result(apps, record, state, {"resume": resume}) == "Blocked"
+    saved = apps.all(refresh=True)[0]
+    assert saved.get("status") == "Blocked" and "captcha" in saved.get("history")
