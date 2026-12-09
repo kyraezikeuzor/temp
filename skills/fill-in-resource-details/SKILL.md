@@ -28,7 +28,7 @@ Fill blank Resources fields, such as a title, type, or one-sentence summary, fro
 2. Write a neutral summary of one or two sentences about what the resource is. Do not give an opinion.
 3. Pick the type from the existing select options in the database. Do not add a new option.
 4. Fill only blank fields with `python -m tools notion fill resources <page_id> --json '{...}'`.
-5. Never change Notes or other text that Kyra wrote.
+5. Never change Status, Favorite, or other text that Kyra wrote. The summary goes in Description only when Description is blank.
 6. In dry-run mode, run write commands without `--live` and report the plan.
 7. Do not invent a fact. When the evidence is unclear, skip the item and say why.
 
