@@ -1,6 +1,6 @@
 ---
 name: fill-in-book-details
-description: Fill blank book fields such as author, genre, page count, and publication date from a reliable source.
+description: Fill blank book fields, such as author and Type, from a reliable source.
 metadata:
   title: Fill In Book Details
   owner: cleaner
@@ -12,7 +12,7 @@ Used by Cleaner.
 
 ## Purpose
 
-Fill blank book fields such as author, genre, page count, and publication date from a reliable source.
+Fill blank book fields, such as author and Type, from a reliable source.
 
 ## When to Use
 
@@ -24,12 +24,13 @@ Fill blank book fields such as author, genre, page count, and publication date f
 
 ## Process
 
-1. List the blank fields. Never change Notes, Status, or Progress.
+1. List the blank fields. Never change Status, Format, Started, Finished, Rating, or Review.
 2. Use `python -m tools media book` first. Then use the publisher page or a library catalog for missing values.
-3. Fill only blank fields with `python -m tools notion fill books <page_id> --json '{...}'`.
-4. Replace a value only when it is clearly broken, such as an author field that holds a URL. Pass `--broken <field>` for that field.
-5. In dry-run mode, run write commands without `--live` and report the plan.
-6. Do not invent a fact. When the evidence is unclear, skip the item and say why.
+3. For Type, pick one existing option, such as Fantasy, Literary, or Memoir. Never add a new option. If none clearly fits, skip it.
+4. Fill only blank fields with `python -m tools notion fill books <page_id> --json '{...}'`.
+5. Replace a value only when it is clearly broken, such as an author field that holds a URL. Pass `--broken <field>` for that field.
+6. In dry-run mode, run write commands without `--live` and report the plan.
+7. Do not invent a fact. When the evidence is unclear, skip the item and say why.
 
 ## Output
 
