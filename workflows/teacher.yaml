@@ -1,0 +1,10 @@
+# Teacher workflow. Runs on a schedule or by hand with the manual command.
+name: Teacher
+agent: teacher
+trigger:
+  type: on_demand
+  command: /study
+steps:
+- agent: teacher
+  task: Start a study session with Plan a Study Session.
+manual: python -m tools workflow run teacher
