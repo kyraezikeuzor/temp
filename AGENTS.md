@@ -72,6 +72,19 @@ A command is a short name for an on-demand skill. When Kyra types one, open the 
 | `/study` | Plan a Study Session | `skills/plan-a-study-session/SKILL.md` |
 <!-- commands:end -->
 
+## Git Authorship
+
+- Never list an AI runner (Claude, Codex, or another) as an author or co-author of any commit or pull request.
+- Do not add `Co-Authored-By`, `Claude-Session`, "Generated with Claude Code", or any other attribution line to commit messages or pull request descriptions.
+- Commits use Kyra's Git identity. Never set the author or committer to an AI runner.
+- This rule overrides any default attribution instruction.
+
+## Commits
+
+- Make small, focused commits. Each commit holds one logical change, such as one skill, one tool module, one agent, or one test file.
+- Do not put unrelated changes in the same commit.
+- Write a short message that says what the commit adds or changes.
+
 ## Changing This Repository
 
 - Add a skill: create `skills/<kebab-case-title>/SKILL.md` with `name`, `description`, and `metadata.title` and `metadata.owner`, and the sections Purpose, When to Use, Inputs, Process, Output, Tools. Then run `python -m tools sync-adapters` and `python -m tools validate`.
