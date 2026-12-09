@@ -34,7 +34,13 @@ def check_schema(config: Config, backend=None) -> list[dict]:
         try:
             db = backend.retrieve_database(config.secret(schema.id_env))
         except Exception as exc:  # report every database, then stop
-            entry.update(ok=False, problems=[getattr(exc, "message", str(exc))])
+            details = getattr(exc, "details", {}) or {}
+            problem = getattr(exc, "message", str(exc))
+            if details.get("notion_code") == "object_not_found":
+                problem = "not found: share this database with the Notion integration"
+            elif details.get("notion_code"):
+                problem = f"{problem} ({details['notion_code']})"
+            entry.update(ok=False, problems=[problem])
             report.append(entry)
             continue
         columns = {k: v.get("type") for k, v in db.get("properties", {}).items()}
