@@ -1,0 +1,12 @@
+# Cleaner workflow. Runs on a schedule or by hand with the manual command.
+name: Cleaner
+agent: cleaner
+trigger:
+  type: schedule
+  cadence: nightly
+steps:
+- job: cleaner_pass
+- agent: cleaner
+  task: Handle each item in needs_agent with the matching Cleaner skill. Skip any item that you cannot
+    settle from a reliable source.
+manual: python -m tools workflow run cleaner
