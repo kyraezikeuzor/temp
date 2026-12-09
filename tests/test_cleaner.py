@@ -4,7 +4,7 @@ from tools.notion.records import WritePlan
 from tools.scheduling.jobs import cleaner_pass
 
 BOOK = {"title": "Kindred", "author": "Octavia E. Butler", "cover": "https://img/kindred.jpg",
-        "genre": "Fiction", "published": "1979-06-01"}
+        "genre": "Fiction & Literature", "published": "1979-06-01"}
 
 
 def run(config, notion, **kw):
@@ -16,14 +16,20 @@ def run(config, notion, **kw):
 
 
 def test_fills_blank_fields_and_keeps_kyras_values(config, notion, seed, table):
-    seed("books", {"title": "Kindred", "author": "Butler (my copy)", "notes": "Loved the ending."})
+    seed("books", {"title": "Kindred", "author": "Butler (my copy)", "review": "Loved the ending."})
     report, _ = run(config, notion)
     book = table("books").all()[0]
-    assert book.get("cover") == BOOK["cover"]
-    assert book.get("genre") == "Fiction"
+    assert book.get("cover") == [BOOK["cover"]]
     assert book.get("author") == "Butler (my copy)"
-    assert book.get("notes") == "Loved the ending."
-    assert report["filled"][0]["fields"] == ["cover", "genre", "published"]
+    assert book.get("review") == "Loved the ending."
+    assert report["filled"][0]["fields"] == ["cover"]
+
+
+def test_genre_is_left_for_the_agent(config, notion, seed, table):
+    seed("books", {"title": "Kindred"})
+    report, _ = run(config, notion)
+    assert table("books").all()[0].get("genre") is None
+    assert any("Type" in i["why"] for i in report["needs_agent"])
 
 
 def test_second_run_writes_nothing(config, notion, seed):

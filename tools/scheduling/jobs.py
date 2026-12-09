@@ -33,11 +33,14 @@ def cleaner_pass(config: Config, plan: WritePlan, backend=None, inputs=None,
     link_check = link_check or check_link
     report: dict = {"filled": [], "needs_agent": [], "errors": []}
 
+    # Only the cover and author come from the lookup. Genre names from Apple do not
+    # match Kyra's Type options, so the agent picks Type from the existing options.
     books = open_table(config, "books", plan, backend)
+    book_fields = [k for k in ("cover", "author") if k in books.schema.fields]
     for r in books.all():
-        if not (is_blank(r.get("cover")) or is_blank(r.get("author")) or is_blank(r.get("genre"))):
+        if not any(is_blank(r.get(k)) for k in book_fields):
             continue
-        found, err = _safe_lookup(book_lookup, r.get("title"), r.get("author"))
+        found, err = _safe_lookup(book_lookup, r.get("title"), r.get("author") or None)
         if err:
             report["errors"].append({"database": "books", "page_id": r.id, **err})
             continue
@@ -45,10 +48,14 @@ def cleaner_pass(config: Config, plan: WritePlan, backend=None, inputs=None,
             report["needs_agent"].append({"database": "books", "page_id": r.id, "title": r.get("title"),
                                           "why": "no unambiguous match"})
             continue
-        values = {k: found[k] for k in ("cover", "author", "genre", "published") if k in books.schema.fields}
-        changed = books.fill_blanks(r, values)
+        changed = books.fill_blanks(r, {k: found.get(k) for k in book_fields})
         if changed:
             report["filled"].append({"database": "books", "page_id": r.id, "fields": sorted(changed)})
+    if "genre" in books.schema.fields:
+        for r in books.all():
+            if is_blank(r.get("genre")):
+                report["needs_agent"].append({"database": "books", "page_id": r.id, "title": r.get("title"),
+                                              "why": "blank Type; choose an existing option"})
 
     media = open_table(config, "media", plan, backend)
     if media_lookup is None:
@@ -68,6 +75,8 @@ def cleaner_pass(config: Config, plan: WritePlan, backend=None, inputs=None,
                      **(err or {"why": "no unambiguous match"})})
                 continue
             values = {k: found[k] for k in ("cover", "year") if k in media.schema.fields and found.get(k)}
+            if not values:
+                continue
             changed = media.fill_blanks(r, values)
             if changed:
                 report["filled"].append({"database": "media", "page_id": r.id, "fields": sorted(changed)})
