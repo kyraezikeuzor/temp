@@ -1,6 +1,6 @@
 ---
 name: fill-in-media-details
-description: Fill blank movie and show fields such as year, creator, and type from The Movie Database or an official page.
+description: Fill blank Media fields, such as Type, from The Movie Database or an official page.
 metadata:
   title: Fill In Media Details
   owner: cleaner
@@ -12,7 +12,7 @@ Used by Cleaner.
 
 ## Purpose
 
-Fill blank movie and show fields such as year, creator, and type from The Movie Database or an official page.
+Fill blank Media fields, such as Type, from The Movie Database or an official page.
 
 ## When to Use
 
@@ -24,7 +24,7 @@ Fill blank movie and show fields such as year, creator, and type from The Movie 
 
 ## Process
 
-1. List the blank fields. Never change Notes.
+1. List the blank fields. Never change Status, Started, Finished, the rating columns, or Review.
 2. Look up the title with `python -m tools media movie` or `python -m tools media show`.
 3. Fill only blank fields with `python -m tools notion fill media <page_id> --json '{...}'`.
 4. In dry-run mode, run write commands without `--live` and report the plan.
