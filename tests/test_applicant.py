@@ -148,18 +148,19 @@ def test_live_mode_is_blocked_when_disabled(tmp_path, resume, page):
 
 
 def test_results_are_recorded_in_history(tmp_path, resume, page, table, seed):
-    seed("applications", {"role": "Research Intern", "organization": "Lab", "status": "Apply"})
+    seed("applications", {"role": "Research Intern", "group": "Lab", "decision": "Apply", "status": "Inbox"})
     apps = table("applications")
     record = apps.all()[0]
     state = runner(tmp_path, resume).run(page, record.id, url("simple.html"))
-    assert record_result(apps, record, state, {"resume": resume}) == "Applied"
+    assert record_result(apps, record, state, {"resume": resume}) == "Submitted"
     saved = apps.all(refresh=True)[0]
-    assert saved.get("status") == "Applied"
+    assert (saved.get("stage"), saved.get("status")) == ("Submitted", "Active")
+    assert saved.get("applied")
     assert "Confirmation" in saved.get("history") and "resume.pdf" in saved.get("history")
 
 
 def test_blocked_result_is_recorded(tmp_path, resume, page, table, seed):
-    seed("applications", {"role": "Intern", "organization": "Lab", "status": "Apply"})
+    seed("applications", {"role": "Intern", "group": "Lab", "decision": "Apply"})
     apps = table("applications")
     record = apps.all()[0]
     r = runner(tmp_path, resume)
@@ -169,4 +170,4 @@ def test_blocked_result_is_recorded(tmp_path, resume, page, table, seed):
     state = ApplicationState.load(r.state_dir, record.id, url("captcha.html"))
     assert record_result(apps, record, state, {"resume": resume}) == "Blocked"
     saved = apps.all(refresh=True)[0]
-    assert saved.get("status") == "Blocked" and "captcha" in saved.get("history")
+    assert saved.get("stage") == "Blocked" and "captcha" in saved.get("history")

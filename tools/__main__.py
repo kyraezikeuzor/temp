@@ -57,7 +57,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", required=True)
     p.add_argument("--broken", action="append", default=[], help="field proven broken; may be replaced")
     _write_flags(p)
-    p = notion.add_parser("set", help="change agent-owned fields, such as an application Status")
+    p = notion.add_parser("set", help="change an application's Decision, Stage, or Status")
     p.add_argument("database")
     p.add_argument("page_id")
     p.add_argument("--json", required=True)
@@ -160,9 +160,10 @@ def _dispatch(args) -> int:
                 table.fill_blanks(record, json.loads(args.json), broken=args.broken)
             elif args.action == "set":
                 values = json.loads(args.json)
-                if args.database != "applications" or set(values) - {"status"}:
-                    raise PersonalAIError("notion set only changes an application Status")
-                table.set_fields(record, values, owned=("status",))
+                owned = {"decision", "stage", "status"}
+                if args.database != "applications" or set(values) - owned:
+                    raise PersonalAIError("notion set only changes an application's Decision, Stage, or Status")
+                table.set_fields(record, values, owned=owned)
             elif args.action == "history":
                 table.append_history(record, args.line)
         print(plan.to_json())
@@ -252,7 +253,7 @@ def _apply(args, config: Config) -> int:
         finally:
             browser.close()
     status = record_result(table, record, state, documents)
-    _print({"status": status, "step": state.step, "blocked": state.blocked,
+    _print({"stage": status, "step": state.step, "blocked": state.blocked,
             "filled": state.filled, "screenshots": state.screenshots, "plan": json.loads(plan.to_json())})
     return 3 if state.step == "blocked" else 0
 
