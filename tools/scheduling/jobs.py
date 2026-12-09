@@ -102,13 +102,14 @@ def cleaner_pass(config: Config, plan: WritePlan, backend=None, inputs=None,
     applications = open_table(config, "applications", plan, backend)
     today = date.today().isoformat()
     for r in applications.all():
-        blanks = [k for k in ("organization", "kind", "location", "deadline", "eligibility", "instructions")
+        blanks = [k for k in ("group", "kind", "location", "deadline", "eligibility", "instructions")
                   if k in applications.schema.fields and is_blank(r.get(k))]
         if blanks:
             report["needs_agent"].append({"database": "applications", "page_id": r.id,
                                           "title": r.get("role"), "why": "blank fields", "fields": blanks})
         deadline = r.get("deadline")
-        if deadline and deadline[:10] < today and r.get("status") in ("Prospect", "Apply", "Review"):
+        if deadline and deadline[:10] < today and r.get("decision") in ("Apply", "Review") \
+                and is_blank(r.get("stage")):
             report["needs_agent"].append({"database": "applications", "page_id": r.id, "title": r.get("role"),
                                           "why": "deadline has passed; check the official page"})
     return report
