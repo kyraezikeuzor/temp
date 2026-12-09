@@ -43,22 +43,31 @@ cp .env.example .env
 
 ### 3. Connect Notion
 
-1. Create a Notion integration at notion.so/my-integrations. Copy its token into `NOTION_TOKEN` in `.env`.
-2. Share each database with the integration: Books, Media, Resources, Applications, Assignments.
-3. Create two new databases and share them too:
-   - **Memories**: Name (title), Date (date), Type (select: Milestone, Lesson, Decision, Work, Event), Group (text), Summary (text), Why It Matters (text).
-   - **Learning Memory**: Concept (title), Course (select), State (select: Weak, Learning, Mastered), Mistakes (text), What Helps (text), Last Practiced (date), Next Review (date), History (text).
-4. Copy each database ID into `.env`. The ID is the 32-character part of the database link.
-5. In `config.yaml`, change any column name that differs from yours. Applications needs a **History** text column and a **Status** with Prospect, Apply, Review, Skip, Applying, Applied, and Blocked. Assignments needs **Canvas ID**, **Canvas Link**, and **Canvas Status** columns.
-6. Check it:
+Your Books, Media, Resources, Applications, and Assignments columns are already mapped in `config.example.yaml`. Applications and Assignments already have the extra columns the agents need.
+
+1. Create a Notion integration at notion.so/my-integrations.
+2. Share each database with the integration: Books, Media, Resources, Applications, Assignments, and later Memories and Learning Memory.
+3. Copy each database ID into `.env`. The ID is the 32-character part of the database link.
+4. Check it:
 
 ```bash
 python -m tools notion check
 ```
 
+How Applications works:
+
+| Column | Who sets it | Values |
+| --- | --- | --- |
+| Decision | Recruiter | Apply, Review, Skip |
+| Stage | Applicant | Applying, Blocked, Submitted, then your own Assessment, Interviewing, and so on |
+| Status | Applicant, then you | Submitted with Active means you applied and are waiting for a decision |
+| Group | Recruiter | The employer, university, lab, or program |
+
 ### 4. Connect Canvas (for Registrar)
 
-Create a Canvas access token under Account, Settings. Put the school's Canvas address in `CANVAS_BASE_URL` and the token in `CANVAS_TOKEN`. If Canvas course names differ from your Notion course names, map them in `config.yaml` under `canvas.course_names`.
+Create a Canvas access token under Account, Settings. Put the school's Canvas address in `CANVAS_BASE_URL` and the token in `CANVAS_TOKEN`.
+
+Course in Assignments links to your Courses database. In `config.yaml`, map each Canvas course ID to its Courses page ID under `canvas.course_pages`. Registrar skips and reports any course without a mapping.
 
 ### 5. Covers (optional)
 
