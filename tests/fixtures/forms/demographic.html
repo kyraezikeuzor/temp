@@ -1,0 +1,14 @@
+<!doctype html>
+<html><body>
+<form action="confirmation.html" method="get">
+  <label for="fn">First name</label><input id="fn" name="first" required>
+  <label for="gender">Gender (voluntary)</label>
+  <select id="gender" name="gender" required><option></option><option>Woman</option><option>Man</option>
+  <option>Decline to self-identify</option></select>
+  <fieldset><legend>Veteran status</legend>
+    <label><input type="radio" name="vet" value="yes" required> I am a veteran</label>
+    <label><input type="radio" name="vet" value="no"> I am not a veteran</label>
+    <label><input type="radio" name="vet" value="decline"> I prefer not to answer</label>
+  </fieldset>
+  <button type="submit">Submit</button>
+</form></body></html>
