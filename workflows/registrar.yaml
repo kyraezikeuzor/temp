@@ -1,0 +1,12 @@
+# Registrar workflow. Runs on a schedule or by hand with the manual command.
+name: Registrar
+agent: registrar
+trigger:
+  type: schedule
+  cadence: daily
+steps:
+- job: registrar_sync
+- agent: registrar
+  task: Review the sync report. Report anything that needs Kyra, such as an assignment that matched no
+    course.
+manual: python -m tools workflow run registrar
