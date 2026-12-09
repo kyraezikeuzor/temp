@@ -139,11 +139,11 @@ def registrar_sync(config: Config, plan: WritePlan, backend=None, inputs=None, c
 
 
 def apply_queue(config: Config, plan: WritePlan, backend=None, inputs=None) -> dict:
-    """List opportunities that Recruiter marked Apply and that are not yet in progress."""
+    """List opportunities that Recruiter marked Apply and that have no Stage yet."""
     table = open_table(config, "applications", plan, backend)
-    queue = [{"page_id": r.id, "role": r.get("role"), "organization": r.get("organization"),
+    queue = [{"page_id": r.id, "role": r.get("role"), "group": r.get("group"),
               "link": r.get("link"), "deadline": r.get("deadline")}
-             for r in table.all() if r.get("status") == "Apply"]
+             for r in table.all() if r.get("decision") == "Apply" and is_blank(r.get("stage"))]
     return {"queue": queue, "live_submission_enabled": bool(config.get("applicant.live_submission_enabled"))}
 
 
