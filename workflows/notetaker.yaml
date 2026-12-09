@@ -1,0 +1,11 @@
+# Notetaker workflow. Runs on a schedule or by hand with the manual command.
+name: Notetaker
+agent: notetaker
+trigger:
+  type: event
+  event: a transcript or summary file appears
+requires_input: true
+steps:
+- agent: notetaker
+  task: Turn the input into notes, update the right project page, and save qualifying memories.
+manual: python -m tools workflow run notetaker --input <file>
