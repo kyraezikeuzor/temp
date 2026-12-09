@@ -1,0 +1,6 @@
+PyYAML>=6.0
+requests>=2.31
+# Optional: only needed for the Applicant browser tool.
+playwright>=1.40
+# Development
+pytest>=8.0
