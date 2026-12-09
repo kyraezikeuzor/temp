@@ -26,67 +26,77 @@ schedule:
 
 notion:
   token_env: NOTION_TOKEN
+  # Logical name -> real Notion column. user_authored columns are never written by agents.
   databases:
     books:
       id_env: NOTION_BOOKS_DB
       fields:
         title: {name: Name, type: title}
-        author: {name: Author, type: rich_text}
-        cover: {name: Cover, type: page_cover}
-        genre: {name: Genre, type: select}
-        pages: {name: Pages, type: number}
-        published: {name: Published, type: date}
-        status: {name: Status, type: status}
-        progress: {name: Progress, type: number}
-        notes: {name: Notes, type: rich_text, user_authored: true}
+        author: {name: Author(s), type: rich_text}
+        cover: {name: Cover, type: files}
+        genre: {name: Type, type: select}
+        format: {name: Format, type: select, user_authored: true}
+        status: {name: Status, type: status, user_authored: true}      # Inbox, Active, Archive
+        started: {name: Started, type: date, user_authored: true}
+        finished: {name: Finished, type: date, user_authored: true}
+        rating: {name: Rating, type: select, user_authored: true}
+        review: {name: Review, type: rich_text, user_authored: true}
+        history: {name: History, type: rich_text, append_only: true}
     media:
       id_env: NOTION_MEDIA_DB
       fields:
-        title: {name: Name, type: title}
-        kind: {name: Type, type: select}         # Movie, Show
-        cover: {name: Cover, type: page_cover}
-        year: {name: Year, type: number}
-        creator: {name: Creator, type: rich_text}
-        notes: {name: Notes, type: rich_text, user_authored: true}
+        title: {name: Title, type: title}
+        kind: {name: Type, type: select}                                # Movie, Show, Comic
+        cover: {name: Cover, type: files}
+        status: {name: Status, type: status, user_authored: true}
+        started: {name: Started, type: date, user_authored: true}
+        finished: {name: Finished, type: date, user_authored: true}
+        review: {name: Review, type: rich_text, user_authored: true}
+        history: {name: History, type: rich_text, append_only: true}
     resources:
       id_env: NOTION_RESOURCES_DB
       fields:
         title: {name: Name, type: title}
         link: {name: Link, type: url}
-        kind: {name: Type, type: select}
-        summary: {name: Summary, type: rich_text}
-        notes: {name: Notes, type: rich_text, user_authored: true}
+        kind: {name: Type, type: select}                                # Tool, Reference, Literature, Article, Highlight
+        summary: {name: Description, type: rich_text}
+        status: {name: Status, type: status, user_authored: true}
+        favorite: {name: Favorite, type: checkbox, user_authored: true}
+        history: {name: History, type: rich_text, append_only: true}
     applications:
       id_env: NOTION_APPLICATIONS_DB
-      # Same official link, or same organization and role, means the same opportunity.
-      dedupe_on: [[link], [organization, role]]
+      # Same link, or same group and role, means the same opportunity.
+      dedupe_on: [[link], [group, role]]
       fields:
         role: {name: Name, type: title}
-        organization: {name: Organization, type: rich_text}
-        kind: {name: Type, type: select}         # Job, Internship, Lab, Research, Fellowship
-        status: {name: Status, type: status}     # Prospect, Apply, Review, Skip, Applying, Applied, Blocked
-        link: {name: Official Link, type: url}
+        group: {name: Group, type: rich_text}                           # employer, university, lab, or program
+        kind: {name: Type, type: select}                                # Scholarship, Program, Contest, Publication, Grant, Employment, Lab
+        decision: {name: Decision, type: select}                        # Apply, Review, Skip (set by Recruiter)
+        stage: {name: Stage, type: select}                              # Applying, Blocked, Submitted, Assessment, ...
+        status: {name: Status, type: status}                            # Inbox, Active, Archive. Submitted + Active = applied, waiting
+        applied: {name: Applied, type: date}
+        link: {name: Link, type: url}
         location: {name: Location, type: rich_text}
         deadline: {name: Deadline, type: date}
         eligibility: {name: Eligibility, type: rich_text}
-        instructions: {name: Application Instructions, type: rich_text}
+        instructions: {name: Instructions, type: rich_text}
+        description: {name: Description, type: rich_text, user_authored: true}
         history: {name: History, type: rich_text, append_only: true}
-        notes: {name: Notes, type: rich_text, user_authored: true}
     assignments:
       id_env: NOTION_ASSIGNMENTS_DB
       dedupe_on: [[canvas_id], [course, title]]
       fields:
         title: {name: Name, type: title}
-        course: {name: Course, type: select}
+        course: {name: Course, type: relation}                          # page in the Courses database
         due: {name: Due, type: date}
         instructions: {name: Instructions, type: rich_text}
         canvas_id: {name: Canvas ID, type: rich_text}
         canvas_link: {name: Canvas Link, type: url}
-        canvas_status: {name: Canvas Status, type: select}   # Active, Cancelled
+        canvas_status: {name: Canvas Status, type: select}              # Active, Cancelled
         # Planning fields belong to Kyra. Registrar never writes them.
         status: {name: Status, type: status, user_authored: true}
-        planned: {name: Planned, type: date, user_authored: true}
-        priority: {name: Priority, type: select, user_authored: true}
+        kind: {name: Type, type: select, user_authored: true}
+        history: {name: History, type: rich_text, append_only: true}
     memories:
       id_env: NOTION_MEMORIES_DB
       dedupe_on: [[name]]
@@ -114,7 +124,8 @@ canvas:
   base_url_env: CANVAS_BASE_URL       # for example https://school.instructure.com
   token_env: CANVAS_TOKEN
   course_ids: []                      # empty means all active courses
-  course_names: {}                    # Canvas course ID -> Notion course name, e.g. {"12345": "Biology"}
+  # Canvas course ID -> page ID in the Notion Courses database. Unmapped courses are skipped and reported.
+  course_pages: {}
 
 media:
   books_source: apple                 # Apple's public book search, no key needed

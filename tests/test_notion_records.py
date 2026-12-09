@@ -7,8 +7,8 @@ from tools.errors import ValidationError
 
 def test_create_if_missing_is_idempotent(table, notion):
     apps = table("applications")
-    values = {"role": "Research Intern", "organization": "Example Lab", "link": "https://example.org/jobs/1",
-              "status": "Review", "kind": "Lab"}
+    values = {"role": "Research Intern", "group": "Example Lab", "link": "https://example.org/jobs/1",
+              "decision": "Review", "kind": "Lab"}
     _, created = apps.create_if_missing(values)
     _, created_again = table("applications").create_if_missing(values)
     assert created and not created_again
@@ -16,21 +16,21 @@ def test_create_if_missing_is_idempotent(table, notion):
 
 
 def test_duplicate_by_link_ignores_scheme_and_slash(table, seed):
-    seed("applications", {"role": "Intern", "organization": "A", "link": "https://www.example.org/jobs/1/"})
+    seed("applications", {"role": "Intern", "group": "A", "link": "https://www.example.org/jobs/1/"})
     apps = table("applications")
     dup = apps.find_duplicate({"role": "Different name", "link": "http://example.org/jobs/1"})
     assert dup is not None
 
 
-def test_duplicate_by_organization_and_role(table, seed):
-    seed("applications", {"role": "Data Intern", "organization": "Acme"})
-    assert table("applications").find_duplicate({"role": "data intern", "organization": "ACME"})
-    assert table("applications").find_duplicate({"role": "data intern", "organization": "Other"}) is None
+def test_duplicate_by_group_and_role(table, seed):
+    seed("applications", {"role": "Data Intern", "group": "Acme"})
+    assert table("applications").find_duplicate({"role": "data intern", "group": "ACME"})
+    assert table("applications").find_duplicate({"role": "data intern", "group": "Other"}) is None
 
 
 def test_blank_dedupe_values_never_match(table, seed):
-    seed("assignments", {"title": "Essay 1", "course": "English"})
-    assert table("assignments").find_duplicate({"title": "Essay 2", "course": "English", "canvas_id": ""}) is None
+    seed("assignments", {"title": "Essay 1", "course": ["course-eng"]})
+    assert table("assignments").find_duplicate({"title": "Essay 2", "course": ["course-eng"], "canvas_id": ""}) is None
 
 
 def test_dry_run_never_calls_backend(table, notion, seed):
@@ -47,8 +47,8 @@ def test_fill_blanks_keeps_existing_values(table, seed, notion):
     pid = seed("books", {"title": "Dune", "author": "F. Herbert"})
     books = table("books")
     record = books.all()[0]
-    changed = books.fill_blanks(record, {"author": "Frank Herbert", "genre": "Science Fiction"})
-    assert changed == {"genre": "Science Fiction"}
+    changed = books.fill_blanks(record, {"author": "Frank Herbert", "genre": "Sci-Fi"})
+    assert changed == {"genre": "Sci-Fi"}
     assert books.all(refresh=True)[0].get("author") == "F. Herbert"
 
 
@@ -64,18 +64,18 @@ def test_user_authored_fields_are_refused(table, seed):
     seed("books", {"title": "Dune"})
     books = table("books")
     with pytest.raises(ValidationError):
-        books.fill_blanks(books.all()[0], {"notes": "agent text"})
+        books.fill_blanks(books.all()[0], {"review": "agent text"})
 
 
 def test_set_fields_rejects_unowned_fields(table, seed):
-    seed("assignments", {"title": "Lab 1", "course": "Bio"})
+    seed("assignments", {"title": "Lab 1", "course": ["course-bio"]})
     assignments = table("assignments")
     with pytest.raises(ValidationError):
         assignments.set_fields(assignments.all()[0], {"due": "2026-01-01", "title": "x"}, owned=["due"])
 
 
 def test_append_history_skips_repeats(table, seed, notion):
-    seed("applications", {"role": "Intern", "organization": "Acme"})
+    seed("applications", {"role": "Intern", "group": "Acme"})
     apps = table("applications")
     record = apps.all()[0]
     assert apps.append_history(record, "Added by Recruiter")
@@ -84,7 +84,7 @@ def test_append_history_skips_repeats(table, seed, notion):
 
 
 def test_history_is_append_only(table, seed):
-    seed("applications", {"role": "Intern", "organization": "Acme"})
+    seed("applications", {"role": "Intern", "group": "Acme"})
     apps = table("applications")
     with pytest.raises(ValidationError):
         apps.fill_blanks(apps.all()[0], {"history": "overwrite"})
