@@ -120,16 +120,22 @@ def registrar_sync(config: Config, plan: WritePlan, backend=None, inputs=None, c
     from ..canvas.reconcile import sync
 
     canvas = canvas or CanvasAPI(config.secret_at("canvas.base_url_env"), config.secret_at("canvas.token_env"))
-    names = {str(k): v for k, v in (config.get("canvas.course_names") or {}).items()}
+    pages = {str(k): v for k, v in (config.get("canvas.course_pages") or {}).items()}
     wanted = {str(c) for c in (config.get("canvas.course_ids") or [])}
-    courses = []
+    courses, unmapped = [], []
     for course in canvas.courses():
         cid = str(course["id"])
         if wanted and cid not in wanted:
             continue
-        courses.append((names.get(cid, course.get("name", cid)), canvas.assignments(cid)))
+        if cid not in pages:  # Course is a relation, so it needs a Courses page ID
+            unmapped.append({"canvas_course_id": cid, "name": course.get("name")})
+            continue
+        courses.append(([pages[cid]], canvas.assignments(cid)))
     table = open_table(config, "assignments", plan, backend)
-    return sync(table, courses)
+    summary = sync(table, courses)
+    if unmapped:
+        summary["unmapped_courses"] = unmapped
+    return summary
 
 
 def apply_queue(config: Config, plan: WritePlan, backend=None, inputs=None) -> dict:

@@ -24,12 +24,13 @@ def plain_text(description: str | None) -> str:
     return text[:INSTRUCTIONS_LIMIT]
 
 
-def canvas_values(assignment: dict, course_name: str) -> dict:
+def canvas_values(assignment: dict, course) -> dict:
+    """course is the Notion value for the Course column: a name, or a list of page IDs."""
     cancelled = assignment.get("workflow_state") in ("deleted", "unpublished") or \
         bool(re.search(r"\b(cancel+ed|removed)\b", assignment.get("name", ""), re.I))
     return {
         "title": assignment["name"].strip(),
-        "course": course_name,
+        "course": course,
         "due": (assignment.get("due_at") or None),
         "instructions": plain_text(assignment.get("description")),
         "canvas_id": str(assignment["id"]),
@@ -51,7 +52,7 @@ def match(table: Table, values: dict) -> Record | None:
 
 
 def sync(table: Table, courses: list[tuple[str, list[dict]]]) -> dict:
-    """courses is [(course_name, [canvas assignment, ...]), ...]."""
+    """courses is [(course, [canvas assignment, ...]), ...]. course is the Course column value."""
     summary = {"created": 0, "updated": 0, "cancelled": 0, "unchanged": 0}
     review: list[dict] = []
     seen_ids: set[str] = set()
