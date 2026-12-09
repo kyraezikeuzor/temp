@@ -16,6 +16,7 @@ from ..errors import ConfigError, ValidationError
 SUPPORTED_TYPES = {
     "title", "rich_text", "number", "url", "select", "multi_select",
     "status", "date", "checkbox", "email", "phone_number", "page_cover",
+    "files", "relation",
 }
 RICH_TEXT_CHUNK = 2000
 
@@ -100,6 +101,13 @@ def to_property(f: Field, value: Any) -> dict:
         return {"date": None if is_blank(value) else {"start": str(value)}}
     if t == "checkbox":
         return {"checkbox": bool(value)}
+    if t == "files":
+        urls = value if isinstance(value, list) else [] if is_blank(value) else [value]
+        return {"files": [{"name": u.rsplit("/", 1)[-1][:100] or "file", "type": "external",
+                           "external": {"url": u}} for u in urls]}
+    if t == "relation":
+        ids = value if isinstance(value, list) else [] if is_blank(value) else [value]
+        return {"relation": [{"id": i} for i in ids]}
     raise ValidationError(f"cannot convert type {t}")
 
 
@@ -120,6 +128,11 @@ def from_property(f: Field, page: dict) -> Any:
         return [x.get("name") for x in raw or []]
     if t == "date":
         return raw.get("start") if raw else None
+    if t == "files":
+        urls = [(item.get(item.get("type", "external")) or {}).get("url") for item in raw or []]
+        return [u for u in urls if u]
+    if t == "relation":
+        return [item["id"] for item in raw or []]
     return raw
 
 
@@ -127,6 +140,8 @@ def normalize(value: Any) -> str:
     """Normalize a value for duplicate detection."""
     if value is None:
         return ""
+    if isinstance(value, list):
+        return ",".join(sorted(normalize(v) for v in value))
     text = str(value).strip().lower()
     if text.startswith(("http://", "https://")):
         text = re.sub(r"^https?://(www\.)?", "", text)

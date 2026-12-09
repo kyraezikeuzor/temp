@@ -88,3 +88,15 @@ def test_history_is_append_only(table, seed):
     apps = table("applications")
     with pytest.raises(ValidationError):
         apps.fill_blanks(apps.all()[0], {"history": "overwrite"})
+
+
+def test_files_and_relation_round_trip():
+    from tools.notion.schema import Field, from_property, normalize, to_property
+    cover = Field("cover", "Cover", "files")
+    page = {"properties": {"Cover": to_property(cover, "https://img.example/a.jpg")}}
+    assert from_property(cover, page) == ["https://img.example/a.jpg"]
+    course = Field("course", "Course", "relation")
+    page = {"properties": {"Course": to_property(course, ["b", "a"])}}
+    assert from_property(course, page) == ["b", "a"]
+    assert normalize(["b", "a"]) == normalize(["a", "b"])
+    assert to_property(cover, None) == {"files": []}
