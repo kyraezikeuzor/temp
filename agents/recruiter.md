@@ -37,7 +37,7 @@ Every weekday morning. Manual run: `python -m tools workflow run recruiter`.
 
 ## Outputs
 
-- New Applications records. Each has Type (Lab for labs), Status Apply, Review, or Skip, official link, and a History line.
+- New Applications records. Each has Group, Type (Lab for labs), Decision (Apply, Review, or Skip), official link, and a History line. Stage stays blank.
 
 ## Skills
 

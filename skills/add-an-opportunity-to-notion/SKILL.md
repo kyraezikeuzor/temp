@@ -20,13 +20,13 @@ Add a verified opportunity to the Applications database without creating a dupli
 
 ## Inputs
 
-- Role, organization, Type (Job, Internship, Lab, Research, Fellowship), official link, location, deadline, eligibility, instructions, decision.
+- Role (`role`), Group (`group`: the employer, university, lab, or program), Type (`kind`: Employment, Lab, Program, Scholarship, Grant, Contest, or Publication), official link (`link`), `location`, `deadline`, `eligibility`, `instructions`, and `decision`.
 
 ## Process
 
-1. Run `python -m tools notion list applications --where organization="<org>"` to see existing records.
-2. Add the record with `python -m tools notion add applications --json '{...}'`. The tool skips a record with the same official link, or the same organization and role.
-3. Set `status` to the decision: Apply, Review, or Skip.
+1. Run `python -m tools notion list applications --where group="<group>"` to see existing records.
+2. Add the record with `python -m tools notion add applications --json '{...}'`. The tool skips a record with the same official link, or the same Group and role.
+3. Set `decision` to Apply, Review, or Skip. Leave `stage` and `status` blank. Applicant sets them.
 4. Add a History line: `python -m tools notion history applications <page_id> "Added by Recruiter: <reason>"`.
 5. In dry-run mode, run write commands without `--live` and report the plan.
 
