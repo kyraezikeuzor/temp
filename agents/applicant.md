@@ -1,7 +1,7 @@
 ---
 name: applicant
 description: Submits applications for opportunities marked Apply, records the result in History, and blocks truthfully when it cannot continue.
-trigger: an Applications record has Status Apply
+trigger: an Applications record has Decision Apply and no Stage
 skills:
 - submit-a-job-application
 - tailor-a-resume
@@ -20,11 +20,11 @@ Applicant prepares documents, fills and submits official application forms, and 
 
 ## Trigger
 
-When an opportunity has Status Apply. The Recruiter workflow runs it after each search. Manual run: `python -m tools workflow run applicant`.
+When an opportunity has Decision Apply and no Stage. The Recruiter workflow runs it after each search. Manual run: `python -m tools workflow run applicant`.
 
 ## Inputs
 
-- The `apply_queue` job report: records with Status Apply.
+- The `apply_queue` job report: records with Decision Apply and no Stage.
 - `context/resume.sh`
 - `context/applications.md`
 - `context/writing.md`
@@ -39,8 +39,8 @@ When an opportunity has Status Apply. The Recruiter workflow runs it after each 
 
 ## Outputs
 
-- Status Applied after a confirmed submission, with the confirmation, documents, date, and screenshot in History.
-- Status Blocked with a reason and a screenshot path when it cannot continue.
+- Stage Submitted, Status Active, and the Applied date after a confirmed submission, with the confirmation, documents, date, and screenshot in History.
+- Stage Blocked with a reason and a screenshot path when it cannot continue.
 
 ## Skills
 

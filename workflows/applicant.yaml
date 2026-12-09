@@ -3,7 +3,7 @@ name: Applicant
 agent: applicant
 trigger:
   type: event
-  event: an Applications record has Status Apply
+  event: an Applications record has Decision Apply and no Stage
 steps:
 - job: apply_queue
 - agent: applicant
