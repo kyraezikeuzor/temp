@@ -1,0 +1,10 @@
+# Assistant workflow. Runs on a schedule or by hand with the manual command.
+name: Assistant
+agent: assistant
+trigger:
+  type: on_demand
+  command: /brief
+steps:
+- agent: assistant
+  task: Prepare my daily briefing.
+manual: python -m tools workflow run assistant
