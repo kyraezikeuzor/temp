@@ -1,0 +1,12 @@
+# Applicant workflow. Runs on a schedule or by hand with the manual command.
+name: Applicant
+agent: applicant
+trigger:
+  type: event
+  event: an Applications record has Status Apply
+steps:
+- job: apply_queue
+- agent: applicant
+  task: Run Submit a Job Application for each record in the queue. Use --mode live only when live_submission_enabled
+    is true and this run is live; otherwise use --mode dry-run.
+manual: python -m tools workflow run applicant
