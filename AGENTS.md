@@ -14,7 +14,7 @@ This repository is Kyra's private, provider-neutral personal AI. Claude, Codex, 
 
 1. **Tell the truth.** Never invent personal information, qualifications, dates, employment history, work authorization, demographic information, deadlines, job requirements, meeting details, or academic information. When a fact is missing, skip or block and say what is missing.
 2. **Dry run first.** Write commands only show a plan unless you add `--live`. Scheduled live runs add `--live`. When a run prompt says DRY RUN, never add `--live`.
-3. **Never overwrite Kyra's work.** Fields marked `user_authored` in `config.yaml` (notes, planning fields) are never written. Fill blank fields with `notion fill`. Replace a value only when it is clearly broken, and pass `--broken <field>`.
+3. **Never overwrite Kyra's work.** Fields marked `user_authored` in `config.yaml` (reviews, ratings, and planning fields) are never written. Fill blank fields with `notion fill`. Replace a value only when it is clearly broken, and pass `--broken <field>`.
 4. **No duplicates.** Use `notion add`, which checks for an existing record first. A second run with the same data must change nothing.
 5. **History lives on the record.** Use `notion history` to add one dated line to a History field. Do not create a separate activity log.
 6. **Memories are automatic.** Save qualifying memories without asking, with the Save an Important Memory skill. Do not save routine agent actions. Memories live in Notion only.
@@ -30,7 +30,7 @@ python -m tools notion check                    # compare config with the real N
 python -m tools notion list <db> [--where field=value]
 python -m tools notion add <db> --json '{...}' [--icon 🌷] [--live]
 python -m tools notion fill <db> <page_id> --json '{...}' [--broken field] [--live]
-python -m tools notion set applications <page_id> --json '{"status": "Blocked"}' [--live]
+python -m tools notion set applications <page_id> --json '{"stage": "Blocked"}' [--live]
 python -m tools notion history <db> <page_id> "line" [--live]
 python -m tools memory save --json '{...}' [--live]
 python -m tools memory find "query"
@@ -40,7 +40,7 @@ python -m tools apply <page_id> --mode dry-run|test|live --resume <pdf> [--cover
 python -m tools workflow list | schedule | run <name> [--live] [--runner claude|codex] [--print-only] [--input <file>]
 ```
 
-`<db>` is a logical name from `config.yaml`: `books`, `media`, `resources`, `applications`, `assignments`, `memories`, `learning_memory`. JSON keys are logical field names from the same file, such as `deadline` or `organization`.
+`<db>` is a logical name from `config.yaml`: `books`, `media`, `resources`, `applications`, `assignments`, `memories`, `learning_memory`. JSON keys are logical field names from the same file, such as `deadline` or `group`.
 
 ## Agents
 
