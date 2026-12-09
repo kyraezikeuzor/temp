@@ -1,0 +1,269 @@
+"""Fill and submit one application form with Playwright.
+
+Modes:
+- dry-run: fill the form, take a screenshot, never submit.
+- test: submit only on local test pages (file:// or localhost).
+- live: submit anywhere, only when applicant.live_submission_enabled is true.
+
+Every stop that cannot be completed truthfully raises Blocked with a reason,
+a screenshot path, and no answer values in the error details.
+State is saved after each step, so a re-run never submits twice.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import asdict, dataclass, field
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import urlparse
+
+from ..errors import Blocked
+from .answers import answer_key_for, is_demographic
+
+CAPTCHA_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']",
+                     "iframe[src*='turnstile']", ".g-recaptcha", ".h-captcha", "[data-sitekey]"]
+CAPTCHA_TEXT = re.compile(r"verify (that )?you are (a )?human|i'?m not a robot", re.I)
+ASSESSMENT_TEXT = re.compile(r"\b(online assessment|coding (challenge|assessment)|timed (test|assessment)|"
+                             r"hackerrank|codility|codesignal)\b", re.I)
+LOGIN_TEXT = re.compile(r"\b(verification code|one[- ]time (code|password)|verify your (email|identity)|"
+                        r"two[- ]factor)\b", re.I)
+CONFIRM_TEXT = re.compile(r"thank you for (applying|your application)|application (was |has been )?"
+                          r"(received|submitted)|we('ve| have) received your application", re.I)
+DECLINE_OPTION = re.compile(r"decline|prefer not|do not wish|don'?t wish|not to (say|answer|disclose)", re.I)
+
+
+@dataclass
+class ApplicationState:
+    application_id: str
+    url: str
+    step: str = "new"                 # new, filled, submitted, confirmed, blocked
+    mode: str = "dry-run"
+    filled: list[dict] = field(default_factory=list)   # label and source only, never the value
+    screenshots: list[str] = field(default_factory=list)
+    blocked: dict | None = None
+    confirmation: str | None = None
+    updated: str = ""
+
+    @classmethod
+    def load(cls, state_dir: Path, application_id: str, url: str) -> "ApplicationState":
+        path = state_dir / f"{_safe(application_id)}.json"
+        if path.exists():
+            return cls(**json.loads(path.read_text()))
+        return cls(application_id=application_id, url=url)
+
+    def save(self, state_dir: Path) -> None:
+        state_dir.mkdir(parents=True, exist_ok=True)
+        self.updated = datetime.now().isoformat(timespec="seconds")
+        (state_dir / f"{_safe(self.application_id)}.json").write_text(json.dumps(asdict(self), indent=2))
+
+
+def _safe(text: str) -> str:
+    return re.sub(r"[^A-Za-z0-9_.-]", "_", text)[:80]
+
+
+def is_test_url(url: str) -> bool:
+    parsed = urlparse(url)
+    return parsed.scheme == "file" or parsed.hostname in ("localhost", "127.0.0.1")
+
+
+def launch_browser(playwright):
+    """Use PERSONAL_AI_CHROMIUM when the bundled browser does not match the installed Playwright."""
+    path = os.environ.get("PERSONAL_AI_CHROMIUM")
+    return playwright.chromium.launch(executable_path=path) if path else playwright.chromium.launch()
+
+
+def _label_for(page, el) -> str:
+    return el.evaluate("""(el) => {
+        const byFor = el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
+        const wrap = el.closest('label');
+        const legend = el.closest('fieldset') && el.closest('fieldset').querySelector('legend');
+        return (byFor && byFor.innerText) || (wrap && wrap.innerText) || el.getAttribute('aria-label')
+            || (legend && legend.innerText) || el.getAttribute('placeholder') || el.name || '';
+    }""").strip()
+
+
+class ApplicationRunner:
+    def __init__(self, *, answers: dict[str, str], documents: dict[str, str],
+                 extra_answers: dict[str, str] | None = None, mode: str = "dry-run",
+                 live_enabled: bool = False, demographic_policy: str | None = None,
+                 state_dir: Path = Path(".state/applications"),
+                 screenshots_dir: Path = Path(".state/screenshots")):
+        if mode not in ("dry-run", "test", "live"):
+            raise ValueError("mode must be dry-run, test, or live")
+        self.answers = answers
+        self.documents = documents                  # {"resume": path, "cover_letter": path}
+        self.extra = {k.strip().lower(): v for k, v in (extra_answers or {}).items()}
+        self.mode = mode
+        self.live_enabled = live_enabled
+        self.demographic_policy = demographic_policy
+        self.state_dir = Path(state_dir)
+        self.screenshots_dir = Path(screenshots_dir)
+
+    # ------------------------------------------------------------------ public
+
+    def run(self, page, application_id: str, url: str) -> ApplicationState:
+        state = ApplicationState.load(self.state_dir, application_id, url)
+        state.mode = self.mode
+        if state.step in ("submitted", "confirmed"):
+            # Never submit twice. A submitted-but-unconfirmed run needs a human check.
+            if state.step == "submitted":
+                self._block(page, state, "error", "an earlier run submitted without a confirmation; "
+                            "check the employer site before retrying", screenshot=False)
+            return state
+        if self.mode == "live" and not self.live_enabled:
+            self._block(page, state, "live_submission_disabled",
+                        "live submission is turned off in config", screenshot=False)
+        state.blocked = None
+        state.filled = []
+        page.goto(url)
+        self._check_blockers(page, state)
+        self._fill(page, state)
+        state.step = "filled"
+        state.screenshots.append(self._screenshot(page, application_id, "filled"))
+        state.save(self.state_dir)
+        if self.mode == "dry-run" or (self.mode == "test" and not is_test_url(url)):
+            return state
+        self._submit(page, state)
+        return state
+
+    # ----------------------------------------------------------------- helpers
+
+    def _screenshot(self, page, application_id: str, tag: str) -> str:
+        self.screenshots_dir.mkdir(parents=True, exist_ok=True)
+        path = self.screenshots_dir / f"{_safe(application_id)}-{tag}.png"
+        page.screenshot(path=str(path), full_page=True)
+        return str(path)
+
+    def _block(self, page, state: ApplicationState, reason: str, message: str,
+               screenshot: bool = True, **details) -> None:
+        shot = self._screenshot(page, state.application_id, f"blocked-{reason}") if screenshot else None
+        if shot:
+            state.screenshots.append(shot)
+        state.step = "blocked"
+        state.blocked = {"reason": reason, "message": message, "screenshot": shot, **details}
+        state.save(self.state_dir)
+        raise Blocked(reason, message, screenshot=shot, **details)
+
+    def _check_blockers(self, page, state: ApplicationState) -> None:
+        text = page.inner_text("body")
+        if any(page.query_selector(s) for s in CAPTCHA_SELECTORS) or CAPTCHA_TEXT.search(text):
+            self._block(page, state, "captcha", "the page has a CAPTCHA")
+        if ASSESSMENT_TEXT.search(text):
+            self._block(page, state, "assessment", "the application requires an assessment")
+        if LOGIN_TEXT.search(text) or page.query_selector("input[type=password]"):
+            self._block(page, state, "login_verification", "the page asks for login or verification")
+
+    def _fields(self, page):
+        return page.query_selector_all(
+            "form input:not([type=hidden]):not([type=submit]):not([type=button]), form select, form textarea")
+
+    def _fill(self, page, state: ApplicationState) -> None:
+        handled_radio_groups: set[str] = set()
+        for el in self._fields(page):
+            kind = (el.get_attribute("type") or el.evaluate("e => e.tagName")).lower()
+            label = _label_for(page, el)
+            required = el.get_attribute("required") is not None or el.get_attribute("aria-required") == "true"
+            if kind == "radio":
+                group = el.get_attribute("name") or label
+                if group in handled_radio_groups:
+                    continue
+                handled_radio_groups.add(group)
+            if kind == "file":
+                self._fill_file(page, state, el, label, required)
+            elif is_demographic(label):
+                self._fill_demographic(page, state, el, kind, label, required)
+            else:
+                self._fill_answer(page, state, el, kind, label, required)
+
+    def _fill_file(self, page, state, el, label, required) -> None:
+        lower = label.lower()
+        doc = "cover_letter" if "cover" in lower else "resume" if re.search(r"resume|résumé|cv\b", lower) else None
+        path = self.documents.get(doc) if doc else None
+        if path and Path(path).exists():
+            el.set_input_files(path)
+            state.filled.append({"label": label, "source": f"document:{doc}"})
+        elif required:
+            self._block(page, state, "missing_fact", "a required document is not available", field=label)
+
+    def _fill_demographic(self, page, state, el, kind, label, required) -> None:
+        policy = self.demographic_policy
+        if policy is None:
+            self._block(page, state, "demographics_not_configured",
+                        "set applicant.demographic_questions before autonomous submission", field=label)
+        key = label.strip().lower()
+        if policy == "use_context_file" and key in self.extra:
+            self._set_value(page, state, el, kind, label, self.extra[key], "context")
+            return
+        if self._choose_option(el, kind, DECLINE_OPTION):
+            state.filled.append({"label": label, "source": "policy:decline"})
+        elif required:
+            self._block(page, state, "missing_fact", "no truthful default for a required voluntary question",
+                        field=label)
+
+    def _fill_answer(self, page, state, el, kind, label, required) -> None:
+        extra = self.extra.get(label.strip().lower())
+        key = answer_key_for(label)
+        value = extra if extra is not None else self.answers.get(key) if key else None
+        if value is None and key == "full name":
+            first, last = self.answers.get("first name"), self.answers.get("last name")
+            value = f"{first} {last}" if first and last else None
+        if value is None:
+            if required:
+                self._block(page, state, "missing_fact", "a required question has no truthful answer",
+                            field=label)
+            return
+        self._set_value(page, state, el, kind, label, value, "question" if extra is not None else f"answer:{key}")
+
+    def _set_value(self, page, state, el, kind, label, value, source) -> None:
+        if kind == "select":
+            options = el.evaluate("e => Array.from(e.options).map(o => o.label)")
+            match = next((o for o in options if o.strip().lower() == value.strip().lower()), None)
+            if match is None:
+                self._block(page, state, "missing_fact", "no option matches the saved answer", field=label)
+            el.select_option(label=match)
+        elif kind in ("radio", "checkbox"):
+            if not self._choose_option(el, kind, re.compile(rf"^\s*{re.escape(value)}\s*$", re.I)):
+                self._block(page, state, "missing_fact", "no option matches the saved answer", field=label)
+        else:
+            el.fill(value)
+        state.filled.append({"label": label, "source": source})
+
+    def _choose_option(self, el, kind, pattern: re.Pattern) -> bool:
+        if kind == "select":
+            for option in el.evaluate("e => Array.from(e.options).map(o => o.label)"):
+                if pattern.search(option):
+                    el.select_option(label=option)
+                    return True
+            return False
+        name = el.get_attribute("name")
+        group = el.evaluate_handle(
+            "(e, n) => Array.from(e.form.querySelectorAll(`input[name=\"${n}\"]`))", name)
+        for item in group.get_properties().values():
+            radio = item.as_element()
+            option_label = radio.evaluate(
+                "e => (e.labels && e.labels[0] && e.labels[0].innerText) || e.value || ''")
+            if pattern.search(option_label):
+                radio.check()
+                return True
+        return False
+
+    def _submit(self, page, state: ApplicationState) -> None:
+        button = page.query_selector("form [type=submit], form button:not([type=button])")
+        if not button:
+            self._block(page, state, "unsupported_step", "no submit button was found")
+        state.step = "submitted"
+        state.save(self.state_dir)
+        button.click()
+        page.wait_for_load_state()
+        text = page.inner_text("body")
+        found = CONFIRM_TEXT.search(text)
+        state.screenshots.append(self._screenshot(page, state.application_id, "submitted"))
+        if not found:
+            self._block(page, state, "error", "the form was sent, but no confirmation appeared",
+                        screenshot=False)
+        state.step = "confirmed"
+        state.confirmation = found.group(0)
+        state.save(self.state_dir)
