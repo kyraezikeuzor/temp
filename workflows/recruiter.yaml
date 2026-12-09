@@ -1,0 +1,12 @@
+# Recruiter workflow. Runs on a schedule or by hand with the manual command.
+name: Recruiter
+agent: recruiter
+trigger:
+  type: schedule
+  cadence: weekdays
+steps:
+- agent: recruiter
+  task: Find new verified opportunities and add them to Applications with a decision.
+then:
+- applicant
+manual: python -m tools workflow run recruiter
