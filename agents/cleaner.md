@@ -55,7 +55,7 @@ Nightly. Manual run: `python -m tools workflow run cleaner`.
 ## Restrictions
 
 - Never replace information Kyra entered unless it is clearly broken.
-- Never rewrite Kyra's notes or personal writing. Notes fields are marked `user_authored` and the tools refuse to write them.
+- Never rewrite Kyra's notes or personal writing. Review, rating, status, and date columns are marked `user_authored` and the tools refuse to write them.
 - Do not guess. Skip an ambiguous item and report it.
 - A second run with no new data must change nothing.
 - Follow `context/preferences.md` and the rules in `AGENTS.md`.
