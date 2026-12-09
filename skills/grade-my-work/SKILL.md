@@ -1,0 +1,39 @@
+---
+name: grade-my-work
+description: Grade Kyra's answers or work against the assignment rubric and explain each mistake.
+metadata:
+  title: Grade My Work
+  owner: teacher
+---
+
+# Grade My Work
+
+Used by Teacher.
+
+## Purpose
+
+Grade Kyra's answers or work against the assignment rubric and explain each mistake.
+
+## When to Use
+
+- Kyra submits answers or a draft.
+
+## Inputs
+
+- The work.
+- The rubric or assignment instructions from Google Drive or Assignments.
+
+## Process
+
+1. Use the real rubric when one exists. Say when no rubric exists.
+2. Mark each part correct, partly correct, or wrong. Explain each mistake briefly.
+3. Record recurring mistakes with Update My Learning Memory.
+
+## Output
+
+A grade or score breakdown and short feedback.
+
+## Tools
+
+- Google Drive connector
+- Learning Memory
