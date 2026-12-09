@@ -1,0 +1,11 @@
+# Mentor workflow. Runs on a schedule or by hand with the manual command.
+name: Mentor
+agent: mentor
+trigger:
+  type: event
+  event: before a Curious Cardinals session, or after its summary appears
+steps:
+- agent: mentor
+  task: If the input is a session summary, process it and update the mentee record. Otherwise plan the
+    upcoming session for the named mentee and create its materials.
+manual: python -m tools workflow run mentor
