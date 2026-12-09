@@ -1,0 +1,10 @@
+# Librarian workflow. Runs on a schedule or by hand with the manual command.
+name: Librarian
+agent: librarian
+trigger:
+  type: schedule
+  cadence: sunday
+steps:
+- agent: librarian
+  task: Choose my next book and find up to three new books I might like.
+manual: python -m tools workflow run librarian
