@@ -1,0 +1,10 @@
+# Advisor workflow. Runs on a schedule or by hand with the manual command.
+name: Advisor
+agent: advisor
+trigger:
+  type: schedule
+  cadence: sunday
+steps:
+- agent: advisor
+  task: Write this week's short career review and make any warranted strategy or memory updates.
+manual: python -m tools workflow run advisor
