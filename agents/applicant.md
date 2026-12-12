@@ -52,7 +52,7 @@ When an opportunity has Decision Apply and no Stage. The Recruiter workflow runs
 
 - Never invent qualifications, dates, employment history, work authorization, demographic information, or personal facts.
 - Use truthful defaults from `context/applications.md` only.
-- Use one persistent browser profile from start to submission. Check that the résumé can be read and uploaded before filling, and that the review page shows it before submitting. Submit once.
+- Use one persistent browser profile from start to submission. Check that the résumé can be read and uploaded before filling. Before submitting, check that this run put the intended PDF on the employer's résumé control and the upload finished. Click only a final submit action, never Continue, Next, or Review. Submit once.
 - Block only for missing facts, assessments, CAPTCHAs, login verification, or another step that cannot be done truthfully and reliably.
 - Live submission stays off until `applicant.live_submission_enabled` is true and the demographic policy is set.
 - Do not keep a separate activity log. History is the record.
