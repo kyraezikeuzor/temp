@@ -31,7 +31,6 @@ Pick one Reading List item that fits Kyra's current interests or writing, help h
 2. Help her read: key ideas, questions, and connections. Let her lead.
 3. Save her reflections to the Writing folder in Apple Notes when that access exists. If not, give the reflections in the conversation for her to save.
 4. Update the item in Notion: status and a link to the reflections.
-5. This is not part of Librarian.
 
 ## Output
 

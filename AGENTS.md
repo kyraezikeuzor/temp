@@ -49,7 +49,6 @@ python -m tools workflow list | schedule | run <name> [--live] [--runner claude|
 | Applicant | When an opportunity becomes Apply | `agents/applicant.md` |
 | Registrar | Every morning, before a briefing | `agents/registrar.md` |
 | Advisor | Sunday | `agents/advisor.md` |
-| Librarian | Sunday | `agents/librarian.md` |
 | Mentor | Before and after each Curious Cardinals session | `agents/mentor.md` |
 | Notetaker | When a transcript or summary appears | `agents/notetaker.md` |
 | Assistant | On demand, `/brief` | `agents/assistant.md` |

@@ -11,7 +11,6 @@ A private assistant system that does recurring work in the background. It runs t
 | Applicant | After Recruiter marks Apply | Tailors documents, fills the form, submits, and writes the result in History. Stops as Blocked when it cannot answer truthfully. |
 | Registrar | Every morning | Keeps Assignments matched with Canvas. |
 | Advisor | Sunday | A short weekly career review. |
-| Librarian | Sunday | Picks one book to focus on and a few new releases. |
 | Mentor | Around Curious Cardinals sessions | Agendas before, notes and next steps after. |
 | Notetaker | When a transcript appears | Notes, decisions, and action items on the right Notion page. |
 | Assistant | `/brief` | What needs attention today. |
