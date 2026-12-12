@@ -22,7 +22,7 @@ Review a week of applications and outcomes to find what works and what does not.
 
 - Applications database.
 - `context/career.md`
-- Career memories.
+- `context/career.md`
 
 ## Process
 
@@ -38,4 +38,3 @@ Three to six short findings.
 ## Tools
 
 - `python -m tools notion list applications`
-- `python -m tools memory find`

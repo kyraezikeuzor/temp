@@ -14,4 +14,4 @@ Skills this agent uses:
 - skills/answer-application-questions/SKILL.md
 - skills/upload-application-documents/SKILL.md
 - skills/record-an-application/SKILL.md
-- skills/find-relevant-memories/SKILL.md
+- skills/find-related-records/SKILL.md

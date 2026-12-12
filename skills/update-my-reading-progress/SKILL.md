@@ -26,7 +26,7 @@ Record the reading progress or status that Kyra reports for a book.
 
 1. Find the book with `python -m tools notion list books --where title="<title>"`.
 2. Change only the progress or status that Kyra gave, through the Notion connector.
-3. Save a memory only for a meaningful finish, such as a book that changed her thinking.
+3. Add a History line with Update a Record only for a meaningful finish, such as a book that changed her thinking.
 
 ## Output
 

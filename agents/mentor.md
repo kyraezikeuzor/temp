@@ -7,7 +7,7 @@ skills:
 - create-mentoring-materials
 - process-a-session-summary
 - update-a-mentee-record
-- save-an-important-memory
+- update-a-record
 ---
 
 # Mentor
@@ -42,7 +42,7 @@ Before an upcoming session, and after a new session summary is available. Manual
 - Create Mentoring Materials (`skills/create-mentoring-materials/SKILL.md`)
 - Process a Session Summary (`skills/process-a-session-summary/SKILL.md`)
 - Update a Mentee Record (`skills/update-a-mentee-record/SKILL.md`)
-- Save an Important Memory (`skills/save-an-important-memory/SKILL.md`)
+- Update a Record (`skills/update-a-record/SKILL.md`)
 
 ## Restrictions
 

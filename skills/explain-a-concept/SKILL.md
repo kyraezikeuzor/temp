@@ -21,15 +21,15 @@ Explain an academic concept at Kyra's level, using the course's own materials an
 ## Inputs
 
 - The concept and course.
-- Obsidian notes, Google Drive readings, Learning Memory.
+- Obsidian notes, Google Drive readings, Reviews.
 
 ## Process
 
-1. Check Learning Memory for what helped before with this concept.
+1. Check Reviews for what helped before with this concept.
 2. Use the course's own terms and examples from notes and readings.
 3. Start with what the idea does. Then give one worked example.
 4. End with one quick question to check understanding.
-5. Use Update My Learning Memory if the explanation style worked or failed.
+5. Use Update My Reviews if the explanation style worked or failed.
 
 ## Output
 
@@ -39,4 +39,4 @@ A clear explanation in the conversation.
 
 - Obsidian notes
 - Google Drive connector
-- Learning Memory
+- Reviews

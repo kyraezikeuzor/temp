@@ -1,6 +1,6 @@
 ---
 name: answer-application-questions
-description: Write truthful answers to custom application questions from context files and memories.
+description: Write truthful answers to custom application questions from context files and related records.
 metadata:
   title: Answer Application Questions
   owner: applicant
@@ -12,7 +12,7 @@ Used by Applicant.
 
 ## Purpose
 
-Write truthful answers to custom application questions from context files and memories.
+Write truthful answers to custom application questions from context files and related records.
 
 ## When to Use
 
@@ -22,7 +22,7 @@ Write truthful answers to custom application questions from context files and me
 
 - The questions as they appear on the form.
 - Context files.
-- Relevant memories.
+- Related records from Find Related Records.
 
 ## Process
 
@@ -39,4 +39,4 @@ A JSON answers file.
 ## Tools
 
 - Context files
-- `python -m tools memory find`
+- `python -m tools notion list`

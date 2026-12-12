@@ -27,7 +27,7 @@ Grade Kyra's answers or work against the assignment rubric and explain each mist
 
 1. Use the real rubric when one exists. Say when no rubric exists.
 2. Mark each part correct, partly correct, or wrong. Explain each mistake briefly.
-3. Record recurring mistakes with Update My Learning Memory.
+3. Record recurring mistakes with Update My Reviews.
 
 ## Output
 
@@ -36,4 +36,4 @@ A grade or score breakdown and short feedback.
 ## Tools
 
 - Google Drive connector
-- Learning Memory
+- Reviews

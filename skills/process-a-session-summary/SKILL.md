@@ -28,7 +28,7 @@ Turn a Curious Cardinals session summary into progress notes, next steps, and de
 1. Read the summary. Find work completed, decisions, blockers, assignments, and dates.
 2. Do not add a fact that the summary does not state.
 3. Use Update a Mentee Record to save the result.
-4. If a mentoring milestone qualifies, use Save an Important Memory. Keep mentee details out of the memory.
+4. If a mentoring milestone qualifies, use Update a Record. Keep mentee details off records other than the mentee page.
 
 ## Output
 
