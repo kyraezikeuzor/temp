@@ -22,7 +22,7 @@ Make a short practice quiz that targets weak and due-for-review concepts.
 ## Inputs
 
 - Course and topic.
-- Learning Memory.
+- Reviews.
 
 ## Process
 
@@ -37,4 +37,4 @@ A quiz, and then results.
 
 ## Tools
 
-- Learning Memory
+- Reviews

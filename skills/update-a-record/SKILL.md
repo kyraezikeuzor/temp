@@ -29,7 +29,7 @@ Add a lasting outcome, decision, or lesson to the record it belongs to. Context 
 1. Check that it qualifies. It must help a future agent understand Kyra, advise her, or describe her experience. Routine agent actions do not qualify.
 2. Find where it belongs:
    - An application, book, media item, resource, or assignment: that row's History field.
-   - A course concept: use Update My Learning Memory instead.
+   - A course concept: use Update My Reviews instead.
    - A project, position, or meeting: that project's Notion page.
    - A lasting career strategy, preference, or point about Kyra's writing voice: `context/career.md`, `context/preferences.md`, or `context/writing.md`.
 3. Find the row with `python -m tools notion list <db> --where field=value`. If no record fits, say so. Do not create a catch-all record.
