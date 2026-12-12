@@ -44,7 +44,7 @@ python -m tools workflow list | schedule | run <name> [--live] [--runner claude|
 
 | Agent | Trigger | Role file |
 | --- | --- | --- |
-| Cleaner | Nightly | `agents/cleaner.md` |
+| Organizer | Nightly | `agents/organizer.md` |
 | Recruiter | Weekday mornings | `agents/recruiter.md` |
 | Applicant | When an opportunity becomes Apply | `agents/applicant.md` |
 | Registrar | Every morning, before a briefing | `agents/registrar.md` |

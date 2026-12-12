@@ -6,7 +6,7 @@ A private assistant system that does recurring work in the background. It runs t
 
 | Agent | When | What it does |
 | --- | --- | --- |
-| Cleaner | Nightly | Fills blank fields in Books, Media, Resources, and Applications. Never changes what you wrote. |
+| Organizer | Nightly | Fills blank fields in Books, Media, Resources, and Applications, and checks on Sundays that Notion and Drive still match. Never changes what you wrote. |
 | Recruiter | Weekday mornings | Finds open jobs, internships, and labs from official sources. Adds them to Applications as Apply, Review, or Skip. |
 | Applicant | After Recruiter marks Apply | Tailors documents, fills the form, submits, and writes the result in History. Stops as Blocked when it cannot answer truthfully. |
 | Registrar | Every morning | Keeps Assignments matched with Canvas. |
@@ -81,10 +81,10 @@ Edit the files in `context/`. Every `TODO` is something agents will not guess. P
 ### 7. Try a dry run
 
 ```bash
-python -m tools workflow run cleaner
+python -m tools workflow run organizer
 ```
 
-This shows what Cleaner would change. When it looks right, add `--live`.
+This shows what Organizer would change. When it looks right, add `--live`.
 
 ### 8. Choose run times
 

@@ -1,7 +1,7 @@
-"""Phase 3: Cleaner fills blanks, never overwrites, and is idempotent."""
+"""Phase 3: Organizer fills blanks, never overwrites, and is idempotent."""
 
 from tools.notion.records import WritePlan
-from tools.scheduling.jobs import cleaner_pass
+from tools.scheduling.jobs import organizer_pass
 
 BOOK = {"title": "Kindred", "author": "Octavia E. Butler", "cover": "https://img/kindred.jpg",
         "genre": "Fiction & Literature", "published": "1979-06-01"}
@@ -12,7 +12,7 @@ def run(config, notion, **kw):
     kw.setdefault("book_lookup", lambda title, author: BOOK if title == "Kindred" else None)
     kw.setdefault("media_lookup", lambda title, kind, year: None)
     kw.setdefault("link_check", lambda url: {"url": url, "state": "ok", "status": 200})
-    return cleaner_pass(config, plan, notion, **kw), plan
+    return organizer_pass(config, plan, notion, **kw), plan
 
 
 def test_fills_blank_fields_and_keeps_kyras_values(config, notion, seed, table):
@@ -62,7 +62,7 @@ def test_moved_link_is_repaired_and_dead_link_reported(config, notion, seed, tab
 def test_dry_run_changes_nothing(config, notion, seed):
     seed("books", {"title": "Kindred"})
     plan = WritePlan(dry_run=True)
-    cleaner_pass(config, plan, notion, book_lookup=lambda t, a: BOOK, media_lookup=lambda *a: None,
+    organizer_pass(config, plan, notion, book_lookup=lambda t, a: BOOK, media_lookup=lambda *a: None,
                  link_check=lambda url: {"state": "ok"})
     assert notion.writes == []
     assert plan.writes()
@@ -71,6 +71,6 @@ def test_dry_run_changes_nothing(config, notion, seed):
 def test_missing_tmdb_key_is_reported_not_fatal(config, notion, seed):
     seed("media", {"title": "Arrival"})
     plan = WritePlan(dry_run=True)
-    report = cleaner_pass(config, plan, notion, book_lookup=lambda t, a: None,
+    report = organizer_pass(config, plan, notion, book_lookup=lambda t, a: None,
                           link_check=lambda url: {"state": "ok"})
     assert any(e.get("code") == "missing_secret" for e in report["errors"])

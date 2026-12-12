@@ -1,0 +1,12 @@
+# Organizer workflow. Runs on a schedule or by hand with the manual command.
+name: Organizer
+agent: organizer
+trigger:
+  type: schedule
+  cadence: nightly
+steps:
+- job: organizer_pass
+- agent: organizer
+  task: Handle each item in needs_agent with the matching Organizer skill. Skip any item that you cannot
+    settle from a reliable source. On Sundays, also run Check Notion and Drive and report what no longer matches.
+manual: python -m tools workflow run organizer

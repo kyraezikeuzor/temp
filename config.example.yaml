@@ -18,7 +18,7 @@ runner:
 # Run times stay empty until you choose a runner and a scheduler.
 # Use 24-hour "HH:MM" in the timezone above.
 schedule:
-  cleaner: {cadence: nightly, time: null}
+  organizer: {cadence: nightly, time: null}
   recruiter: {cadence: weekdays, time: null}
   registrar: {cadence: daily, time: null}
   advisor: {cadence: sunday, time: null}

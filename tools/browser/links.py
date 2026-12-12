@@ -1,4 +1,4 @@
-"""Check links for the Cleaner. A link is "clearly broken" only on 404 or 410.
+"""Check links for the Organizer. A link is "clearly broken" only on 404 or 410.
 A permanent redirect gives a safe repair target."""
 
 from __future__ import annotations

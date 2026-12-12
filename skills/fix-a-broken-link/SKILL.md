@@ -3,12 +3,12 @@ name: fix-a-broken-link
 description: Repair a link that returns 404 or 410 by finding the same resource at its new address.
 metadata:
   title: Fix a Broken Link
-  owner: cleaner
+  owner: organizer
 ---
 
 # Fix a Broken Link
 
-Used by Cleaner.
+Used by Organizer.
 
 ## Purpose
 
@@ -16,7 +16,7 @@ Repair a link that returns 404 or 410 by finding the same resource at its new ad
 
 ## When to Use
 
-- Cleaner reports a link that returns 404 or 410.
+- Organizer reports a link that returns 404 or 410.
 
 ## Inputs
 
