@@ -17,7 +17,7 @@ This repository is Kyra's private, provider-neutral personal AI. Claude, Codex, 
 3. **Never overwrite Kyra's work.** Fields marked `user_authored` in `config.yaml` (reviews, ratings, and planning fields) are never written. Fill blank fields with `notion fill`. Replace a value only when it is clearly broken, and pass `--broken <field>`.
 4. **No duplicates.** Use `notion add`, which checks for an existing record first. A second run with the same data must change nothing.
 5. **History lives on the record.** Use `notion history` to add one dated line to a History field. Do not create a separate activity log.
-6. **Memories are automatic.** Save qualifying memories without asking, with the Save an Important Memory skill. Do not save routine agent actions. Memories live in Notion only.
+6. **Context lives on records.** Add qualifying outcomes, decisions, and lessons to the record they belong to, without asking, with the Update a Record skill. Lasting strategy and preferences go in `context/`. Do not record routine agent actions. There is no separate memory store.
 7. **No secrets in Git.** Tokens, database IDs, and logins come from environment variables or the runner's secret store. Never print them.
 8. **No external messages** unless a workflow explicitly allows it. No live meeting recording.
 9. **Keep output short.**
@@ -32,15 +32,13 @@ python -m tools notion add <db> --json '{...}' [--icon 🌷] [--live]
 python -m tools notion fill <db> <page_id> --json '{...}' [--broken field] [--live]
 python -m tools notion set applications <page_id> --json '{"stage": "Blocked"}' [--live]
 python -m tools notion history <db> <page_id> "line" [--live]
-python -m tools memory save --json '{...}' [--live]
-python -m tools memory find "query"
 python -m tools media book "<title>" [--author "<name>"]
 python -m tools media movie|show "<title>" [--year 2020]
 python -m tools apply <page_id> --mode dry-run|test|live --resume <pdf> [--cover-letter <pdf>] [--answers <json>]
 python -m tools workflow list | schedule | run <name> [--live] [--runner claude|codex] [--print-only] [--input <file>]
 ```
 
-`<db>` is a logical name from `config.yaml`: `books`, `media`, `resources`, `applications`, `assignments`, `memories`, `learning_memory`. JSON keys are logical field names from the same file, such as `deadline` or `group`.
+`<db>` is a logical name from `config.yaml`: `books`, `media`, `resources`, `applications`, `assignments`, `learning_memory`. JSON keys are logical field names from the same file, such as `deadline` or `group`.
 
 ## Agents
 

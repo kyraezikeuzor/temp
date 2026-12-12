@@ -17,7 +17,7 @@ A private assistant system that does recurring work in the background. It runs t
 | Assistant | `/brief` | What needs attention today. |
 | Teacher | `/study`, `/learn`, `/notes` | Study help that remembers what you know. |
 
-Other commands: `/read` works through your Reading List. `/remember` saves a memory now.
+Other commands: `/read` works through your Reading List. `/remember` adds something important to the record it belongs to.
 
 ## Setup
 
@@ -46,7 +46,7 @@ cp .env.example .env
 Your Books, Media, Resources, Applications, and Assignments columns are already mapped in `config.example.yaml`. Applications and Assignments already have the extra columns the agents need.
 
 1. Create a Notion integration at notion.so/my-integrations.
-2. Share each database with the integration: Books, Media, Resources, Applications, Assignments, and later Memories and Learning Memory.
+2. Share each database with the integration: Books, Media, Resources, Applications, Assignments, and later Learning Memory.
 3. Copy each database ID into `.env`. The ID is the 32-character part of the database link.
 4. Check it:
 
