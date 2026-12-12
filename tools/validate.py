@@ -42,6 +42,9 @@ def validate(root: Path = ROOT) -> list[str]:
         desc = s.meta.get("description") or ""
         if not (20 <= len(desc) <= 1024):
             problems.append(f"{where}: description must be 20 to 1024 characters")
+        # Runners pick a skill by its description, so it must say when to use it.
+        if not re.search(r"\bUse (when|after|before)\b", desc):
+            problems.append(f"{where}: description must say when to use the skill ('Use when ...')")
         meta = s.meta.get("metadata") or {}
         title = meta.get("title")
         if not title:
