@@ -45,6 +45,8 @@ class Blocked(PersonalAIError):
         "login_verification",
         "unsupported_step",
         "demographics_not_configured",
+        "preflight_failed",
+        "resume_not_verified",
         "live_submission_disabled",
         "invalid_statement",
         "unverified_text",

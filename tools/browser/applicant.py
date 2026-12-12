@@ -45,6 +45,7 @@ class ApplicationState:
     filled: list[dict] = field(default_factory=list)   # label and source only, never the value
     screenshots: list[str] = field(default_factory=list)
     blocked: dict | None = None
+    checks: list[str] = field(default_factory=list)    # preflight and review checks that passed
     confirmation: str | None = None
     updated: str = ""
 
@@ -74,6 +75,16 @@ def launch_browser(playwright):
     """Use PERSONAL_AI_CHROMIUM when the bundled browser does not match the installed Playwright."""
     path = os.environ.get("PERSONAL_AI_CHROMIUM")
     return playwright.chromium.launch(executable_path=path) if path else playwright.chromium.launch()
+
+
+def open_profile(playwright, profile_dir: Path, headless: bool = False):
+    """Open the Applicant's own persistent browser profile. Sign-ins made there stay for later runs."""
+    profile_dir = Path(profile_dir)
+    profile_dir.mkdir(parents=True, exist_ok=True)
+    options = {"headless": headless}
+    if os.environ.get("PERSONAL_AI_CHROMIUM"):
+        options["executable_path"] = os.environ["PERSONAL_AI_CHROMIUM"]
+    return playwright.chromium.launch_persistent_context(str(profile_dir), **options)
 
 
 def _label_for(page, el) -> str:
@@ -126,6 +137,8 @@ class ApplicationRunner:
                         "live submission is turned off in config", screenshot=False)
         state.blocked = None
         state.filled = []
+        state.checks = []
+        self._preflight(page, state)
         page.goto(url)
         try:
             page.wait_for_load_state("networkidle", timeout=20000)
@@ -138,6 +151,7 @@ class ApplicationRunner:
         state.save(self.state_dir)
         if self.mode == "dry-run" or (self.mode == "test" and not is_test_url(url)):
             return state
+        self._verify_resume(page, state)
         if self.mode == "live":
             self._check_final_statements(page, state)
         self._submit(page, state)
@@ -160,6 +174,46 @@ class ApplicationRunner:
         state.blocked = {"reason": reason, "message": message, "screenshot": shot, **details}
         state.save(self.state_dir)
         raise Blocked(reason, message, screenshot=shot, **details)
+
+    def _preflight(self, page, state: ApplicationState) -> None:
+        """Before filling anything, prove this runner can read the résumé and upload it."""
+        path = self.documents.get("resume")
+        if not path or not Path(path).exists():
+            self._block(page, state, "missing_fact", "the résumé is not available to this runner",
+                        screenshot=False, field="resume")
+        try:
+            readable = Path(path).read_bytes()[:5] == b"%PDF-"
+        except OSError:
+            readable = False
+        if not readable:
+            self._block(page, state, "preflight_failed", "this runner cannot read the résumé as a PDF",
+                        screenshot=False, field="resume")
+        page.set_content("<input type=file id=probe>")
+        try:
+            page.set_input_files("#probe", path)
+            uploaded = page.eval_on_selector("#probe", "el => el.files.length && el.files[0].size > 0 "
+                                             "? el.files[0].name : ''")
+        except Exception:
+            uploaded = ""
+        if uploaded != Path(path).name:
+            self._block(page, state, "preflight_failed", "this runner cannot upload files",
+                        screenshot=False, field="resume")
+        state.checks.append("preflight: résumé readable and uploadable")
+        state.save(self.state_dir)
+
+    def _verify_resume(self, page, state: ApplicationState) -> None:
+        """On the review page, the résumé this run uploaded must be the one shown."""
+        uploaded = any(f.get("source") == "document:resume" for f in state.filled)
+        if not uploaded and not re.search(r"resume|résumé|\bcv\b", page.inner_text("body"), re.I):
+            return                                  # this form takes no résumé
+        name = Path(self.documents["resume"]).name
+        held = page.evaluate("""(name) => [...document.querySelectorAll('input[type=file]')]
+            .some(i => [...i.files].some(f => f.name === name))""", name)
+        if not held and name not in page.inner_text("body"):
+            self._block(page, state, "resume_not_verified",
+                        "the review page does not show the résumé this run uploaded", field="resume")
+        state.checks.append(f"review: résumé {name} shown")
+        state.save(self.state_dir)
 
     def _check_blockers(self, page, state: ApplicationState) -> None:
         text = page.inner_text("body")

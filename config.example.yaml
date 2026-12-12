@@ -162,3 +162,7 @@ applicant:
   demographic_questions: null
   screenshots_dir: .state/screenshots
   state_dir: .state/applications
+  # The Applicant's own persistent browser profile. Kyra signs in here once; later runs reuse it.
+  profile_dir: .state/browser-profile
+  # Keep false so Kyra can finish a sign-in step in the same window.
+  headless: false

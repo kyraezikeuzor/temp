@@ -230,3 +230,52 @@ def test_final_gate_keeps_known_contact_facts_private(tmp_path, monkeypatch):
     monkeypatch.setattr(applicant, "check_statement", check)
     r._check_final_statements(Mock(), applicant.ApplicationState("gate", "about:blank"))
     check.assert_not_called()
+
+
+def test_preflight_and_review_checks_pass_before_submit(tmp_path, resume, page):
+    state = runner(tmp_path, resume).run(page, "app-pre", url("simple.html"))
+    assert state.step == "confirmed"
+    assert state.checks == ["preflight: résumé readable and uploadable", "review: résumé resume.pdf shown"]
+
+
+def test_unreadable_resume_blocks_before_filling(tmp_path, page):
+    bad = tmp_path / "resume.pdf"
+    bad.write_text("not a pdf")
+    with pytest.raises(Blocked) as err:
+        runner(tmp_path, str(bad)).run(page, "app-bad", url("simple.html"))
+    assert err.value.reason == "preflight_failed"
+    assert page.url == "about:blank"                          # the employer page was never opened
+
+
+def test_review_page_without_the_resume_blocks(tmp_path, resume, page, monkeypatch):
+    from tools.browser.applicant import ApplicationRunner
+    monkeypatch.setattr(ApplicationRunner, "_fill_file", lambda *a, **k: None)
+    with pytest.raises(Blocked) as err:
+        runner(tmp_path, resume).run(page, "app-review", url("simple.html"))
+    assert err.value.reason == "resume_not_verified"
+
+
+def test_profile_persists_between_runs(tmp_path):
+    import threading
+    from tools.browser.applicant import open_profile
+    profile, result = tmp_path / "profile", {}
+
+    def run():                                      # own thread: the module already holds a Playwright session
+        try:
+            with playwright.sync_playwright() as p:
+                context = open_profile(p, profile, headless=True)
+                context.add_cookies([{"name": "signed_in", "value": "1", "url": "https://example.com",
+                                      "expires": 4102444800}])
+                context.close()
+                context = open_profile(p, profile, headless=True)
+                result["names"] = [c["name"] for c in context.cookies("https://example.com")]
+                context.close()
+        except Exception as exc:
+            result["error"] = exc
+
+    thread = threading.Thread(target=run)
+    thread.start()
+    thread.join()
+    if "error" in result:
+        pytest.skip(f"Chromium is not available: {result['error']}")
+    assert "signed_in" in result["names"]

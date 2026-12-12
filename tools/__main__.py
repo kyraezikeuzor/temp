@@ -196,7 +196,7 @@ def _apply(args, config: Config) -> int:
     from playwright.sync_api import sync_playwright
 
     from .browser.answers import parse_answers
-    from .browser.applicant import ApplicationRunner, launch_browser
+    from .browser.applicant import ApplicationRunner, open_profile
     from .browser.record import blocked_from_error, mark_applying, record_result
     from .notion.connect import open_table
     from .notion.records import WritePlan
@@ -224,8 +224,10 @@ def _apply(args, config: Config) -> int:
     )
     mark_applying(table, record)
     with sync_playwright() as p:
-        browser = launch_browser(p)
-        page = browser.new_page()
+        # One persistent profile, owned by this runner, from preflight through submission.
+        browser = open_profile(p, ROOT / config.get("applicant.profile_dir", ".state/browser-profile"),
+                               headless=bool(config.get("applicant.headless", False)))
+        page = browser.pages[0] if browser.pages else browser.new_page()
         try:
             state = runner.run(page, record.id, url)
         except Blocked as exc:
