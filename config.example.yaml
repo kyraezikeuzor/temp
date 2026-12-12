@@ -21,7 +21,7 @@ schedule:
   organizer: {cadence: nightly, time: null}
   recruiter: {cadence: weekdays, time: null}
   registrar: {cadence: daily, time: null}
-  advisor: {cadence: sunday, time: null}
+  career-review: {cadence: sunday, time: null}
 
 notion:
   token_env: NOTION_TOKEN

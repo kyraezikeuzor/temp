@@ -7,10 +7,9 @@ A private assistant system that does recurring work in the background. It runs t
 | Agent | When | What it does |
 | --- | --- | --- |
 | Organizer | Nightly | Fills blank fields in Books, Media, Resources, and Applications, and checks on Sundays that Notion and Drive still match. Never changes what you wrote. |
-| Recruiter | Weekday mornings | Finds open jobs, internships, and labs from official sources. Adds them to Applications as Apply, Review, or Skip. |
+| Recruiter | Weekday mornings, and Sunday | Finds open jobs, internships, labs, and writing venues from official sources. Adds them to Applications as Apply, Review, or Skip. On Sundays, writes a short career review. |
 | Applicant | After Recruiter marks Apply | Tailors documents, fills the form, submits, and writes the result in History. Stops as Blocked when it cannot answer truthfully. |
 | Registrar | Every morning | Keeps Assignments matched with Canvas. |
-| Advisor | Sunday | A short weekly career review. |
 | Mentor | Around Curious Cardinals sessions | Agendas before, notes and next steps after. |
 | Notetaker | When a transcript appears | Notes, decisions, and action items on the right Notion page. |
 | Assistant | On demand | What needs attention today. |
