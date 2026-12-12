@@ -58,7 +58,7 @@ notion:
       fields:
         title: {name: Name, type: title}
         link: {name: Link, type: url}
-        kind: {name: Type, type: select}                                # Tool, Reference, Literature, Article, Highlight
+        kind: {name: Type, type: select}                                # Recipe, Tool, Reference, Reading
         summary: {name: Description, type: rich_text}
         status: {name: Status, type: status, user_authored: true}
         favorite: {name: Favorite, type: checkbox, user_authored: true}

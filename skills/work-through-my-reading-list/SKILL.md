@@ -1,6 +1,6 @@
 ---
 name: work-through-my-reading-list
-description: Pick one Reading List item that fits Kyra's current interests or writing, help her read and think through it, and save her reflections.
+description: Pick one unread Reading item from Resources that fits Kyra's interests or writing, help her think through it, and save her reflections.
 metadata:
   title: Work Through My Reading List
   owner: shared
@@ -12,24 +12,23 @@ Shared skill.
 
 ## Purpose
 
-Pick one Reading List item that fits Kyra's current interests or writing, help her read and think through it, and save her reflections.
+Pick one unread Reading item from Resources that fits Kyra's current interests or writing, help her read and think through it, and save her reflections.
 
 ## When to Use
 
-- Kyra asks for it.
+- Kyra asks for something to read, or to work through her reading list.
 
 ## Inputs
 
-- Notion Reading List.
+- Resources rows with Type Reading and Status Inbox or Active, the same rows as the Readings view: `python -m tools notion list resources --where kind=Reading`.
 - `context/writing.md`
-- Related Resources rows and their History.
 
 ## Process
 
 1. Pick one item that connects to her current interests or writing. Give one sentence of reason.
 2. Help her read: key ideas, questions, and connections. Let her lead.
 3. Save her reflections to the Writing folder in Apple Notes when that access exists. If not, give the reflections in the conversation for her to save.
-4. Update the item in Notion: status and a link to the reflections.
+4. Add a dated History line to the item with a link to the reflections: `python -m tools notion history resources <page_id> "line"`. Leave Status for Kyra.
 
 ## Output
 
@@ -37,5 +36,6 @@ Reflections saved and the item updated.
 
 ## Tools
 
-- Notion connector
+- `python -m tools notion list`
+- `python -m tools notion history`
 - Apple Notes when available
