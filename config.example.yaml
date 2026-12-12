@@ -97,16 +97,6 @@ notion:
         status: {name: Status, type: status, user_authored: true}
         kind: {name: Type, type: select, user_authored: true}
         history: {name: History, type: rich_text, append_only: true}
-    memories:
-      id_env: NOTION_MEMORIES_DB
-      dedupe_on: [[name]]
-      fields:
-        name: {name: Name, type: title}
-        date: {name: Date, type: date}
-        type: {name: Type, type: select}
-        group: {name: Group, type: rich_text}
-        summary: {name: Summary, type: rich_text}
-        why: {name: Why It Matters, type: rich_text}
     learning_memory:
       id_env: NOTION_LEARNING_MEMORY_DB
       dedupe_on: [[concept, course]]

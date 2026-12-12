@@ -68,13 +68,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("line")
     _write_flags(p)
 
-    memory = sub.add_parser("memory").add_subparsers(dest="action", required=True)
-    p = memory.add_parser("save")
-    p.add_argument("--json", required=True, help='{"name", "type", "summary", "why", "group", "date", "icon"}')
-    _write_flags(p)
-    p = memory.add_parser("find")
-    p.add_argument("query")
-
     media = sub.add_parser("media").add_subparsers(dest="action", required=True)
     p = media.add_parser("book")
     p.add_argument("title")
@@ -167,20 +160,6 @@ def _dispatch(args) -> int:
             elif args.action == "history":
                 table.append_history(record, args.line)
         print(plan.to_json())
-        return 0
-
-    if args.command == "memory":
-        from .notion.memories import find_relevant, save_memory
-        plan = WritePlan(dry_run=_dry_run(args, config) if args.action == "save" else True)
-        table = open_table(config, "memories", plan)
-        if args.action == "find":
-            _print([{"id": r.id, **r.values} for r in find_relevant(table, args.query)])
-            return 0
-        data = json.loads(args.json)
-        outcome, record = save_memory(table, name=data["name"], type=data["type"], summary=data["summary"],
-                                      why=data.get("why", ""), group=data.get("group", ""),
-                                      when=data.get("date"), icon=data.get("icon"))
-        _print({"outcome": outcome, "page_id": record.id, "plan": json.loads(plan.to_json())})
         return 0
 
     if args.command == "media":
