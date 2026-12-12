@@ -38,7 +38,7 @@ python -m tools apply <page_id> --mode dry-run|test|live --resume <pdf> [--cover
 python -m tools workflow list | schedule | run <name> [--live] [--runner claude|codex] [--print-only] [--input <file>]
 ```
 
-`<db>` is a logical name from `config.yaml`: `books`, `media`, `resources`, `applications`, `assignments`, `learning_memory`. JSON keys are logical field names from the same file, such as `deadline` or `group`.
+`<db>` is a logical name from `config.yaml`: `books`, `media`, `resources`, `applications`, `assignments`, `reviews`. JSON keys are logical field names from the same file, such as `deadline` or `group`.
 
 ## Agents
 

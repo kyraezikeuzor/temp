@@ -9,7 +9,7 @@ skills:
 - plan-a-study-session
 - review-my-mistakes
 - save-what-i-learned
-- update-my-learning-memory
+- update-my-reviews
 - upload-my-handwritten-notes
 ---
 
@@ -28,21 +28,21 @@ On demand. Commands: `/study`, `/learn`, `/notes`. Manual run: `python -m tools 
 - Obsidian academic notes.
 - Google Drive assignments, syllabi, readings, and documents.
 - Assignments database.
-- Learning Memory database.
+- Reviews database.
 - `context/academic.md`
 
 ## Tools
 
 - Obsidian vault folder
 - Google Drive connector
-- `python -m tools notion add learning_memory`
+- `python -m tools notion add reviews`
 - `python -m tools notion history`
 
 ## Outputs
 
 - Explanations and practice in the conversation.
 - Polished notes in Obsidian.
-- Progress, weaknesses, and review history in Learning Memory.
+- Progress, weaknesses, and review history in Reviews.
 
 ## Skills
 
@@ -52,7 +52,7 @@ On demand. Commands: `/study`, `/learn`, `/notes`. Manual run: `python -m tools 
 - Plan a Study Session (`skills/plan-a-study-session/SKILL.md`)
 - Review My Mistakes (`skills/review-my-mistakes/SKILL.md`)
 - Save What I Learned (`skills/save-what-i-learned/SKILL.md`)
-- Update My Learning Memory (`skills/update-my-learning-memory/SKILL.md`)
+- Update My Reviews (`skills/update-my-reviews/SKILL.md`)
 - Upload My Handwritten Notes (`skills/upload-my-handwritten-notes/SKILL.md`)
 
 ## Restrictions

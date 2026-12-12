@@ -1,6 +1,6 @@
 ---
 name: plan-a-study-session
-description: Plan and run a focused study session from deadlines and Learning Memory.
+description: Plan and run a focused study session from deadlines and Reviews.
 metadata:
   title: Plan a Study Session
   owner: teacher
@@ -13,7 +13,7 @@ Used by Teacher. Command: `/study`.
 
 ## Purpose
 
-Plan and run a focused study session from deadlines and Learning Memory.
+Plan and run a focused study session from deadlines and Reviews.
 
 ## When to Use
 
@@ -22,7 +22,7 @@ Plan and run a focused study session from deadlines and Learning Memory.
 ## Inputs
 
 - Assignments database.
-- Learning Memory.
+- Reviews.
 - Available time.
 
 ## Process
@@ -30,7 +30,7 @@ Plan and run a focused study session from deadlines and Learning Memory.
 1. Find near deadlines and concepts due for review.
 2. Plan blocks: review, practice, and one hard problem.
 3. Run the plan with Explain a Concept, Create a Practice Quiz, and Grade My Work.
-4. Update Learning Memory at the end.
+4. Update Reviews at the end.
 
 ## Output
 
@@ -39,4 +39,4 @@ A session plan, then a short result summary.
 ## Tools
 
 - `python -m tools notion list assignments`
-- Learning Memory
+- Reviews

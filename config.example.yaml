@@ -97,17 +97,18 @@ notion:
         status: {name: Status, type: status, user_authored: true}
         kind: {name: Type, type: select, user_authored: true}
         history: {name: History, type: rich_text, append_only: true}
-    learning_memory:
-      id_env: NOTION_LEARNING_MEMORY_DB
+    reviews:
+      id_env: NOTION_REVIEWS_DB
       dedupe_on: [[concept, course]]
       fields:
-        concept: {name: Concept, type: title}
-        course: {name: Course, type: select}
+        concept: {name: Name, type: title}
+        course: {name: Course, type: relation}                          # page in the Courses database
         state: {name: State, type: select}        # Weak, Learning, Mastered
         mistakes: {name: Mistakes, type: rich_text}
         explanation_style: {name: What Helps, type: rich_text}
         last_practiced: {name: Last Practiced, type: date}
         next_review: {name: Next Review, type: date}
+        source: {name: Source, type: url}                               # the assignment, lecture, or notes it came from
         history: {name: History, type: rich_text, append_only: true}
 
 canvas:
