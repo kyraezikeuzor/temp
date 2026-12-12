@@ -6,9 +6,8 @@ skills:
 - review-my-job-search
 - recommend-career-next-steps
 - improve-my-application-strategy
-- update-my-career-memory
-- save-an-important-memory
-- find-relevant-memories
+- update-a-record
+- find-related-records
 ---
 
 # Advisor
@@ -25,32 +24,30 @@ Every Sunday. Manual run: `python -m tools workflow run advisor`.
 
 - Applications database.
 - `context/career.md`
-- Career memories.
+- Past Applications rows and their History.
 
 ## Tools
 
 - `python -m tools notion list applications`
-- `python -m tools memory find`
-- `python -m tools memory save`
+- `python -m tools notion history`
 
 ## Outputs
 
 - A short weekly career review in the conversation.
 - Occasional, dated edits to Recruiter Guidance in `context/career.md`.
-- Important career lessons or decisions in Memories.
+- Important career lessons or decisions as dated lines in `context/career.md`.
 
 ## Skills
 
 - Review My Job Search (`skills/review-my-job-search/SKILL.md`)
 - Recommend Career Next Steps (`skills/recommend-career-next-steps/SKILL.md`)
 - Improve My Application Strategy (`skills/improve-my-application-strategy/SKILL.md`)
-- Update My Career Memory (`skills/update-my-career-memory/SKILL.md`)
-- Save an Important Memory (`skills/save-an-important-memory/SKILL.md`)
-- Find Relevant Memories (`skills/find-relevant-memories/SKILL.md`)
+- Update a Record (`skills/update-a-record/SKILL.md`)
+- Find Related Records (`skills/find-related-records/SKILL.md`)
 
 ## Restrictions
 
 - Keep the review short.
 - Change Recruiter guidance only for a lasting pattern.
-- Save only important lessons or decisions as memories.
+- Record only important lessons or decisions.
 - Follow `context/preferences.md` and the rules in `AGENTS.md`.

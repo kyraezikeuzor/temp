@@ -7,5 +7,5 @@ trigger:
 requires_input: true
 steps:
 - agent: notetaker
-  task: Turn the input into notes, update the right project page, and save qualifying memories.
+  task: Turn the input into notes, update the right project page, and record qualifying milestones or lessons.
 manual: python -m tools workflow run notetaker --input <file>

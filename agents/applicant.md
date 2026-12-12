@@ -9,7 +9,7 @@ skills:
 - answer-application-questions
 - upload-application-documents
 - record-an-application
-- find-relevant-memories
+- find-related-records
 ---
 
 # Applicant
@@ -28,14 +28,14 @@ When an opportunity has Decision Apply and no Stage. The Recruiter workflow runs
 - `context/resume.sh`
 - `context/applications.md`
 - `context/writing.md`
-- Relevant memories.
+- Related records.
 
 ## Tools
 
 - `python -m tools apply` (Playwright)
 - `python -m tools notion history`
 - `python -m tools notion set`
-- `python -m tools memory find`
+- `python -m tools notion list`
 
 ## Outputs
 
@@ -50,7 +50,7 @@ When an opportunity has Decision Apply and no Stage. The Recruiter workflow runs
 - Answer Application Questions (`skills/answer-application-questions/SKILL.md`)
 - Upload Application Documents (`skills/upload-application-documents/SKILL.md`)
 - Record an Application (`skills/record-an-application/SKILL.md`)
-- Find Relevant Memories (`skills/find-relevant-memories/SKILL.md`)
+- Find Related Records (`skills/find-related-records/SKILL.md`)
 
 ## Restrictions
 

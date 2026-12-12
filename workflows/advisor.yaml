@@ -6,5 +6,5 @@ trigger:
   cadence: sunday
 steps:
 - agent: advisor
-  task: Write this week's short career review and make any warranted strategy or memory updates.
+  task: Write this week's short career review and make any warranted strategy or record updates.
 manual: python -m tools workflow run advisor
