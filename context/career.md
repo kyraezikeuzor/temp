@@ -1,20 +1,59 @@
 # Career
 
+## Background
+
+- School: Columbia University, Columbia College
+- Degree: Bachelor of Arts, Computer Science
+- Enrolled: September 2025. Expected graduation: May 2029.
+- Current standing: Sophomore. Currently enrolled.
+- GPA: 3.61/4.0 (last recorded)
+- Work eligibility: US citizen. No visa sponsorship needed now or later.
+
+## Experience
+
+- Computational Biology Research Intern, Rice University
+- Research Intern, UTHealth Houston
+- Athena Intern, Hack Club
+- Full-Stack Software Developer Contractor, Connect Me
+- Founder and Executive Director, Omelora
+- Research Mentor, Curious Cardinals
+
 ## Role Interests
 
-- TODO
+Employment type: Internship. Target season: Summer 2027.
+
+- Software Engineering
+- Full-Stack Engineering
+- Machine Learning Engineering
+- Data Science and Analytics
+- Computational Biology
+- Computational Epidemiology
+- Health Informatics
+- Computational Research
+
+Put technical roles with clear scientific, healthcare, or social impact first. Include general software engineering roles too.
 
 ## Industries and Fields
 
-- TODO
+- Healthcare technology
+- Life sciences
+- Digital health
+- Global health
+- Biotechnology
+- Applied AI
 
 ## Locations
 
-- TODO (cities, remote, hybrid)
+- New York
+- California
+- Remote
 
 ## Constraints
 
-- TODO (dates, hours, pay floor, anything that rules a role out)
+- Skip a role that needs graduation before 2029.
+- Skip a role that needs graduate enrollment.
+- Skip a role that needs rising-senior standing.
+- Hours and pay floor: TODO
 
 ## Long-Term Direction
 
@@ -24,4 +63,4 @@ TODO
 
 Advisor edits this section only when a pattern lasts. Each change has a date and a reason.
 
-- TODO
+- None yet.
