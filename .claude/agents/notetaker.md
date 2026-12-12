@@ -11,5 +11,4 @@ Skills this agent uses:
 - skills/turn-a-meeting-into-notes/SKILL.md
 - skills/find-meeting-action-items/SKILL.md
 - skills/update-a-project-from-a-meeting/SKILL.md
-- skills/save-important-meeting-memories/SKILL.md
-- skills/save-an-important-memory/SKILL.md
+- skills/update-a-record/SKILL.md

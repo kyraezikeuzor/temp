@@ -12,4 +12,4 @@ Skills this agent uses:
 - skills/create-mentoring-materials/SKILL.md
 - skills/process-a-session-summary/SKILL.md
 - skills/update-a-mentee-record/SKILL.md
-- skills/save-an-important-memory/SKILL.md
+- skills/update-a-record/SKILL.md

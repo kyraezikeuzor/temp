@@ -68,7 +68,7 @@ A command is a short name for an on-demand skill. When Kyra types one, open the 
 | `/learn` | Save What I Learned | `skills/save-what-i-learned/SKILL.md` |
 | `/notes` | Upload My Handwritten Notes | `skills/upload-my-handwritten-notes/SKILL.md` |
 | `/read` | Work Through My Reading List | `skills/work-through-my-reading-list/SKILL.md` |
-| `/remember` | Save an Important Memory | `skills/save-an-important-memory/SKILL.md` |
+| `/remember` | Update a Record | `skills/update-a-record/SKILL.md` |
 | `/study` | Plan a Study Session | `skills/plan-a-study-session/SKILL.md` |
 <!-- commands:end -->
 
