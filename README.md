@@ -10,8 +10,7 @@ A private assistant system that does recurring work in the background. It runs t
 | Recruiter | Weekday mornings, and Sunday | Finds open jobs, internships, labs, and writing venues from official sources. Adds them to Applications as Apply, Review, or Skip. On Sundays, writes a short career review. |
 | Applicant | After Recruiter marks Apply | Tailors documents, fills the form, submits, and writes the result in History. Stops as Blocked when it cannot answer truthfully. |
 | Registrar | Every morning | Keeps Assignments matched with Canvas. |
-| Mentor | Around Curious Cardinals sessions | Agendas before, notes and next steps after. |
-| Notetaker | When a transcript appears | Notes, decisions, and action items on the right Notion page. |
+| Notetaker | When a transcript appears, and before Curious Cardinals sessions | Notes and action items on the right Work or Projects page. Agendas and materials before each mentoring session. |
 | Assistant | On demand | What needs attention today. |
 | Teacher | On demand | Study help that remembers what you know. |
 
@@ -133,7 +132,7 @@ The browser tests need Chromium. If the installed Playwright cannot find its bro
 
 - Keep this repository private.
 - Secrets live in `.env` or your runner's secret store, never in Git.
-- Mentee pages stay private and hold only what mentoring needs.
+- Mentee notes live only in the Curious Cardinals log and hold only what mentoring needs.
 - No live meeting recording.
 - No messages are sent unless a workflow says so.
 

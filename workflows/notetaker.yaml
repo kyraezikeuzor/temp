@@ -1,11 +1,12 @@
-# Notetaker workflow. Runs on a schedule or by hand with the manual command.
+# Notetaker workflow. Runs when a file appears, or by hand with the manual command.
 name: Notetaker
 agent: notetaker
 trigger:
   type: event
-  event: a transcript or summary file appears
+  event: a transcript or summary file appears, or before a Curious Cardinals session
 requires_input: true
 steps:
 - agent: notetaker
-  task: Turn the input into notes, update the right project page, and record qualifying milestones or lessons.
-manual: python -m tools workflow run notetaker --input <file>
+  task: If the input is a transcript or summary, turn it into notes and save them on the right Work or Projects page.
+    If it names an upcoming Curious Cardinals session, plan the session and create its materials.
+manual: python -m tools workflow run notetaker --input <file or note>

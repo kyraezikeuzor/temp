@@ -48,8 +48,7 @@ python -m tools workflow list | schedule | run <name> [--live] [--runner claude|
 | Recruiter | Weekday mornings; career review on Sunday | `agents/recruiter.md` |
 | Applicant | When an opportunity becomes Apply | `agents/applicant.md` |
 | Registrar | Every morning, before a briefing | `agents/registrar.md` |
-| Mentor | Before and after each Curious Cardinals session | `agents/mentor.md` |
-| Notetaker | When a transcript or summary appears | `agents/notetaker.md` |
+| Notetaker | When a transcript or summary appears, and before Curious Cardinals sessions | `agents/notetaker.md` |
 | Assistant | On demand | `agents/assistant.md` |
 | Teacher | On demand | `agents/teacher.md` |
 

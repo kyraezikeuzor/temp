@@ -33,7 +33,7 @@ def test_every_agent_has_a_workflow_and_wrapper():
 
 
 def test_spec_skill_count():
-    assert len(load_skills()) == 33
+    assert len(load_skills()) == 30
 
 
 def test_no_real_config_or_env_is_tracked():
