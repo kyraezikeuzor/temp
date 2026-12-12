@@ -235,7 +235,7 @@ def test_final_gate_keeps_known_contact_facts_private(tmp_path, monkeypatch):
 def test_preflight_and_review_checks_pass_before_submit(tmp_path, resume, page):
     state = runner(tmp_path, resume).run(page, "app-pre", url("simple.html"))
     assert state.step == "confirmed"
-    assert state.checks == ["preflight: résumé readable and uploadable", "review: résumé resume.pdf shown"]
+    assert state.checks == ["preflight: résumé readable and uploadable", "review: résumé resume.pdf selected and uploaded"]
 
 
 def test_unreadable_resume_blocks_before_filling(tmp_path, page):
@@ -279,3 +279,30 @@ def test_profile_persists_between_runs(tmp_path):
     if "error" in result:
         pytest.skip(f"Chromium is not available: {result['error']}")
     assert "signed_in" in result["names"]
+
+
+@pytest.fixture
+def real_pdf(tmp_path):
+    path = tmp_path / "resume.pdf"
+    path.write_bytes(b"%PDF-1.4 the corrected resume")
+    return str(path)
+
+
+def test_previously_attached_resume_does_not_count(tmp_path, real_pdf, page):
+    with pytest.raises(Blocked) as err:
+        runner(tmp_path, real_pdf).run(page, "app-prior", url("prior-resume.html"))
+    assert err.value.reason == "resume_not_verified"
+    assert not page.evaluate("window.sent === true")
+
+
+def test_same_name_but_different_file_does_not_count(tmp_path, real_pdf, page):
+    with pytest.raises(Blocked) as err:
+        runner(tmp_path, real_pdf).run(page, "app-swap", url("swapped-resume.html"))
+    assert err.value.reason == "resume_not_verified"
+
+
+def test_failed_upload_blocks(tmp_path, real_pdf, page):
+    with pytest.raises(Blocked) as err:
+        runner(tmp_path, real_pdf).run(page, "app-upload", url("upload-error.html"))
+    assert err.value.reason == "resume_not_verified"
+

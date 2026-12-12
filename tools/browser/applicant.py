@@ -33,6 +33,9 @@ LOGIN_TEXT = re.compile(r"\b(verification code|one[- ]time (code|password)|verif
                         r"two[- ]factor)\b", re.I)
 CONFIRM_TEXT = re.compile(r"thank you for (applying|your application)|application (was |has been )?"
                           r"(received|submitted)|we('ve| have) received your application", re.I)
+UPLOAD_BUSY = re.compile(r"\b(uploading|processing (your )?(file|resume|résumé)|scanning)\b", re.I)
+UPLOAD_ERROR = re.compile(r"upload (failed|error)|(could not|couldn'?t|unable to) (upload|attach)|"
+                          r"file (is )?too large|unsupported file|invalid file", re.I)
 DECLINE_OPTION = re.compile(r"decline|prefer not|do not wish|don'?t wish|not to (say|answer|disclose)", re.I)
 
 
@@ -60,6 +63,24 @@ class ApplicationState:
         state_dir.mkdir(parents=True, exist_ok=True)
         self.updated = datetime.now().isoformat(timespec="seconds")
         (state_dir / f"{_safe(self.application_id)}.json").write_text(json.dumps(asdict(self), indent=2))
+
+
+def _fnv(data: bytes) -> int:
+    """FNV-1a 32-bit. The same sum runs in the page, so the two can be compared."""
+    h = 0x811C9DC5
+    for b in data:
+        h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
+    return h
+
+
+FILE_SUM_JS = """async (el) => {
+    const f = el.files && el.files[0];
+    if (!f) return null;
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    let h = 0x811C9DC5;
+    for (const b of bytes) { h = Math.imul(h ^ b, 0x01000193) >>> 0; }
+    return {name: f.name, size: f.size, sum: h};
+}"""
 
 
 def _safe(text: str) -> str:
@@ -120,6 +141,7 @@ class ApplicationRunner:
         self.demographic_policy = demographic_policy
         self.state_dir = Path(state_dir)
         self.screenshots_dir = Path(screenshots_dir)
+        self._resume_control = None                 # the employer's résumé control this run filled
 
     # ------------------------------------------------------------------ public
 
@@ -138,6 +160,7 @@ class ApplicationRunner:
         state.blocked = None
         state.filled = []
         state.checks = []
+        self._resume_control = None
         self._preflight(page, state)
         page.goto(url)
         try:
@@ -202,17 +225,30 @@ class ApplicationRunner:
         state.save(self.state_dir)
 
     def _verify_resume(self, page, state: ApplicationState) -> None:
-        """On the review page, the résumé this run uploaded must be the one shown."""
-        uploaded = any(f.get("source") == "document:resume" for f in state.filled)
-        if not uploaded and not re.search(r"resume|résumé|\bcv\b", page.inner_text("body"), re.I):
+        """This run must have put the intended PDF on the employer's résumé control, and the upload must
+        have finished. A résumé already attached under the same file name does not count."""
+        control = self._resume_control
+        if control is None:
+            if re.search(r"resume|résumé|\bcv\b", page.inner_text("body"), re.I):
+                self._block(page, state, "resume_not_verified",
+                            "this run did not select a résumé on the employer's résumé control", field="resume")
             return                                  # this form takes no résumé
-        name = Path(self.documents["resume"]).name
-        held = page.evaluate("""(name) => [...document.querySelectorAll('input[type=file]')]
-            .some(i => [...i.files].some(f => f.name === name))""", name)
-        if not held and name not in page.inner_text("body"):
+        local = Path(self.documents["resume"]).read_bytes()
+        held = control.evaluate(FILE_SUM_JS)
+        if not held or held["name"] != Path(self.documents["resume"]).name \
+                or held["size"] != len(local) or held["sum"] != _fnv(local):
             self._block(page, state, "resume_not_verified",
-                        "the review page does not show the résumé this run uploaded", field="resume")
-        state.checks.append(f"review: résumé {name} shown")
+                        "the employer's résumé control does not hold the PDF this run selected", field="resume")
+        for _ in range(30):                         # wait up to 15 s for an upload to finish
+            if not UPLOAD_BUSY.search(page.inner_text("body")):
+                break
+            page.wait_for_timeout(500)
+        else:
+            self._block(page, state, "resume_not_verified", "the résumé upload did not finish", field="resume")
+        if UPLOAD_ERROR.search(page.inner_text("body")):
+            self._block(page, state, "resume_not_verified", "the employer reported a résumé upload error",
+                        field="resume")
+        state.checks.append(f"review: résumé {held['name']} selected and uploaded")
         state.save(self.state_dir)
 
     def _check_blockers(self, page, state: ApplicationState) -> None:
@@ -257,6 +293,8 @@ class ApplicationRunner:
         path = self.documents.get(doc) if doc else None
         if path and Path(path).exists():
             el.set_input_files(path)
+            if doc == "resume":
+                self._resume_control = el
             state.filled.append({"label": label, "source": f"document:{doc}"})
         elif required:
             self._block(page, state, "missing_fact", "a required document is not available", field=label)
