@@ -139,10 +139,6 @@ The browser tests need Chromium. If the installed Playwright cannot find its bro
 - No live meeting recording.
 - No messages are sent unless a workflow says so.
 
-## Credits
-
-Six development skills are adapted from [jmo-skills](https://github.com/23jmo/jmo-skills). See `THIRD_PARTY_NOTICES.md`. `collect-visual-feedback` uses the PolyForm Shield 1.0.0 license, not MIT.
-
 ## Not Built Yet
 
 These are open on purpose: the final repository name, the scheduler and run times, live meeting recording, Apple Notes output, the Curious Cardinals connection, and personal life folders.
