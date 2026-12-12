@@ -1,0 +1,26 @@
+<!doctype html>
+<html><body>
+<h1>Software Intern Application</h1>
+<div id="app"></div>
+<script>
+// Fields appear after a delay and sit outside any <form>, like a scripted job board.
+setTimeout(() => {
+  document.getElementById("app").innerHTML = `
+    <div class="entry"><label for="nm">Name</label><input id="nm" name="name" required></div>
+    <div class="entry"><label for="em">Email</label><input id="em" name="email" type="email" required></div>
+    <div class="entry"><label for="cv">Resume</label><input id="cv" type="file" required></div>
+    <div class="entry"><label for="onsite">Are you able to work on site five days per week?</label>
+      <div><button data-option="yes">Yes</button><button data-option="no">No</button>
+      <input type="checkbox" name="onsite" tabindex="-1"></div></div>
+    <div class="entry"><label>Which team interests you most?</label>
+      <div><input type="radio" id="t1" name="team" value="Product"><label for="t1">Product</label>
+      <input type="radio" id="t2" name="team" value="Research"><label for="t2">Research</label></div></div>
+    <button id="go">Submit Application</button>`;
+  document.querySelectorAll("[data-option]").forEach(b => b.onclick = () => {
+    document.querySelectorAll("[data-option]").forEach(x => x.setAttribute("aria-pressed", "false"));
+    b.setAttribute("aria-pressed", "true");
+  });
+  document.getElementById("go").onclick = () => { location.href = "confirmation.html"; };
+}, 300);
+</script>
+</body></html>

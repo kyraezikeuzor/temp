@@ -80,8 +80,15 @@ def _label_for(page, el) -> str:
         const byFor = el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
         const wrap = el.closest('label');
         const legend = el.closest('fieldset') && el.closest('fieldset').querySelector('legend');
+        let question = '';
+        for (let n = el.parentElement, i = 0; n && i < 6 && !question; n = n.parentElement, i++) {
+            const l = n.querySelector('legend, label');
+            if (l && !l.contains(el) && !(el.id && l.htmlFor === el.id)) question = l.innerText;
+        }
+        // A radio's own label is an option. The question is the group's legend or title.
+        if (el.type === 'radio') return ((legend && legend.innerText) || question || el.name || '').trim();
         return (byFor && byFor.innerText) || (wrap && wrap.innerText) || el.getAttribute('aria-label')
-            || (legend && legend.innerText) || el.getAttribute('placeholder') || el.name || '';
+            || (legend && legend.innerText) || question || el.getAttribute('placeholder') || el.name || '';
     }""").strip()
 
 
@@ -119,6 +126,10 @@ class ApplicationRunner:
         state.blocked = None
         state.filled = []
         page.goto(url)
+        try:
+            page.wait_for_load_state("networkidle", timeout=20000)
+        except Exception:
+            pass                                    # a page that never goes idle is checked as it is
         self._check_blockers(page, state)
         self._fill(page, state)
         state.step = "filled"
@@ -157,12 +168,17 @@ class ApplicationRunner:
             self._block(page, state, "login_verification", "the page asks for login or verification")
 
     def _fields(self, page):
+        scope = "form " if page.query_selector("form") else ""
         return page.query_selector_all(
-            "form input:not([type=hidden]):not([type=submit]):not([type=button]), form select, form textarea")
+            f"{scope}input:not([type=hidden]):not([type=submit]):not([type=button]), {scope}select, "
+            f"{scope}textarea")
 
     def _fill(self, page, state: ApplicationState) -> None:
         handled_radio_groups: set[str] = set()
-        for el in self._fields(page):
+        fields = self._fields(page)
+        if not fields:
+            self._block(page, state, "unsupported_step", "no application fields were found on the page")
+        for el in fields:
             kind = (el.get_attribute("type") or el.evaluate("e => e.tagName")).lower()
             label = _label_for(page, el)
             required = el.get_attribute("required") is not None or el.get_attribute("aria-required") == "true"
@@ -224,12 +240,25 @@ class ApplicationRunner:
             if match is None:
                 self._block(page, state, "missing_fact", "no option matches the saved answer", field=label)
             el.select_option(label=match)
+        elif kind == "checkbox" and self._click_choice_button(el, value):
+            pass
         elif kind in ("radio", "checkbox"):
             if not self._choose_option(el, kind, re.compile(rf"^\s*{re.escape(value)}\s*$", re.I)):
                 self._block(page, state, "missing_fact", "no option matches the saved answer", field=label)
         else:
             el.fill(value)
         state.filled.append({"label": label, "source": source})
+
+    def _click_choice_button(self, el, value: str) -> bool:
+        """Click the Yes or No button that some forms draw in place of a visible checkbox."""
+        button = el.evaluate_handle(
+            """(e, v) => Array.from(e.parentElement.querySelectorAll('button'))
+                .find(b => b.innerText.trim().toLowerCase() === v.trim().toLowerCase()) || null""", value)
+        button = button.as_element()
+        if not button:
+            return False
+        button.click()
+        return True
 
     def _choose_option(self, el, kind, pattern: re.Pattern) -> bool:
         if kind == "select":
@@ -240,7 +269,7 @@ class ApplicationRunner:
             return False
         name = el.get_attribute("name")
         group = el.evaluate_handle(
-            "(e, n) => Array.from(e.form.querySelectorAll(`input[name=\"${n}\"]`))", name)
+            "(e, n) => Array.from((e.form || document).querySelectorAll(`input[name=\"${n}\"]`))", name)
         for item in group.get_properties().values():
             radio = item.as_element()
             option_label = radio.evaluate(
@@ -252,6 +281,8 @@ class ApplicationRunner:
 
     def _submit(self, page, state: ApplicationState) -> None:
         button = page.query_selector("form [type=submit], form button:not([type=button])")
+        if not button and not page.query_selector("form"):
+            button = page.query_selector("button:has-text('Submit')")
         if not button:
             self._block(page, state, "unsupported_step", "no submit button was found")
         state.step = "submitted"

@@ -171,3 +171,20 @@ def test_blocked_result_is_recorded(tmp_path, resume, page, table, seed):
     assert record_result(apps, record, state, {"resume": resume}) == "Blocked"
     saved = apps.all(refresh=True)[0]
     assert saved.get("stage") == "Blocked" and "captcha" in saved.get("history")
+
+
+def test_scripted_form_without_form_element(tmp_path, resume, page):
+    extra = {"are you able to work on site five days per week?": "Yes",
+             "which team interests you most?": "Research", "name": "Test Person"}
+    state = runner(tmp_path, resume, extra_answers=extra).run(page, "app-scripted", url("scripted.html"))
+    assert state.step == "confirmed"
+    sources = {f["label"]: f["source"] for f in state.filled}
+    assert sources["Resume"] == "document:resume"
+    assert sources["Are you able to work on site five days per week?"] == "question"
+    assert sources["Which team interests you most?"] == "question"
+
+
+def test_page_without_fields_blocks(tmp_path, resume, page):
+    with pytest.raises(Blocked) as err:
+        runner(tmp_path, resume, mode="dry-run").run(page, "app-empty", url("empty.html"))
+    assert err.value.reason == "unsupported_step"
