@@ -1,6 +1,6 @@
 ---
 name: create-a-practice-quiz
-description: Make a short practice quiz that targets weak, due-for-review, and often-missed concepts from Reviews.
+description: "Make a short practice quiz from her weak, due, and often-missed concepts in Reviews, and go over mistakes. Use when Kyra asks to study for a quiz, test, midterm, or final, asks to be quizzed, wants practice problems, or wants to review her mistakes."
 metadata:
   title: Create a Practice Quiz
   owner: teacher

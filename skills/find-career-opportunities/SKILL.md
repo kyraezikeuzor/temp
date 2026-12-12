@@ -1,6 +1,6 @@
 ---
 name: find-career-opportunities
-description: Search official sources for open roles, labs, and programs, and for literary magazines and contests that fit Kyra's writing.
+description: "Search official sources for open roles, labs, and programs, and for literary magazines and contests that fit Kyra's writing. Use when Kyra asks to find internships, jobs, research positions, programs, or places to submit her writing."
 metadata:
   title: Find Career Opportunities
   owner: recruiter

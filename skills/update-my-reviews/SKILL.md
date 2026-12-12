@@ -1,6 +1,6 @@
 ---
 name: update-my-reviews
-description: Record weak concepts, mistakes, mastery, helpful explanation styles, and the next review date in the Reviews database.
+description: "Record weak concepts, mistakes, mastery, what helps, and the next review date in Reviews. Use after any practice, grading, or explanation, or when Kyra says she is weak on or has mastered a topic."
 metadata:
   title: Update My Reviews
   owner: teacher

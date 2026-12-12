@@ -1,6 +1,6 @@
 ---
 name: weekly-career-review
-description: Review a week of applications and outcomes, recommend a few next steps, and update Recruiter guidance when a pattern lasts.
+description: "Review a week of applications and outcomes, suggest a few next steps, and update Recruiter guidance when a pattern lasts. Use when Kyra asks how her job or internship search is going, or on the Sunday review."
 metadata:
   title: Weekly Career Review
   owner: recruiter

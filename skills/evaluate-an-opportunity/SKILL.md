@@ -1,6 +1,6 @@
 ---
 name: evaluate-an-opportunity
-description: Check an opportunity's requirements against Kyra's real background, then decide Apply, Review, or Skip with a short reason.
+description: "Check an opportunity's requirements against Kyra's real background and decide Apply, Review, or Skip with a short reason. Use when Kyra asks if she is eligible, whether she should apply, or if something is a good fit."
 metadata:
   title: Evaluate an Opportunity
   owner: recruiter

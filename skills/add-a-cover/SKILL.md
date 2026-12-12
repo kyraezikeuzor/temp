@@ -1,6 +1,6 @@
 ---
 name: add-a-cover
-description: Find the correct cover for a book or poster for a movie or show and set it when the record's cover is blank.
+description: "Find and set the cover for a book, or the poster for a movie or show, when the record has none. Use when Kyra adds a book or show without a cover, asks to fix missing covers, or Organizer reports one."
 metadata:
   title: Add a Cover
   owner: organizer

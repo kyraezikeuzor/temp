@@ -1,6 +1,6 @@
 ---
 name: fix-a-broken-link
-description: Repair a link that returns 404 or 410 by finding the same resource at its new address.
+description: "Repair a link that returns 404 or 410 by finding the same resource at its new address. Use when Kyra says a saved link is broken, dead, or not loading."
 metadata:
   title: Fix a Broken Link
   owner: organizer

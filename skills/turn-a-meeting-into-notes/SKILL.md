@@ -1,6 +1,6 @@
 ---
 name: turn-a-meeting-into-notes
-description: Turn a meeting transcript or platform summary into concise notes with decisions and action items, each with its owner and date.
+description: "Turn a meeting transcript or summary into short notes with decisions and action items, each with an owner and date. Use when Kyra shares a transcript, recording summary, or meeting notes, or asks what was decided."
 metadata:
   title: Turn a Meeting Into Notes
   owner: notetaker

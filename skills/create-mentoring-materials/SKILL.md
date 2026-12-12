@@ -1,6 +1,6 @@
 ---
 name: create-mentoring-materials
-description: Make a focused worksheet, example, outline, or practice set for one mentoring priority.
+description: "Make a worksheet, example, outline, or practice set for one mentoring priority. Use when Kyra asks for materials, practice, or handouts for a Curious Cardinals student."
 metadata:
   title: Create Mentoring Materials
   owner: notetaker

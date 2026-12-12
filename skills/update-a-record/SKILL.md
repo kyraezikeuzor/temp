@@ -1,6 +1,6 @@
 ---
 name: update-a-record
-description: Add a lasting outcome, decision, or lesson to the Notion record or context file it belongs to.
+description: "Add a lasting outcome, decision, or lesson to the Notion record or context file it belongs to. Use when Kyra says remember this, save this, log this, or shares news like an acceptance, award, or decision."
 metadata:
   title: Update a Record
   owner: shared

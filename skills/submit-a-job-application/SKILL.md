@@ -1,6 +1,6 @@
 ---
 name: submit-a-job-application
-description: Prepare documents, fill the official application form, submit it, and record the result in the Applications database.
+description: "Prepare documents, fill the official form, submit it, and record the result in Applications. Use when Kyra asks to apply to or submit an application for an opportunity marked Apply."
 metadata:
   title: Submit a Job Application
   owner: applicant

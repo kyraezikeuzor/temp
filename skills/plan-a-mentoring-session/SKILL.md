@@ -1,6 +1,6 @@
 ---
 name: plan-a-mentoring-session
-description: Create an agenda and teaching priorities for an upcoming Curious Cardinals session from the mentee's goals, progress, and open work.
+description: "Make an agenda and teaching priorities for an upcoming Curious Cardinals session from the student's log. Use when Kyra asks to prepare for or plan a session with a mentee."
 metadata:
   title: Plan a Mentoring Session
   owner: notetaker

@@ -1,6 +1,6 @@
 ---
 name: sync-canvas-with-my-assignments
-description: Keep the Notion Assignments database matched with Canvas without duplicates or changes to Kyra's planning fields.
+description: "Keep the Notion Assignments database matched with Canvas without duplicates or changes to her planning fields. Use when Kyra asks to sync Canvas, update her assignments, or check what is due on Canvas."
 metadata:
   title: Sync Canvas With My Assignments
   owner: registrar

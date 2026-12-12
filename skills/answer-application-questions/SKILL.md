@@ -1,6 +1,6 @@
 ---
 name: answer-application-questions
-description: Write truthful answers to custom application questions from context files and related records.
+description: "Write truthful answers to an application's custom questions from her context files and past records. Use when Kyra asks for help answering application, essay, or short-answer questions."
 metadata:
   title: Answer Application Questions
   owner: applicant

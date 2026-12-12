@@ -1,6 +1,6 @@
 ---
 name: update-a-project-from-a-meeting
-description: Add a meeting's notes, decisions, and actions to the right Work or Projects page in Notion, including the Curious Cardinals log.
+description: "Add a meeting's notes, decisions, and actions to the right Work or Projects page, including the Curious Cardinals log. Use after meeting notes are made, or when Kyra asks to log a meeting or session."
 metadata:
   title: Update a Project From a Meeting
   owner: notetaker

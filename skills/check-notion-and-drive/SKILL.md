@@ -1,6 +1,6 @@
 ---
 name: check-notion-and-drive
-description: Compare Notion databases with Google Drive folders and report anything that no longer matches one to one.
+description: "Compare Notion databases with Google Drive folders and report what no longer matches one to one. Use when Kyra asks whether Notion and Drive match, asks to audit her folders, or on the Sunday Organizer run."
 metadata:
   title: Check Notion and Drive
   owner: organizer

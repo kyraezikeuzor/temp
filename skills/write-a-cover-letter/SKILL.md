@@ -1,6 +1,6 @@
 ---
 name: write-a-cover-letter
-description: Write a short, specific cover letter in Kyra's voice that uses only true experience.
+description: "Write a short, specific cover letter in Kyra's voice using only true experience. Use when Kyra asks for a cover letter or a statement of interest for a role."
 metadata:
   title: Write a Cover Letter
   owner: applicant

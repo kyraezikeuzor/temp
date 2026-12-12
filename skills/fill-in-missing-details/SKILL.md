@@ -1,6 +1,6 @@
 ---
 name: fill-in-missing-details
-description: Fill blank fields in Books, Media, Resources, and Applications from a reliable source, and confirm application deadlines.
+description: "Fill blank fields in Books, Media, Resources, and Applications from a reliable source, and confirm application deadlines. Use when Kyra asks to fill in, clean up, or complete records, or to check a deadline."
 metadata:
   title: Fill In Missing Details
   owner: organizer

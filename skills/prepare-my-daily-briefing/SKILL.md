@@ -1,6 +1,6 @@
 ---
 name: prepare-my-daily-briefing
-description: 'Give Kyra a short overview of what needs attention today: deadlines, assignments, applications, and important email.'
+description: "Give Kyra a short overview of what needs attention today, from deadlines, assignments, applications, and important email. Use when Kyra asks what is on today, what she should do, what is due, or for a briefing."
 metadata:
   title: Prepare My Daily Briefing
   owner: assistant

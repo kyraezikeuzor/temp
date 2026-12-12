@@ -1,6 +1,6 @@
 ---
 name: upload-my-handwritten-notes
-description: Save phone scans of paper notes to the correct Obsidian class folder with a searchable transcription.
+description: "Save photos or scans of paper notes to the right Obsidian class folder with a searchable transcription. Use when Kyra shares pictures of handwritten notes or asks to upload her notes."
 metadata:
   title: Upload My Handwritten Notes
   owner: teacher

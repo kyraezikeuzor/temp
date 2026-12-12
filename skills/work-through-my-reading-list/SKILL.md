@@ -1,6 +1,6 @@
 ---
 name: work-through-my-reading-list
-description: Pick one unread Reading item from Resources that fits Kyra's interests or writing, help her think through it, and save her reflections.
+description: "Pick one unread Reading item from Resources that fits Kyra's interests or writing, help her think through it, and save her reflections. Use when Kyra asks for something to read or wants to work through her reading list."
 metadata:
   title: Work Through My Reading List
   owner: shared
