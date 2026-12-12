@@ -7,7 +7,6 @@ skills:
 - create-a-practice-quiz
 - grade-my-work
 - plan-a-study-session
-- review-my-mistakes
 - save-what-i-learned
 - update-my-reviews
 - upload-my-handwritten-notes
@@ -50,7 +49,6 @@ On demand, when Kyra asks for study help. Manual run: `python -m tools workflow 
 - Create a Practice Quiz (`skills/create-a-practice-quiz/SKILL.md`)
 - Grade My Work (`skills/grade-my-work/SKILL.md`)
 - Plan a Study Session (`skills/plan-a-study-session/SKILL.md`)
-- Review My Mistakes (`skills/review-my-mistakes/SKILL.md`)
 - Save What I Learned (`skills/save-what-i-learned/SKILL.md`)
 - Update My Reviews (`skills/update-my-reviews/SKILL.md`)
 - Upload My Handwritten Notes (`skills/upload-my-handwritten-notes/SKILL.md`)
