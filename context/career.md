@@ -53,11 +53,12 @@ Put technical roles with clear scientific, healthcare, or social impact first. I
 - Skip a role that needs graduation before 2029.
 - Skip a role that needs graduate enrollment.
 - Skip a role that needs rising-senior standing.
-- Hours and pay floor: TODO
+- Paid roles only. Pay floor: $20 per hour. Claude set this value at Kyra's request. Kyra can change it.
+- Hours: TODO
 
 ## Long-Term Direction
 
-TODO
+Kyra wants to work where technology and healthcare meet. She may go on to a PhD or an MD later.
 
 ## Recruiter Guidance
 
