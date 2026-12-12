@@ -28,7 +28,7 @@ Write a short, specific cover letter in Kyra's voice that uses only true experie
 ## Process
 
 1. Read the posting and pick two or three real experiences that fit it.
-2. Write at most one page in Kyra's voice from `context/writing.md`.
+2. Write at most one page with Write Like Me (`skills/write-like-me/SKILL.md`).
 3. Name the organization and role correctly. Do not invent a connection or a motive.
 4. Save the PDF under `.state/documents/<page_id>/`.
 

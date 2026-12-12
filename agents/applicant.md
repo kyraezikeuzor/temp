@@ -6,6 +6,7 @@ skills:
 - submit-a-job-application
 - tailor-a-resume
 - write-a-cover-letter
+- write-like-me
 - answer-application-questions
 - upload-application-documents
 - record-an-application
@@ -47,6 +48,7 @@ When an opportunity has Decision Apply and no Stage. The Recruiter workflow runs
 - Submit a Job Application (`skills/submit-a-job-application/SKILL.md`)
 - Tailor a Resume (`skills/tailor-a-resume/SKILL.md`)
 - Write a Cover Letter (`skills/write-a-cover-letter/SKILL.md`)
+- Write Like Me (`skills/write-like-me/SKILL.md`)
 - Answer Application Questions (`skills/answer-application-questions/SKILL.md`)
 - Upload Application Documents (`skills/upload-application-documents/SKILL.md`)
 - Record an Application (`skills/record-an-application/SKILL.md`)

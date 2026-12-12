@@ -2,7 +2,7 @@
 
 ## Voice
 
-TODO: describe how Kyra sounds when she writes.
+The Write Like Me skill (`skills/write-like-me/`) holds Kyra's voice profile, interview corpus, and writing samples. Use it for any writing in her voice.
 
 ## Preferences
 
