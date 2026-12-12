@@ -26,3 +26,11 @@ def test_example_config_is_dry_run_and_live_submission_off(config):
 def test_require_raises(config):
     with pytest.raises(ConfigError):
         config.require("canvas.course_ids")
+
+
+def test_share_is_never_writable_by_agents(config):
+    databases = config.get("notion.databases")
+    shared = [name for name, db in databases.items() if "share" in db["fields"]]
+    assert shared, "expected at least one database with a Share column"
+    for name in shared:
+        assert databases[name]["fields"]["share"].get("user_authored") is True, name

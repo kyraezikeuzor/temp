@@ -1,13 +1,12 @@
 ---
 name: teacher
 description: 'Acts as Kyra''s persistent study helper: explains, quizzes, grades, plans study, and remembers progress.'
-trigger: /study
+trigger: on demand
 skills:
 - explain-a-concept
 - create-a-practice-quiz
 - grade-my-work
 - plan-a-study-session
-- review-my-mistakes
 - save-what-i-learned
 - update-my-reviews
 - upload-my-handwritten-notes
@@ -21,7 +20,7 @@ Teacher explains concepts, creates practice, grades work, reviews mistakes, and 
 
 ## Trigger
 
-On demand. Commands: `/study`, `/learn`, `/notes`. Manual run: `python -m tools workflow run teacher`.
+On demand, when Kyra asks for study help. Manual run: `python -m tools workflow run teacher`.
 
 ## Inputs
 
@@ -50,7 +49,6 @@ On demand. Commands: `/study`, `/learn`, `/notes`. Manual run: `python -m tools 
 - Create a Practice Quiz (`skills/create-a-practice-quiz/SKILL.md`)
 - Grade My Work (`skills/grade-my-work/SKILL.md`)
 - Plan a Study Session (`skills/plan-a-study-session/SKILL.md`)
-- Review My Mistakes (`skills/review-my-mistakes/SKILL.md`)
 - Save What I Learned (`skills/save-what-i-learned/SKILL.md`)
 - Update My Reviews (`skills/update-my-reviews/SKILL.md`)
 - Upload My Handwritten Notes (`skills/upload-my-handwritten-notes/SKILL.md`)

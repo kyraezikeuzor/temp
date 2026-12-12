@@ -1,6 +1,6 @@
 ---
 name: research-a-lab
-description: Research a lab's work, people, openings, and contact rules so Kyra can judge fit.
+description: "Research a lab's work, people, openings, and contact rules so Kyra can judge fit. Use when Kyra asks about a lab, a professor's research group, or whether to reach out to a PI."
 metadata:
   title: Research a Lab
   owner: recruiter

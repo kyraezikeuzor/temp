@@ -12,15 +12,16 @@ This repository is Kyra's private, provider-neutral personal AI. Claude, Codex, 
 
 ## Rules
 
-1. **Tell the truth.** Never invent personal information, qualifications, dates, employment history, work authorization, demographic information, deadlines, job requirements, meeting details, or academic information. When a fact is missing, skip or block and say what is missing.
-2. **Dry run first.** Write commands only show a plan unless you add `--live`. Scheduled live runs add `--live`. When a run prompt says DRY RUN, never add `--live`.
-3. **Never overwrite Kyra's work.** Fields marked `user_authored` in `config.yaml` (reviews, ratings, and planning fields) are never written. Fill blank fields with `notion fill`. Replace a value only when it is clearly broken, and pass `--broken <field>`.
-4. **No duplicates.** Use `notion add`, which checks for an existing record first. A second run with the same data must change nothing.
-5. **History lives on the record.** Use `notion history` to add one dated line to a History field. Do not create a separate activity log.
-6. **Context lives on records.** Add qualifying outcomes, decisions, and lessons to the record they belong to, without asking, with the Update a Record skill. Lasting strategy and preferences go in `context/`. Do not record routine agent actions. There is no separate memory store.
-7. **No secrets in Git.** Tokens, database IDs, and logins come from environment variables or the runner's secret store. Never print them.
-8. **No external messages** unless a workflow explicitly allows it. No live meeting recording.
-9. **Keep output short.**
+1. **Use the matching skill.** Kyra asks in plain language, not slash commands. Before you answer, check the skill descriptions. If one matches the request, such as "help me study for my quiz", open that skill and follow it. If an agent's role matches, follow the agent file.
+2. **Tell the truth.** Never invent personal information, qualifications, dates, employment history, work authorization, demographic information, deadlines, job requirements, meeting details, or academic information. When a fact is missing, skip or block and say what is missing.
+3. **Dry run first.** Write commands only show a plan unless you add `--live`. Scheduled live runs add `--live`. When a run prompt says DRY RUN, never add `--live`.
+4. **Never overwrite Kyra's work.** Fields marked `user_authored` in `config.yaml` (reviews, ratings, and planning fields) are never written. Fill blank fields with `notion fill`. Replace a value only when it is clearly broken, and pass `--broken <field>`.
+5. **No duplicates.** Use `notion add`, which checks for an existing record first. A second run with the same data must change nothing.
+6. **History lives on the record.** Use `notion history` to add one dated line to a History field. Do not create a separate activity log.
+7. **Context lives on records.** Add qualifying outcomes, decisions, and lessons to the record they belong to, without asking, with the Update a Record skill. Lasting strategy and preferences go in `context/`. Do not record routine agent actions. There is no separate memory store.
+8. **No secrets in Git.** Tokens, database IDs, and logins come from environment variables or the runner's secret store. Never print them.
+9. **No external messages** unless a workflow explicitly allows it. No live meeting recording.
+10. **Keep output short.**
 
 ## Tool Commands
 
@@ -38,37 +39,19 @@ python -m tools apply <page_id> --mode dry-run|test|live --resume <pdf> [--cover
 python -m tools workflow list | schedule | run <name> [--live] [--runner claude|codex] [--print-only] [--input <file>]
 ```
 
-`<db>` is a logical name from `config.yaml`: `books`, `media`, `resources`, `applications`, `assignments`, `reviews`. JSON keys are logical field names from the same file, such as `deadline` or `group`.
+`<db>` is a logical name from `config.yaml`: `books`, `media`, `resources`, `applications`, `assignments`, `projects`, `writing`, `reviews`. JSON keys are logical field names from the same file, such as `deadline` or `group`.
 
 ## Agents
 
 | Agent | Trigger | Role file |
 | --- | --- | --- |
-| Cleaner | Nightly | `agents/cleaner.md` |
-| Recruiter | Weekday mornings | `agents/recruiter.md` |
+| Organizer | Nightly | `agents/organizer.md` |
+| Recruiter | Weekday mornings; career review on Sunday | `agents/recruiter.md` |
 | Applicant | When an opportunity becomes Apply | `agents/applicant.md` |
 | Registrar | Every morning, before a briefing | `agents/registrar.md` |
-| Advisor | Sunday | `agents/advisor.md` |
-| Librarian | Sunday | `agents/librarian.md` |
-| Mentor | Before and after each Curious Cardinals session | `agents/mentor.md` |
-| Notetaker | When a transcript or summary appears | `agents/notetaker.md` |
-| Assistant | On demand, `/brief` | `agents/assistant.md` |
+| Notetaker | When a transcript or summary appears, and before Curious Cardinals sessions | `agents/notetaker.md` |
+| Assistant | On demand | `agents/assistant.md` |
 | Teacher | On demand | `agents/teacher.md` |
-
-## Commands
-
-A command is a short name for an on-demand skill. When Kyra types one, open the skill file and follow it. Codex has no project command files, so use this table.
-
-<!-- commands:start -->
-| Command | Skill | File |
-| --- | --- | --- |
-| `/brief` | Prepare My Daily Briefing | `skills/prepare-my-daily-briefing/SKILL.md` |
-| `/learn` | Save What I Learned | `skills/save-what-i-learned/SKILL.md` |
-| `/notes` | Upload My Handwritten Notes | `skills/upload-my-handwritten-notes/SKILL.md` |
-| `/read` | Work Through My Reading List | `skills/work-through-my-reading-list/SKILL.md` |
-| `/remember` | Update a Record | `skills/update-a-record/SKILL.md` |
-| `/study` | Plan a Study Session | `skills/plan-a-study-session/SKILL.md` |
-<!-- commands:end -->
 
 ## Git Authorship
 
@@ -85,6 +68,6 @@ A command is a short name for an on-demand skill. When Kyra types one, open the 
 
 ## Changing This Repository
 
-- Add a skill: create `skills/<kebab-case-title>/SKILL.md` with `name`, `description`, and `metadata.title` and `metadata.owner`, and the sections Purpose, When to Use, Inputs, Process, Output, Tools. Then run `python -m tools sync-adapters` and `python -m tools validate`.
+- Add a skill: create `skills/<kebab-case-title>/SKILL.md` with `name`, `description`, and `metadata.title` and `metadata.owner`. The description says what the skill does, then when to use it, in the words Kyra would say: "Use when Kyra asks to ...". Include the sections Purpose, When to Use, Inputs, Process, Output, Tools. Then run `python -m tools sync-adapters` and `python -m tools validate`.
 - Run the tests with `python -m pytest`.
 - Keep changes small. Prefer a short script over a framework.

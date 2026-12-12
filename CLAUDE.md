@@ -6,7 +6,6 @@
 
 - Skills are found through `.claude/skills/`. Each entry links to the canonical folder in `skills/`.
 - Agent wrappers in `.claude/agents/` point to the role files in `agents/`.
-- Slash commands in `.claude/commands/` (`/brief`, `/study`, `/learn`, `/notes`, `/read`, `/remember`) only open the matching skill.
 - Never edit `.claude/` by hand. Run `python -m tools sync-adapters`.
 
 ## Git Authorship

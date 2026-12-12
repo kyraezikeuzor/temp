@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -208,8 +209,11 @@ def _apply(args, config: Config) -> int:
         raise PersonalAIError("application not found", page_id=args.page_id)
     url = args.url or record.get("link")
     documents = {"resume": args.resume, "cover_letter": args.cover_letter}
+    answers = parse_answers(ROOT / "context" / "applications.md")
+    if os.environ.get("APPLICANT_EMAIL"):
+        answers["email"] = os.environ["APPLICANT_EMAIL"]
     runner = ApplicationRunner(
-        answers=parse_answers(ROOT / "context" / "applications.md"),
+        answers=answers,
         documents={k: v for k, v in documents.items() if v},
         extra_answers=json.loads(Path(args.answers).read_text()) if args.answers else None,
         mode=args.mode,

@@ -1,6 +1,6 @@
 ---
 name: tailor-a-resume
-description: Make a version of Kyra's resume that puts the most relevant true experience first for one opportunity.
+description: "Make a version of Kyra's resume that puts her most relevant true experience first for one opportunity. Use when Kyra asks to tailor, update, or adapt her resume for a role."
 metadata:
   title: Tailor a Resume
   owner: applicant

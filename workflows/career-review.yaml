@@ -1,0 +1,10 @@
+# Career review workflow. Recruiter runs it every Sunday, or by hand with the manual command.
+name: Career Review
+agent: recruiter
+trigger:
+  type: schedule
+  cadence: sunday
+steps:
+- agent: recruiter
+  task: Write this week's short career review with Weekly Career Review, and make any warranted strategy or record updates.
+manual: python -m tools workflow run career-review

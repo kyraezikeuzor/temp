@@ -1,6 +1,6 @@
 ---
 name: explain-a-concept
-description: Explain an academic concept at Kyra's level, using the course's own materials and her learning history.
+description: "Explain an academic concept at Kyra's level using her course materials and what she already knows. Use when Kyra asks what something means, how something works, or says she does not understand a topic from class."
 metadata:
   title: Explain a Concept
   owner: teacher

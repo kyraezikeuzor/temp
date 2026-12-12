@@ -1,6 +1,6 @@
 ---
 name: submit-a-job-application
-description: Prepare documents, fill the official application form, submit it, and record the result in the Applications database.
+description: "Prepare documents, fill the official form, submit it, and record the result in Applications. Use when Kyra asks to apply to or submit an application for an opportunity marked Apply."
 metadata:
   title: Submit a Job Application
   owner: applicant
@@ -29,10 +29,12 @@ Prepare documents, fill the official application form, submit it, and record the
 
 1. Read the official posting and the Application Instructions field.
 2. Run Tailor a Resume and, when needed, Write a Cover Letter.
-3. Run Answer Application Questions for every custom question. Save the answers as a JSON file of label to answer.
-4. Run `python -m tools apply <page_id> --mode <mode> --resume <pdf> --cover-letter <pdf> --answers <json>`. Use `dry-run` until live submission is turned on. The tool sets Stage to Applying. After a confirmed submission it sets Stage to Submitted, Status to Active, and the Applied date. If it cannot continue, it sets Stage to Blocked.
+3. Run Answer Application Questions for every custom question. Preserve the structured statement entries in the answers JSON. Set APPLICANT_EMAIL from Kyra’s private runner settings. Configure PANGRAM_API_KEY there too. Each submitted statement needs a Pangram human fraction of at least 0.95. If a check fails, report the field and reason.
+4. Run `python -m tools apply <page_id> --mode <mode> --resume <pdf> --cover-letter <pdf> --answers <json>`. The tool matches upload fields by label, and a required upload with no file blocks the application. Check the filled screenshot to confirm the right file is in each field. Use `dry-run` until live submission is turned on. The tool sets Stage to Applying. After a confirmed submission it sets Stage to Submitted, Status to Active, and the Applied date. If it cannot continue, it sets Stage to Blocked.
 5. If the tool returns Blocked, stop. The History field has the reason and a screenshot path.
-6. Never invent qualifications, dates, employment, work authorization, demographic information, or personal facts.
+6. The tool records the result. Add facts it cannot see, such as a confirmation number, with `python -m tools notion history applications <page_id> "<fact>"`. Do not write a separate activity log.
+7. In dry-run mode, run write commands without `--live` and report the plan.
+8. Never invent qualifications, dates, employment, work authorization, demographic information, or personal facts.
 
 ## Output
 
@@ -41,4 +43,5 @@ Stage Submitted and Status Active with a History entry, or Stage Blocked with a 
 ## Tools
 
 - `python -m tools apply`
+- `python -m tools notion history`
 - `tools/browser/applicant.py`

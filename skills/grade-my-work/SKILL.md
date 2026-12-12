@@ -1,6 +1,6 @@
 ---
 name: grade-my-work
-description: Grade Kyra's answers or work against the assignment rubric and explain each mistake.
+description: "Grade Kyra's answers or work against the rubric and explain each mistake. Use when Kyra asks you to check, grade, or give feedback on her homework, problem set, practice answers, or essay."
 metadata:
   title: Grade My Work
   owner: teacher

@@ -21,10 +21,10 @@ def _safe_lookup(fn, *args, **kwargs):
         return None, {"code": "lookup_failed", "message": type(exc).__name__}
 
 
-def cleaner_pass(config: Config, plan: WritePlan, backend=None, inputs=None,
+def organizer_pass(config: Config, plan: WritePlan, backend=None, inputs=None,
                  book_lookup=None, media_lookup=None, link_check=None) -> dict:
     """Fill blank covers and details when a lookup is unambiguous, repair moved
-    links, and report everything else for the Cleaner agent to handle."""
+    links, and report everything else for the Organizer agent to handle."""
     from ..browser.links import check_link
     from ..media.books import lookup_book
     from ..media.tmdb import lookup_media
@@ -148,7 +148,7 @@ def apply_queue(config: Config, plan: WritePlan, backend=None, inputs=None) -> d
 
 
 JOBS = {
-    "cleaner_pass": cleaner_pass,
+    "organizer_pass": organizer_pass,
     "registrar_sync": registrar_sync,
     "apply_queue": apply_queue,
 }

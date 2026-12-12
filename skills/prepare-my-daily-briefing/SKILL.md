@@ -1,15 +1,14 @@
 ---
 name: prepare-my-daily-briefing
-description: 'Give Kyra a short overview of what needs attention today: deadlines, assignments, applications, and important email.'
+description: "Give Kyra a short overview of what needs attention today, from deadlines, assignments, applications, and important email. Use when Kyra asks what is on today, what she should do, what is due, or for a briefing."
 metadata:
   title: Prepare My Daily Briefing
   owner: assistant
-  command: /brief
 ---
 
 # Prepare My Daily Briefing
 
-Used by Assistant. Command: `/brief`.
+Used by Assistant.
 
 ## Purpose
 
@@ -17,7 +16,7 @@ Give Kyra a short overview of what needs attention today: deadlines, assignments
 
 ## When to Use
 
-- Kyra runs `/brief`.
+- Kyra asks for it.
 - A runner schedules a briefing.
 
 ## Inputs
