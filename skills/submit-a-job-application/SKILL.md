@@ -37,6 +37,14 @@ Prepare documents, fill the official application form, submit it, and record the
 8. In dry-run mode, run write commands without `--live` and report the plan.
 9. Never invent qualifications, dates, employment, work authorization, demographic information, or personal facts.
 
+## Local run and verification handoff
+
+Use the existing configured checkout on Kyra’s Mac and its local Python Applicant for routine form fields and uploads. Preserve its private configuration and use the approved résumé. Run one application per request unless Kyra specifies a batch. Call Codex only for requested narrative writing and Pangram for those final statements. An application with only factual questions needs neither call. Keep model output to the result or the exact blocker. If the runner cannot reach the Mac checkout, report that once before spending credits on interactive browser work.
+
+When the employer requests an emailed code, identify the employer, issuing service and application email. Prompt Kyra once: “In your ChatGPT conversation with Gmail connected, ask: Find the latest [service] verification code for my [employer] application sent to [application email]. Enter it on the matching employer verification screen.” A new Codex CLI process does not inherit the ChatGPT Gmail connection. Keep codes out of Notion, logs and application history.
+
+If the verification page is still open, leave it available for Kyra. The current command-line runner closes its browser on exit; if it already exited, say so. Check the existing application or receipt before any retry. Clicking Submit or receiving a verification email alone does not confirm submission.
+
 ## Output
 
 Stage Submitted and Status Active with a History entry, or Stage Blocked with a reason.
