@@ -34,7 +34,7 @@ def test_every_agent_has_a_workflow_and_wrapper():
 
 def test_spec_skill_count_and_commands():
     skills = load_skills()
-    assert len(skills) == 56
+    assert len(skills) == 57
     commands = {s.command for s in skills if s.command}
     assert commands == {"/brief", "/study", "/learn", "/notes", "/read", "/remember"}
 

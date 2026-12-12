@@ -1,0 +1,12 @@
+17|How have you gotten volunteers excited enough to commit their weekends?
+13|Describe a time your results looked wrong and how you isolated the cause.
+4|What would make you pick one lab over another?
+26|What books have caught your attention lately?
+14|How do you split a big engineering task into manageable pieces?
+22|Tell us about a time a collaborator saw risk differently than you did.
+18|When have you struggled to let go of control?
+24|Tell me about a time your original plan fell through and you had to move quickly.
+6|How has your definition of being a good programmer evolved?
+20|Why involve students if a donor could cover the entire bill?
+0|Which cloud provider hosted your last website?
+0|How many people attended your largest fundraiser?

@@ -1,0 +1,1 @@
+Test twenty new prompts without additional interviews. Save first retrieval results before manually selecting evidence. Label gaps and keep draft text outside the corpus. Ask Kyra to rate voice and factual fit separately and log time to edit. Repeat with a fresh session for an independent comparison.
