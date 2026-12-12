@@ -14,5 +14,5 @@ Skills this agent uses:
 - skills/plan-a-study-session/SKILL.md
 - skills/review-my-mistakes/SKILL.md
 - skills/save-what-i-learned/SKILL.md
-- skills/update-my-learning-memory/SKILL.md
+- skills/update-my-reviews/SKILL.md
 - skills/upload-my-handwritten-notes/SKILL.md
