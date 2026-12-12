@@ -6,36 +6,45 @@ Do not put passwords, one-time codes, or account logins here.
 
 ## Identity
 
-- Full name: TODO
-- First name: TODO
-- Last name: TODO
-- Preferred name: TODO
+- Full name: Kyra Ezikeuzor
+- First name: Kyra
+- Last name: Ezikeuzor
+- Preferred name: Kyra
 - Pronouns: TODO
-- Email: TODO
-- Phone: TODO
-- Location: TODO
+- Email: koe2103@columbia.edu
+- Phone: +1 281-771-9434
+- Location: New York, NY, United States
+- At least 18 years old: Yes
 
 ## Education
 
-- School: TODO
-- Degree: TODO
-- Graduation year: TODO
+- School: Columbia University
+- College: Columbia College
+- Degree: Bachelor of Arts in Computer Science
+- Major: Computer Science
+- Enrollment date: September 2025
+- Graduation year: May 2029
+- Current standing: Sophomore
+- Currently enrolled: Yes
+- GPA: 3.61/4.0
 
 ## Work Eligibility
 
-- Work authorization: TODO
-- Sponsorship: TODO
+- US citizen: Yes
+- Work authorization: Yes
+- Sponsorship: No
 - Relocation: TODO
 - Start date: TODO
 
 ## Links
 
-- LinkedIn: TODO
-- GitHub: TODO
-- Website: TODO
+- LinkedIn: https://www.linkedin.com/in/kyraezikeuzor/
+- GitHub: https://github.com/kyraezikeuzor
+- Website: https://www.kyraezikeuzor.com
 
 ## Voluntary Demographic Questions
 
+No policy yet. Leave these questions unanswered.
 Set `applicant.demographic_questions` in `config.yaml` before live submission.
 With `decline_to_answer`, Applicant picks a "decline" or "prefer not to say" option.
 If no such option exists on a required question, the application is Blocked.
