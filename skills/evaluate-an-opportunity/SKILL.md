@@ -1,6 +1,6 @@
 ---
 name: evaluate-an-opportunity
-description: Decide Apply, Review, or Skip for a verified opportunity and give the reason in one or two sentences.
+description: Check an opportunity's requirements against Kyra's real background, then decide Apply, Review, or Skip with a short reason.
 metadata:
   title: Evaluate an Opportunity
   owner: recruiter
@@ -12,28 +12,32 @@ Used by Recruiter.
 
 ## Purpose
 
-Decide Apply, Review, or Skip for a verified opportunity and give the reason in one or two sentences.
+Check an opportunity's requirements against Kyra's real background, then decide Apply, Review, or Skip with a short reason.
 
 ## When to Use
 
-- After eligibility is checked.
+- Before an opportunity is added or marked Apply.
 
 ## Inputs
 
 - Official posting.
-- Eligibility note.
-- Career context and Advisor guidance.
+- `context/resume.sh`
+- `context/career.md`, including Recruiter Guidance.
+- `context/applications.md`
 
 ## Process
 
-1. Apply: open, eligible, a strong fit, and the application can be done truthfully.
-2. Review: a good fit with an open question, such as an unclear requirement or an essay that needs Kyra.
-3. Skip: closed, not eligible, or a weak fit.
+1. List every stated requirement: degree level, graduation year, citizenship or work authorization, location, and skills.
+2. Mark each one met, not met, or unclear. Use only facts from the context files. Write a short note for the Eligibility field.
+3. Decide:
+   - Apply: open, eligible, a strong fit, and the application can be done truthfully.
+   - Review: a good fit with an open question, such as an unclear requirement or an essay that needs Kyra.
+   - Skip: closed, a hard requirement not met, or a weak fit.
 4. Give the reason in one or two sentences.
 
 ## Output
 
-One decision and its reason.
+An eligibility note, one decision, and its reason.
 
 ## Tools
 
