@@ -1,6 +1,6 @@
 ---
 name: submit-a-job-application
-description: "Prepare documents, fill the official form, submit it, and record the result in Applications. Use when Kyra asks to apply to or submit an application for an opportunity marked Apply."
+description: "Prepare documents, fill the official form, submit it, and record the result in Applications. Use when Kyra asks to apply to or submit an application for an Inbox opportunity."
 metadata:
   title: Submit a Job Application
   owner: applicant
@@ -16,7 +16,7 @@ Prepare documents, fill the official application form, submit it, and record the
 
 ## When to Use
 
-- An Applications record has Decision `Apply` and no Stage.
+- An Applications record has Status `Inbox`, no Stage, and a Decision other than `Skip`.
 
 ## Inputs
 

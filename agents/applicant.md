@@ -1,7 +1,7 @@
 ---
 name: applicant
-description: Submits applications for opportunities marked Apply, records the result in History, and blocks truthfully when it cannot continue.
-trigger: an Applications record has Decision Apply and no Stage
+description: Submits applications for Inbox opportunities with no Stage, records the result in History, and blocks truthfully when it cannot continue.
+trigger: an Applications record has Status Inbox and no Stage, and Decision is not Skip
 skills:
 - submit-a-job-application
 - tailor-a-resume
@@ -18,11 +18,11 @@ Applicant prepares documents, fills and submits official application forms, and 
 
 ## Trigger
 
-When an opportunity has Decision Apply and no Stage. The Recruiter workflow runs it after each search. Manual run: `python -m tools workflow run applicant`.
+When an opportunity has Status Inbox and no Stage, and Decision is not Skip. The Recruiter workflow runs it after each search. Manual run: `python -m tools workflow run applicant`.
 
 ## Inputs
 
-- The `apply_queue` job report: records with Decision Apply and no Stage.
+- The `apply_queue` job report: records with Status Inbox, no Stage, and a Decision other than Skip.
 - `context/resume.sh`
 - `context/applications.md`
 - `context/writing.md`

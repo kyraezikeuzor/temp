@@ -10,8 +10,10 @@ def test_every_scheduled_workflow_can_run_manually():
 
 
 def test_recruiter_chains_to_applicant(config, notion, seed):
-    seed("applications", {"role": "Intern", "group": "Acme", "decision": "Apply"})
-    seed("applications", {"role": "Analyst", "group": "Acme", "decision": "Apply", "stage": "Submitted"})
+    seed("applications", {"role": "Intern", "group": "Acme", "status": "Inbox"})
+    seed("applications", {"role": "Analyst", "group": "Acme", "status": "Inbox", "stage": "Submitted"})
+    seed("applications", {"role": "Fellow", "group": "Acme", "status": "Inbox", "decision": "Skip"})
+    seed("applications", {"role": "Engineer", "group": "Acme", "status": "Archive"})
     results = run_workflow("recruiter", config, dry_run=True, print_only=True, backend=notion)
     steps = [r["step"] for r in results]
     assert steps == ["agent:recruiter", "apply_queue", "agent:applicant"]
