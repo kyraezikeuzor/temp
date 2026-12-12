@@ -1,15 +1,14 @@
 ---
 name: update-a-record
-description: Add a lasting outcome, decision, or lesson to the Notion record or context file it belongs to.
+description: "Add a lasting outcome, decision, or lesson to the Notion record or context file it belongs to. Use when Kyra says remember this, save this, log this, or shares news like an acceptance, award, or decision."
 metadata:
   title: Update a Record
   owner: shared
-  command: /remember
 ---
 
 # Update a Record
 
-Shared skill. Command: `/remember`.
+Shared skill.
 
 ## Purpose
 
@@ -18,7 +17,7 @@ Add a lasting outcome, decision, or lesson to the record it belongs to. Context 
 ## When to Use
 
 - Something important happens: finished work, a milestone, a decision, a lesson, a career step, or academic progress.
-- Kyra runs `/remember`.
+- Kyra asks for it.
 
 ## Inputs
 
@@ -39,7 +38,6 @@ Add a lasting outcome, decision, or lesson to the record it belongs to. Context 
    - In a context file: add one dated line under the right heading. Do not rewrite Kyra's text.
 5. If the line corrects an earlier one, say what it corrects. Do not add a near duplicate.
 6. In dry-run mode, leave out `--live` and report the plan.
-7. Do not ask for approval. `/remember` forces a save.
 
 ## Output
 

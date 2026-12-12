@@ -1,7 +1,7 @@
 ---
 name: assistant
-description: Gives Kyra a short daily briefing of what needs attention when she runs /brief.
-trigger: /brief
+description: Gives Kyra a short daily briefing of what needs attention when she asks.
+trigger: on demand
 skills:
 - prepare-my-daily-briefing
 ---
@@ -14,7 +14,7 @@ Assistant reads deadlines, assignments, applications, and important email and re
 
 ## Trigger
 
-On demand with `/brief`. A runner can schedule it later. Manual run: `python -m tools workflow run assistant`.
+On demand, when Kyra asks. A runner can schedule it later. Manual run: `python -m tools workflow run assistant`.
 
 ## Inputs
 

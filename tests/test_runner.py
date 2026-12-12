@@ -19,13 +19,13 @@ def test_recruiter_chains_to_applicant(config, notion, seed):
     assert "DRY RUN" in results[2]["prompt"]
 
 
-def test_cleaner_workflow_dry_run_writes_nothing(config, notion, seed, monkeypatch):
+def test_organizer_workflow_dry_run_writes_nothing(config, notion, seed, monkeypatch):
     import tools.media.books as books
     monkeypatch.setattr(books, "lookup_book", lambda title, author=None: None)
     seed("books", {"title": "Kindred"})
-    results = run_workflow("cleaner", config, dry_run=True, print_only=True, backend=notion)
+    results = run_workflow("organizer", config, dry_run=True, print_only=True, backend=notion)
     assert notion.writes == []
-    assert results[0]["step"] == "cleaner_pass"
+    assert results[0]["step"] == "organizer_pass"
 
 
 def test_notetaker_needs_input(config):

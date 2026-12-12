@@ -6,18 +6,15 @@ A private assistant system that does recurring work in the background. It runs t
 
 | Agent | When | What it does |
 | --- | --- | --- |
-| Cleaner | Nightly | Fills blank fields in Books, Media, Resources, and Applications. Never changes what you wrote. |
-| Recruiter | Weekday mornings | Finds open jobs, internships, and labs from official sources. Adds them to Applications as Apply, Review, or Skip. |
+| Organizer | Nightly | Fills blank fields in Books, Media, Resources, and Applications, and checks on Sundays that Notion and Drive still match. Never changes what you wrote. |
+| Recruiter | Weekday mornings, and Sunday | Finds open jobs, internships, labs, and writing venues from official sources. Adds them to Applications as Apply, Review, or Skip. On Sundays, writes a short career review. |
 | Applicant | After Recruiter marks Apply | Tailors documents, fills the form, submits, and writes the result in History. Stops as Blocked when it cannot answer truthfully. |
 | Registrar | Every morning | Keeps Assignments matched with Canvas. |
-| Advisor | Sunday | A short weekly career review. |
-| Librarian | Sunday | Picks one book to focus on and a few new releases. |
-| Mentor | Around Curious Cardinals sessions | Agendas before, notes and next steps after. |
-| Notetaker | When a transcript appears | Notes, decisions, and action items on the right Notion page. |
-| Assistant | `/brief` | What needs attention today. |
-| Teacher | `/study`, `/learn`, `/notes` | Study help that remembers what you know. |
+| Notetaker | When a transcript appears, and before Curious Cardinals sessions | Notes and action items on the right Work or Projects page. Agendas and materials before each mentoring session. |
+| Assistant | On demand | What needs attention today. |
+| Teacher | On demand | Study help that remembers what you know. |
 
-Other commands: `/read` works through your Reading List. `/remember` adds something important to the record it belongs to.
+Ask in plain language. The runner picks the agent or skill from what you say.
 
 ## Setup
 
@@ -46,7 +43,7 @@ cp .env.example .env
 Your Books, Media, Resources, Applications, and Assignments columns are already mapped in `config.example.yaml`. Applications and Assignments already have the extra columns the agents need.
 
 1. Create a Notion integration at notion.so/my-integrations.
-2. Share each database with the integration: Books, Media, Resources, Applications, Assignments, and Reviews.
+2. Share each database with the integration: Books, Media, Resources, Applications, Assignments, Projects, Writing, and Reviews.
 3. Copy each database ID into `.env`. The ID is the 32-character part of the database link.
 4. Check it:
 
@@ -82,10 +79,10 @@ Edit the files in `context/`. Every `TODO` is something agents will not guess. P
 ### 7. Try a dry run
 
 ```bash
-python -m tools workflow run cleaner
+python -m tools workflow run organizer
 ```
 
-This shows what Cleaner would change. When it looks right, add `--live`.
+This shows what Organizer would change. When it looks right, add `--live`.
 
 ### 8. Choose run times
 
@@ -110,7 +107,7 @@ A Blocked application keeps a screenshot and the reason in its History field: a 
 
 ## Using Claude or Codex
 
-- **Claude** reads `CLAUDE.md`, skills in `.claude/skills/`, agents in `.claude/agents/`, and commands in `.claude/commands/`.
+- **Claude** reads `CLAUDE.md`, skills in `.claude/skills/`, and agents in `.claude/agents/`.
 - **Codex** reads `AGENTS.md` and skills in `.agents/skills/`.
 
 Both point to the same files in `skills/` and `agents/`. After you add or rename a skill, run:
@@ -135,13 +132,9 @@ The browser tests need Chromium. If the installed Playwright cannot find its bro
 
 - Keep this repository private.
 - Secrets live in `.env` or your runner's secret store, never in Git.
-- Mentee pages stay private and hold only what mentoring needs.
+- Mentee notes live only in the Curious Cardinals log and hold only what mentoring needs.
 - No live meeting recording.
 - No messages are sent unless a workflow says so.
-
-## Credits
-
-Six development skills are adapted from [jmo-skills](https://github.com/23jmo/jmo-skills). See `THIRD_PARTY_NOTICES.md`. `collect-visual-feedback` uses the PolyForm Shield 1.0.0 license, not MIT.
 
 ## Not Built Yet
 

@@ -1,15 +1,14 @@
 ---
 name: plan-a-study-session
-description: Plan and run a focused study session from deadlines and Reviews.
+description: "Plan and run a focused study session from her deadlines and Reviews. Use when Kyra says she needs to study, asks what to study, wants a study plan, or is preparing for an exam."
 metadata:
   title: Plan a Study Session
   owner: teacher
-  command: /study
 ---
 
 # Plan a Study Session
 
-Used by Teacher. Command: `/study`.
+Used by Teacher.
 
 ## Purpose
 
@@ -17,7 +16,7 @@ Plan and run a focused study session from deadlines and Reviews.
 
 ## When to Use
 
-- Kyra runs `/study`.
+- Kyra asks for it.
 
 ## Inputs
 

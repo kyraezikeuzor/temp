@@ -12,7 +12,6 @@ Skills this agent uses:
 - skills/create-a-practice-quiz/SKILL.md
 - skills/grade-my-work/SKILL.md
 - skills/plan-a-study-session/SKILL.md
-- skills/review-my-mistakes/SKILL.md
 - skills/save-what-i-learned/SKILL.md
 - skills/update-my-reviews/SKILL.md
 - skills/upload-my-handwritten-notes/SKILL.md

@@ -18,15 +18,15 @@ runner:
 # Run times stay empty until you choose a runner and a scheduler.
 # Use 24-hour "HH:MM" in the timezone above.
 schedule:
-  cleaner: {cadence: nightly, time: null}
+  organizer: {cadence: nightly, time: null}
   recruiter: {cadence: weekdays, time: null}
   registrar: {cadence: daily, time: null}
-  advisor: {cadence: sunday, time: null}
-  librarian: {cadence: sunday, time: null}
+  career-review: {cadence: sunday, time: null}
 
 notion:
   token_env: NOTION_TOKEN
   # Logical name -> real Notion column. user_authored columns are never written by agents.
+  # Share decides what the website shows. It is always user_authored: only Kyra shares things.
   databases:
     books:
       id_env: NOTION_BOOKS_DB
@@ -49,8 +49,9 @@ notion:
         kind: {name: Type, type: select}                                # Movie, Show, Comic
         cover: {name: Cover, type: files}
         status: {name: Status, type: status, user_authored: true}
-        started: {name: Started, type: date, user_authored: true}
         finished: {name: Finished, type: date, user_authored: true}
+        rating: {name: Rating, type: select, user_authored: true}
+        favorite: {name: Favorite, type: checkbox, user_authored: true}
         review: {name: Review, type: rich_text, user_authored: true}
         history: {name: History, type: rich_text, append_only: true}
     resources:
@@ -58,7 +59,7 @@ notion:
       fields:
         title: {name: Name, type: title}
         link: {name: Link, type: url}
-        kind: {name: Type, type: select}                                # Tool, Reference, Literature, Article, Highlight
+        kind: {name: Type, type: select}                                # Recipe, Tool, Reference, Reading
         summary: {name: Description, type: rich_text}
         status: {name: Status, type: status, user_authored: true}
         favorite: {name: Favorite, type: checkbox, user_authored: true}
@@ -96,6 +97,38 @@ notion:
         # Planning fields belong to Kyra. Registrar never writes them.
         status: {name: Status, type: status, user_authored: true}
         kind: {name: Type, type: select, user_authored: true}
+        history: {name: History, type: rich_text, append_only: true}
+    projects:
+      id_env: NOTION_PROJECTS_DB
+      dedupe_on: [[title]]
+      fields:
+        title: {name: Name, type: title}
+        status: {name: Status, type: status, user_authored: true}      # Inbox, Active, Archive
+        group: {name: Group, type: rich_text}
+        description: {name: Description, type: rich_text, user_authored: true}
+        timeline: {name: Timeline, type: date}
+        link: {name: Link, type: url}
+        files: {name: Files, type: files}
+        work: {name: Work, type: relation}                              # page in the Work database
+        share: {name: Share, type: checkbox, user_authored: true}
+        history: {name: History, type: rich_text, append_only: true}
+    writing:
+      id_env: NOTION_WRITING_DB
+      dedupe_on: [[title]]
+      fields:
+        title: {name: Name, type: title}
+        kind: {name: Kind, type: select}                                # Manuscript, Submission, Article
+        genre: {name: Type, type: multi_select}                         # Poem, CNF, Fiction, Essay, Manuscript
+        venue: {name: Venue, type: rich_text}
+        link: {name: Link, type: url}
+        published: {name: Published, type: date}
+        submitted: {name: Submitted, type: date}
+        result: {name: Result, type: select}                            # Planned, Pending, Accepted, Rejected, Withdrawn
+        application: {name: Application, type: relation}                # page in the Applications database
+        status: {name: Status, type: status, user_authored: true}
+        description: {name: Description, type: rich_text, user_authored: true}
+        manuscript: {name: Manuscript, type: url, user_authored: true}
+        share: {name: Share, type: checkbox, user_authored: true}
         history: {name: History, type: rich_text, append_only: true}
     reviews:
       id_env: NOTION_REVIEWS_DB

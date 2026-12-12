@@ -1,6 +1,6 @@
 ---
 name: find-related-records
-description: Read the Notion records and context files that relate to the current task, such as past applications to the same group.
+description: "Read the Notion records and context files related to the current task, such as past applications to the same group. Use before giving advice, filling an application, or writing about Kyra's experience."
 metadata:
   title: Find Related Records
   owner: shared

@@ -1,6 +1,6 @@
 ---
 name: find-application-instructions
-description: Find the exact steps, documents, and deadline that an official posting requires.
+description: "Find the exact steps, documents, and deadline an official posting requires. Use when Kyra asks how to apply, what an application needs, or when it is due."
 metadata:
   title: Find Application Instructions
   owner: recruiter

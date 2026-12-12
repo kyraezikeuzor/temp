@@ -1,6 +1,6 @@
 ---
 name: add-an-opportunity-to-notion
-description: Add a verified opportunity to the Applications database without creating a duplicate.
+description: "Add a verified opportunity to the Applications database without making a duplicate. Use when Kyra says to save, add, or track a job, internship, lab, program, scholarship, contest, or writing call."
 metadata:
   title: Add an Opportunity to Notion
   owner: recruiter

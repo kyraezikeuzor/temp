@@ -22,6 +22,6 @@ TODO
 
 ## Recruiter Guidance
 
-Advisor edits this section only when a pattern lasts. Each change has a date and a reason.
+Recruiter's Sunday review edits this section only when a pattern lasts. Each change has a date and a reason.
 
 - TODO

@@ -1,15 +1,14 @@
 ---
 name: save-what-i-learned
-description: Turn the current academic explanation into a polished Obsidian note in the correct class folder.
+description: "Turn the current academic explanation into a clean Obsidian note in the right class folder. Use when Kyra says to save, write up, or make notes from what she just learned."
 metadata:
   title: Save What I Learned
   owner: teacher
-  command: /learn
 ---
 
 # Save What I Learned
 
-Used by Teacher. Command: `/learn`.
+Used by Teacher.
 
 ## Purpose
 
@@ -17,7 +16,7 @@ Turn the current academic explanation into a polished Obsidian note in the corre
 
 ## When to Use
 
-- Kyra runs `/learn`.
+- Kyra asks for it.
 
 ## Inputs
 
