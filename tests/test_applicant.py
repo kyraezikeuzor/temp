@@ -306,3 +306,13 @@ def test_failed_upload_blocks(tmp_path, real_pdf, page):
         runner(tmp_path, real_pdf).run(page, "app-upload", url("upload-error.html"))
     assert err.value.reason == "resume_not_verified"
 
+
+def test_continue_button_blocks_before_clicking(tmp_path, real_pdf, page):
+    from tools.browser.applicant import ApplicationState
+    r = runner(tmp_path, real_pdf)
+    with pytest.raises(Blocked) as err:
+        r.run(page, "app-multi", url("multi-step.html"))
+    assert err.value.reason == "unsupported_step"
+    assert "Continue" in str(err.value)
+    assert not page.evaluate("window.sent === true")                 # never clicked
+    assert ApplicationState.load(r.state_dir, "app-multi", "").step == "blocked"   # no attempt recorded

@@ -33,6 +33,9 @@ LOGIN_TEXT = re.compile(r"\b(verification code|one[- ]time (code|password)|verif
                         r"two[- ]factor)\b", re.I)
 CONFIRM_TEXT = re.compile(r"thank you for (applying|your application)|application (was |has been )?"
                           r"(received|submitted)|we('ve| have) received your application", re.I)
+FINAL_ACTION = re.compile(r"^\s*(submit( (my |your )?application)?|apply( now)?|send( my)? application|"
+                          r"complete (my )?application|finish and submit)\s*$", re.I)
+STEP_ACTION = re.compile(r"\b(continue|next|review|save and continue|proceed)\b", re.I)
 UPLOAD_BUSY = re.compile(r"\b(uploading|processing (your )?(file|resume|résumé)|scanning)\b", re.I)
 UPLOAD_ERROR = re.compile(r"upload (failed|error)|(could not|couldn'?t|unable to) (upload|attach)|"
                           r"file (is )?too large|unsupported file|invalid file", re.I)
@@ -419,12 +422,23 @@ class ApplicationRunner:
                 return True
         return False
 
+    def _action_text(self, el) -> str:
+        return el.evaluate("el => (el.innerText || el.value || el.getAttribute('aria-label') || '').trim()")
+
     def _submit(self, page, state: ApplicationState) -> None:
-        button = page.query_selector("form [type=submit], form button:not([type=button])")
-        if not button and not page.query_selector("form"):
-            button = page.query_selector("button:has-text('Submit')")
-        if not button:
-            self._block(page, state, "unsupported_step", "no submit button was found")
+        """Click only an action that is plainly the final submission. Never click Continue, Next, or Review."""
+        scope = "form " if page.query_selector("form") else ""
+        candidates = page.query_selector_all(f"{scope}button, {scope}input[type=submit], {scope}[role=button]")
+        actions = [(el, self._action_text(el)) for el in candidates if el.is_visible()]
+        final = [el for el, text in actions if FINAL_ACTION.match(text) and not STEP_ACTION.search(text)]
+        if not final:
+            step = next((text for _, text in actions if STEP_ACTION.search(text)), None)
+            message = (f"the next action is '{step}', and multi-step forms are not supported" if step
+                       else "no final submit button was found")
+            self._block(page, state, "unsupported_step", message)
+        if len(final) > 1:
+            self._block(page, state, "unsupported_step", "more than one final submit button was found")
+        button = final[0]
         state.step = "submitted"
         state.save(self.state_dir)
         button.click()
