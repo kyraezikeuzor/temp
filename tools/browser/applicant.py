@@ -21,6 +21,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from ..errors import Blocked
+from ..pangram import CheckFailed, check_statement
 from .answers import answer_key_for, is_demographic
 
 CAPTCHA_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']",
@@ -87,7 +88,7 @@ def _label_for(page, el) -> str:
 
 class ApplicationRunner:
     def __init__(self, *, answers: dict[str, str], documents: dict[str, str],
-                 extra_answers: dict[str, str] | None = None, mode: str = "dry-run",
+                 extra_answers: dict[str, str | dict[str, str]] | None = None, mode: str = "dry-run",
                  live_enabled: bool = False, demographic_policy: str | None = None,
                  state_dir: Path = Path(".state/applications"),
                  screenshots_dir: Path = Path(".state/screenshots")):
@@ -207,6 +208,11 @@ class ApplicationRunner:
         extra = self.extra.get(label.strip().lower())
         key = answer_key_for(label)
         value = extra if extra is not None else self.answers.get(key) if key else None
+        statement = isinstance(value, dict)
+        if statement:
+            value = value.get("statement")
+            if not isinstance(value, str) or not value.strip() or kind not in ("textarea", "text", "input"):
+                self._block(page, state, "invalid_statement", "invalid application statement", field=label)
         if value is None and key == "full name":
             first, last = self.answers.get("first name"), self.answers.get("last name")
             value = f"{first} {last}" if first and last else None
@@ -216,6 +222,13 @@ class ApplicationRunner:
                             field=label)
             return
         self._set_value(page, state, el, kind, label, value, "question" if extra is not None else f"answer:{key}")
+
+        if self.mode == "live" and statement:
+            try:
+                score = check_statement(el.input_value())
+            except CheckFailed as exc:
+                self._block(page, state, "writing_check", str(exc), field=label)
+            state.filled[-1]["pangram_fraction_human"] = score
 
     def _set_value(self, page, state, el, kind, label, value, source) -> None:
         if kind == "select":

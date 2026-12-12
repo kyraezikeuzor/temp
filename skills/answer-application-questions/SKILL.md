@@ -27,10 +27,11 @@ Write truthful answers to custom application questions from context files and re
 ## Process
 
 1. Use `context/applications.md` for repeat questions such as graduation year or work authorization.
-2. Write short essay answers from real experience in Kyra's voice.
-3. If a question needs a fact that no source gives, leave it out. The browser tool then marks the application Blocked with that field.
-4. Leave voluntary demographic questions to the configured policy.
-5. Save answers as JSON: `{"<exact label>": "<answer>"}`.
+2. Claude delegates each narrative answer to Codex. First read the employer's writing instructions. If original unaided writing is required, use an eligible answer supplied by Kyra or block. In a private scratch directory give Codex the exact prompt, word limit, relevant verified facts, and a few of Kyra's own approved writing samples. Exclude contact information and secrets. Use the signed-in Codex CLI: `codex exec --ephemeral --skip-git-repo-check --sandbox read-only -o statement.txt - < brief.txt`. Request only the answer, with a direct opening that captures the question, concrete details, and no exclamation points or em dashes. If Codex is unavailable, report the handoff failure.
+3. Claude checks every claim, the word limit, and the employer's instructions. Send corrections back to Codex. Preserve the final wording through submission.
+4. If a question needs a fact that no source gives, leave it out. The browser tool then marks the application Blocked with that field.
+5. Leave voluntary demographic questions to the configured policy.
+6. Save factual answers as strings. Mark every narrative answer, including single-line fields, as `{"<exact label>": {"statement": "<final text>"}}`. The live Applicant checks the filled statement with Pangram and blocks on a failed check. Keep briefs and answers outside Git.
 
 ## Output
 
