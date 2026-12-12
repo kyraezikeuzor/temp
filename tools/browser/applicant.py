@@ -138,6 +138,8 @@ class ApplicationRunner:
         state.save(self.state_dir)
         if self.mode == "dry-run" or (self.mode == "test" and not is_test_url(url)):
             return state
+        if self.mode == "live":
+            self._check_final_statements(page, state)
         self._submit(page, state)
         return state
 
@@ -223,7 +225,7 @@ class ApplicationRunner:
     def _fill_answer(self, page, state, el, kind, label, required) -> None:
         extra = self.extra.get(label.strip().lower())
         key = answer_key_for(label)
-        value = extra if extra is not None else self.answers.get(key) if key else None
+        value = extra if extra is not None else self.answers.get(label.strip().lower()) or self.answers.get(key)
         statement = isinstance(value, dict)
         if statement:
             value = value.get("statement")
@@ -239,12 +241,45 @@ class ApplicationRunner:
             return
         self._set_value(page, state, el, kind, label, value, "question" if extra is not None else f"answer:{key}")
 
-        if self.mode == "live" and statement:
+    def _statement_snapshot(self, page, state):
+        statements = []
+        for el in self._fields(page):
+            kind = (el.get_attribute("type") or el.evaluate("e => e.tagName")).lower()
+            if kind not in ("text", "input", "textarea", "search"):
+                continue
+            value = el.input_value()
+            if not value.strip():
+                continue
+            label = _label_for(page, el)
+            key = label.strip().lower()
+            answer = self.extra.get(key)
+            if is_demographic(label):
+                continue
+            fact = self.answers.get(key) or self.answers.get(answer_key_for(label))
+            if not fact and answer_key_for(label) == "full name":
+                fact = " ".join(self.answers.get(part, "") for part in ("first name", "last name")).strip()
+            if not isinstance(answer, dict) and value == fact:
+                continue
+            expected = answer.get("statement") if isinstance(answer, dict) else answer
+            if expected != value:
+                self._block(page, state, "unverified_text",
+                            "unexpected text in the final form; verify the field before retrying", field=label)
+            # A bare string in a custom text field is subject to the same gate as a marked statement.
+            statements.append((label, value))
+        return statements
+
+    def _check_final_statements(self, page, state):
+        statements = self._statement_snapshot(page, state)
+        for label, text in statements:
             try:
-                score = check_statement(el.input_value())
+                score = check_statement(text)
             except CheckFailed as exc:
                 self._block(page, state, "writing_check", str(exc), field=label)
-            state.filled[-1]["pangram_fraction_human"] = score
+            for entry in state.filled:
+                if entry["label"] == label:
+                    entry["pangram_fraction_human"] = score
+        if statements != self._statement_snapshot(page, state):
+            self._block(page, state, "unverified_text", "the form text changed during the writing check")
 
     def _set_value(self, page, state, el, kind, label, value, source) -> None:
         if kind == "select":

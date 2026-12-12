@@ -188,3 +188,45 @@ def test_page_without_fields_blocks(tmp_path, resume, page):
     with pytest.raises(Blocked) as err:
         runner(tmp_path, resume, mode="dry-run").run(page, "app-empty", url("empty.html"))
     assert err.value.reason == "unsupported_step"
+
+
+@pytest.mark.parametrize("kind", ["textarea", "text"])
+@pytest.mark.parametrize("wrapped", [True, False])
+def test_final_writing_gate_covers_plain_and_structured_answers(tmp_path, monkeypatch, kind, wrapped):
+    from unittest.mock import Mock
+    from tools.browser import applicant
+
+    label, text = "Tell us about a project", "My final wording."
+    value = {"statement": text} if wrapped else text
+    r = runner(tmp_path, "", mode="live", extra_answers={label: value})
+    state = applicant.ApplicationState("gate", "about:blank", filled=[{"label": label}])
+    element = Mock()
+    element.get_attribute.return_value = kind
+    element.input_value.return_value = text
+    monkeypatch.setattr(r, "_fields", lambda page: [element])
+    monkeypatch.setattr(applicant, "_label_for", lambda page, el: label)
+    check = Mock(return_value=.95)
+    monkeypatch.setattr(applicant, "check_statement", check)
+    r._check_final_statements(Mock(), state)
+    check.assert_called_once_with(text)
+    assert state.filled[0]["pangram_fraction_human"] == .95
+    check.side_effect = applicant.CheckFailed("below threshold")
+    with pytest.raises(Blocked) as err:
+        r._check_final_statements(Mock(), state)
+    assert err.value.reason == "writing_check"
+
+
+def test_final_gate_keeps_known_contact_facts_private(tmp_path, monkeypatch):
+    from unittest.mock import Mock
+    from tools.browser import applicant
+
+    r = runner(tmp_path, "", mode="live")
+    element = Mock()
+    element.get_attribute.return_value = "text"
+    element.input_value.return_value = ANSWERS["email"]
+    monkeypatch.setattr(r, "_fields", lambda page: [element])
+    monkeypatch.setattr(applicant, "_label_for", lambda page, el: "Email")
+    check = Mock()
+    monkeypatch.setattr(applicant, "check_statement", check)
+    r._check_final_statements(Mock(), applicant.ApplicationState("gate", "about:blank"))
+    check.assert_not_called()

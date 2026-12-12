@@ -31,7 +31,7 @@ Write truthful answers to custom application questions from context files and re
 3. Claude checks every claim, the word limit, and the employer's instructions. Send corrections back to Codex. Preserve the final wording through submission.
 4. If a question needs a fact that no source gives, leave it out. The browser tool then marks the application Blocked with that field.
 5. Leave voluntary demographic questions to the configured policy.
-6. Save factual answers as strings. Mark every narrative answer, including single-line fields, as `{"<exact label>": {"statement": "<final text>"}}`. The live Applicant checks the filled statement with Pangram and blocks on a failed check. Keep briefs and answers outside Git.
+6. Save factual answers as strings. Mark every narrative answer, including single-line fields, as `{"<exact label>": {"statement": "<final text>"}}`. Before submission Applicant checks the final text of every custom free-text answer, including legacy plain strings. Store repeatable factual text under its exact field label in private runner context when needed. Verified facts and selection fields do not need a writing score. Keep briefs and answers outside Git.
 
 ## Output
 

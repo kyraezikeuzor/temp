@@ -46,6 +46,9 @@ class Blocked(PersonalAIError):
         "unsupported_step",
         "demographics_not_configured",
         "live_submission_disabled",
+        "invalid_statement",
+        "unverified_text",
+        "writing_check",
         "error",
     )
 
