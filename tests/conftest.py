@@ -12,8 +12,7 @@ DB_ENV = {
     "NOTION_RESOURCES_DB": "db-resources",
     "NOTION_APPLICATIONS_DB": "db-applications",
     "NOTION_ASSIGNMENTS_DB": "db-assignments",
-    "NOTION_MEMORIES_DB": "db-memories",
-    "NOTION_LEARNING_MEMORY_DB": "db-learning",
+    "NOTION_REVIEWS_DB": "db-reviews",
 }
 
 

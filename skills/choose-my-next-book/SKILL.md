@@ -22,7 +22,7 @@ Notice stalled books and recommend one book to focus on, without reading pressur
 ## Inputs
 
 - Books database.
-- Recent book memories.
+- Books History lines.
 
 ## Process
 

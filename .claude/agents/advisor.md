@@ -11,6 +11,5 @@ Skills this agent uses:
 - skills/review-my-job-search/SKILL.md
 - skills/recommend-career-next-steps/SKILL.md
 - skills/improve-my-application-strategy/SKILL.md
-- skills/update-my-career-memory/SKILL.md
-- skills/save-an-important-memory/SKILL.md
-- skills/find-relevant-memories/SKILL.md
+- skills/update-a-record/SKILL.md
+- skills/find-related-records/SKILL.md

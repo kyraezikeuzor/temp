@@ -23,7 +23,7 @@ Write a short, specific cover letter in Kyra's voice that uses only true experie
 - Official posting.
 - `context/resume.sh`
 - `context/writing.md`
-- Relevant memories from Find Relevant Memories.
+- Related records from Find Related Records.
 
 ## Process
 
@@ -39,4 +39,4 @@ A cover letter PDF and its path.
 ## Tools
 
 - `context/writing.md`
-- `python -m tools memory find`
+- `python -m tools notion list`

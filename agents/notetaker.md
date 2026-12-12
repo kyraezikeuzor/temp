@@ -6,8 +6,7 @@ skills:
 - turn-a-meeting-into-notes
 - find-meeting-action-items
 - update-a-project-from-a-meeting
-- save-important-meeting-memories
-- save-an-important-memory
+- update-a-record
 ---
 
 # Notetaker
@@ -27,20 +26,19 @@ When a transcript or summary appears. Manual run: `python -m tools workflow run 
 ## Tools
 
 - Notion connector
-- `python -m tools memory save`
+- `python -m tools notion history`
 
 ## Outputs
 
 - Notes, decisions, and action items on the relevant Notion page.
-- Memories for qualifying milestones or lessons.
+- Qualifying milestones or lessons as dated lines on the right record.
 
 ## Skills
 
 - Turn a Meeting Into Notes (`skills/turn-a-meeting-into-notes/SKILL.md`)
 - Find Meeting Action Items (`skills/find-meeting-action-items/SKILL.md`)
 - Update a Project From a Meeting (`skills/update-a-project-from-a-meeting/SKILL.md`)
-- Save Important Meeting Memories (`skills/save-important-meeting-memories/SKILL.md`)
-- Save an Important Memory (`skills/save-an-important-memory/SKILL.md`)
+- Update a Record (`skills/update-a-record/SKILL.md`)
 
 ## Restrictions
 

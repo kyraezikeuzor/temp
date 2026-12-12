@@ -15,4 +15,4 @@ Rules:
 
 - `TODO` means Kyra has not filled it in. Agents treat it as missing and never guess.
 - No passwords, session cookies, one-time codes, API keys, or account logins.
-- Memories live in the Notion Memories database. Do not copy them here.
+- Records live in Notion. Only lasting strategy, preferences, and voice go here, as short dated lines.

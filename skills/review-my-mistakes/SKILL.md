@@ -1,6 +1,6 @@
 ---
 name: review-my-mistakes
-description: Go through recurring mistakes from Learning Memory and practice each one.
+description: Go through recurring mistakes from Reviews and practice each one.
 metadata:
   title: Review My Mistakes
   owner: teacher
@@ -12,7 +12,7 @@ Used by Teacher.
 
 ## Purpose
 
-Go through recurring mistakes from Learning Memory and practice each one.
+Go through recurring mistakes from Reviews and practice each one.
 
 ## When to Use
 
@@ -21,7 +21,7 @@ Go through recurring mistakes from Learning Memory and practice each one.
 
 ## Inputs
 
-- Learning Memory mistakes for a course.
+- Mistakes from Reviews for a course.
 
 ## Process
 
@@ -31,8 +31,8 @@ Go through recurring mistakes from Learning Memory and practice each one.
 
 ## Output
 
-A mistake review and updated Learning Memory.
+A mistake review and updated Reviews rows.
 
 ## Tools
 
-- Learning Memory
+- Reviews

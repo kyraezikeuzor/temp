@@ -23,7 +23,7 @@ Pick one Reading List item that fits Kyra's current interests or writing, help h
 
 - Notion Reading List.
 - `context/writing.md`
-- Recent memories.
+- Related Resources rows and their History.
 
 ## Process
 
