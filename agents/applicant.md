@@ -7,8 +7,6 @@ skills:
 - tailor-a-resume
 - write-a-cover-letter
 - answer-application-questions
-- upload-application-documents
-- record-an-application
 - find-related-records
 ---
 
@@ -48,8 +46,6 @@ When an opportunity has Decision Apply and no Stage. The Recruiter workflow runs
 - Tailor a Resume (`skills/tailor-a-resume/SKILL.md`)
 - Write a Cover Letter (`skills/write-a-cover-letter/SKILL.md`)
 - Answer Application Questions (`skills/answer-application-questions/SKILL.md`)
-- Upload Application Documents (`skills/upload-application-documents/SKILL.md`)
-- Record an Application (`skills/record-an-application/SKILL.md`)
 - Find Related Records (`skills/find-related-records/SKILL.md`)
 
 ## Restrictions
