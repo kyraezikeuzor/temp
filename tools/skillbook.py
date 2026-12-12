@@ -37,10 +37,6 @@ class Skill:
         return (self.meta.get("metadata") or {}).get("title", self.slug)
 
     @property
-    def command(self) -> str | None:
-        return (self.meta.get("metadata") or {}).get("command")
-
-    @property
     def source(self) -> str | None:
         return (self.meta.get("metadata") or {}).get("source")
 

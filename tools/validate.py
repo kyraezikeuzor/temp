@@ -29,7 +29,6 @@ def validate(root: Path = ROOT) -> list[str]:
     problems: list[str] = []
     skills = load_skills(root)
     slugs = {s.slug for s in skills}
-    commands: dict[str, str] = {}
 
     for s in skills:
         where = f"skills/{s.slug}"
@@ -60,12 +59,6 @@ def validate(root: Path = ROOT) -> list[str]:
                 problems.append(f"{where}: adapted skill needs its upstream LICENSE file")
             if not s.meta.get("license"):
                 problems.append(f"{where}: adapted skill needs a license field")
-        if s.command:
-            if not re.match(r"^/[a-z]+$", s.command):
-                problems.append(f"{where}: command must look like /word")
-            if s.command in commands:
-                problems.append(f"{where}: command {s.command} already used by {commands[s.command]}")
-            commands[s.command] = s.slug
 
     agents = load_agents(root)
     for a in agents:

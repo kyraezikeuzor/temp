@@ -4,12 +4,11 @@ description: Pick one Reading List item that fits Kyra's current interests or wr
 metadata:
   title: Work Through My Reading List
   owner: shared
-  command: /read
 ---
 
 # Work Through My Reading List
 
-Shared skill. Command: `/read`.
+Shared skill.
 
 ## Purpose
 
@@ -17,7 +16,7 @@ Pick one Reading List item that fits Kyra's current interests or writing, help h
 
 ## When to Use
 
-- Kyra runs `/read`.
+- Kyra asks for it.
 
 ## Inputs
 

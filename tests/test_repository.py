@@ -32,11 +32,8 @@ def test_every_agent_has_a_workflow_and_wrapper():
         assert f"agents/{agent.slug}.md" in wrapper
 
 
-def test_spec_skill_count_and_commands():
-    skills = load_skills()
-    assert len(skills) == 43
-    commands = {s.command for s in skills if s.command}
-    assert commands == {"/brief", "/study", "/learn", "/notes", "/read", "/remember"}
+def test_spec_skill_count():
+    assert len(load_skills()) == 43
 
 
 def test_no_real_config_or_env_is_tracked():

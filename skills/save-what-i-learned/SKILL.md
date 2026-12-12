@@ -4,12 +4,11 @@ description: Turn the current academic explanation into a polished Obsidian note
 metadata:
   title: Save What I Learned
   owner: teacher
-  command: /learn
 ---
 
 # Save What I Learned
 
-Used by Teacher. Command: `/learn`.
+Used by Teacher.
 
 ## Purpose
 
@@ -17,7 +16,7 @@ Turn the current academic explanation into a polished Obsidian note in the corre
 
 ## When to Use
 
-- Kyra runs `/learn`.
+- Kyra asks for it.
 
 ## Inputs
 

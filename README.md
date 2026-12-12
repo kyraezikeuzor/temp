@@ -13,10 +13,10 @@ A private assistant system that does recurring work in the background. It runs t
 | Advisor | Sunday | A short weekly career review. |
 | Mentor | Around Curious Cardinals sessions | Agendas before, notes and next steps after. |
 | Notetaker | When a transcript appears | Notes, decisions, and action items on the right Notion page. |
-| Assistant | `/brief` | What needs attention today. |
-| Teacher | `/study`, `/learn`, `/notes` | Study help that remembers what you know. |
+| Assistant | On demand | What needs attention today. |
+| Teacher | On demand | Study help that remembers what you know. |
 
-Other commands: `/read` works through your Reading List. `/remember` adds something important to the record it belongs to.
+Ask in plain language. The runner picks the agent or skill from what you say.
 
 ## Setup
 
@@ -109,7 +109,7 @@ A Blocked application keeps a screenshot and the reason in its History field: a 
 
 ## Using Claude or Codex
 
-- **Claude** reads `CLAUDE.md`, skills in `.claude/skills/`, agents in `.claude/agents/`, and commands in `.claude/commands/`.
+- **Claude** reads `CLAUDE.md`, skills in `.claude/skills/`, and agents in `.claude/agents/`.
 - **Codex** reads `AGENTS.md` and skills in `.agents/skills/`.
 
 Both point to the same files in `skills/` and `agents/`. After you add or rename a skill, run:

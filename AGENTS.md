@@ -51,23 +51,8 @@ python -m tools workflow list | schedule | run <name> [--live] [--runner claude|
 | Advisor | Sunday | `agents/advisor.md` |
 | Mentor | Before and after each Curious Cardinals session | `agents/mentor.md` |
 | Notetaker | When a transcript or summary appears | `agents/notetaker.md` |
-| Assistant | On demand, `/brief` | `agents/assistant.md` |
+| Assistant | On demand | `agents/assistant.md` |
 | Teacher | On demand | `agents/teacher.md` |
-
-## Commands
-
-A command is a short name for an on-demand skill. When Kyra types one, open the skill file and follow it. Codex has no project command files, so use this table.
-
-<!-- commands:start -->
-| Command | Skill | File |
-| --- | --- | --- |
-| `/brief` | Prepare My Daily Briefing | `skills/prepare-my-daily-briefing/SKILL.md` |
-| `/learn` | Save What I Learned | `skills/save-what-i-learned/SKILL.md` |
-| `/notes` | Upload My Handwritten Notes | `skills/upload-my-handwritten-notes/SKILL.md` |
-| `/read` | Work Through My Reading List | `skills/work-through-my-reading-list/SKILL.md` |
-| `/remember` | Update a Record | `skills/update-a-record/SKILL.md` |
-| `/study` | Plan a Study Session | `skills/plan-a-study-session/SKILL.md` |
-<!-- commands:end -->
 
 ## Git Authorship
 

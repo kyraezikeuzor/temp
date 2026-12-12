@@ -4,12 +4,11 @@ description: Save phone scans of paper notes to the correct Obsidian class folde
 metadata:
   title: Upload My Handwritten Notes
   owner: teacher
-  command: /notes
 ---
 
 # Upload My Handwritten Notes
 
-Used by Teacher. Command: `/notes`.
+Used by Teacher.
 
 ## Purpose
 
@@ -17,7 +16,7 @@ Save phone scans of paper notes to the correct Obsidian class folder with a sear
 
 ## When to Use
 
-- Kyra runs `/notes` with photos or scans.
+- Kyra shares photos or scans of her notes.
 
 ## Inputs
 

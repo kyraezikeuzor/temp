@@ -4,12 +4,11 @@ description: 'Give Kyra a short overview of what needs attention today: deadline
 metadata:
   title: Prepare My Daily Briefing
   owner: assistant
-  command: /brief
 ---
 
 # Prepare My Daily Briefing
 
-Used by Assistant. Command: `/brief`.
+Used by Assistant.
 
 ## Purpose
 
@@ -17,7 +16,7 @@ Give Kyra a short overview of what needs attention today: deadlines, assignments
 
 ## When to Use
 
-- Kyra runs `/brief`.
+- Kyra asks for it.
 - A runner schedules a briefing.
 
 ## Inputs
