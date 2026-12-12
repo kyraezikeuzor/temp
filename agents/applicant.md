@@ -30,7 +30,7 @@ When an opportunity has Decision Apply and no Stage. The Recruiter workflow runs
 
 ## Tools
 
-- `python -m tools apply` (Playwright)
+- `python -m tools apply` (Playwright, in the Applicant's own persistent browser profile)
 - `python -m tools notion history`
 - `python -m tools notion set`
 - `python -m tools notion list`
@@ -52,6 +52,7 @@ When an opportunity has Decision Apply and no Stage. The Recruiter workflow runs
 
 - Never invent qualifications, dates, employment history, work authorization, demographic information, or personal facts.
 - Use truthful defaults from `context/applications.md` only.
+- Use one persistent browser profile from start to submission. Check that the résumé can be read and uploaded before filling, and that the review page shows it before submitting. Submit once.
 - Block only for missing facts, assessments, CAPTCHAs, login verification, or another step that cannot be done truthfully and reliably.
 - Live submission stays off until `applicant.live_submission_enabled` is true and the demographic policy is set.
 - Do not keep a separate activity log. History is the record.
