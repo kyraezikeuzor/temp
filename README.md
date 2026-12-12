@@ -43,7 +43,7 @@ cp .env.example .env
 Your Books, Media, Resources, Applications, and Assignments columns are already mapped in `config.example.yaml`. Applications and Assignments already have the extra columns the agents need.
 
 1. Create a Notion integration at notion.so/my-integrations.
-2. Share each database with the integration: Books, Media, Resources, Applications, Assignments, and Reviews.
+2. Share each database with the integration: Books, Media, Resources, Applications, Assignments, Projects, Writing, and Reviews.
 3. Copy each database ID into `.env`. The ID is the 32-character part of the database link.
 4. Check it:
 
