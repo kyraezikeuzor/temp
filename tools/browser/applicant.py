@@ -131,7 +131,7 @@ class ApplicationRunner:
             page.wait_for_load_state("networkidle", timeout=20000)
         except Exception:
             pass                                    # a page that never goes idle is checked as it is
-        self._check_blockers(page, state)
+        self._wait_for_verification(page, state)
         self._fill(page, state)
         state.step = "filled"
         state.screenshots.append(self._screenshot(page, application_id, "filled"))
@@ -161,6 +161,43 @@ class ApplicationRunner:
         state.blocked = {"reason": reason, "message": message, "screenshot": shot, **details}
         state.save(self.state_dir)
         raise Blocked(reason, message, screenshot=shot, **details)
+
+    def _wait_for_verification(self, page, state):
+        import sys
+
+        while True:
+            try:
+                self._check_blockers(page, state)
+                state.blocked = None
+                state.step = "new"
+                state.save(self.state_dir)
+                return
+            except Blocked as exc:
+                if exc.reason not in ("captcha", "login_verification"):
+                    raise
+                if not getattr(self, "interactive", False):
+                    raise
+                if not sys.stdin.isatty():
+                    raise
+
+                print("\a", end="", flush=True)
+                print("\nHuman verification required.")
+                print(exc.message)
+                print("If no challenge is visible, the site may")
+                print("use invisible CAPTCHA infrastructure.")
+                print("In that case, finish the form manually")
+                print("or press q to cancel.")
+                print("The browser will remain open.")
+                print("Complete verification manually in the browser.")
+                try:
+                    choice = input(
+                        "Press Enter to recheck, or q to cancel: "
+                    )
+                except (EOFError, KeyboardInterrupt):
+                    raise exc
+
+                if choice.strip().lower() == "q":
+                    raise
 
     def _check_blockers(self, page, state: ApplicationState) -> None:
         text = page.inner_text("body")
