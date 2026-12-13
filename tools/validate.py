@@ -101,7 +101,7 @@ def validate(root: Path = ROOT) -> list[str]:
         problems.append(f"adapters out of date ({note}); run python -m tools sync-adapters")
 
     for path in root.rglob("*"):
-        if ".git" in path.parts or path.is_symlink() or not path.is_file() or path.suffix in (".png", ".pyc"):
+        if any(part in (".git", ".venv", "venv") for part in path.relative_to(root).parts) or path.is_symlink() or not path.is_file() or path.suffix in (".png", ".pyc"):
             continue
         if path.name in ("config.yaml", ".env") or "/.state/" in str(path):
             continue

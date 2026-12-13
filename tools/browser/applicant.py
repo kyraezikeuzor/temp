@@ -156,7 +156,8 @@ class ApplicationRunner:
         shot = self._screenshot(page, state.application_id, f"blocked-{reason}") if screenshot else None
         if shot:
             state.screenshots.append(shot)
-        state.step = "blocked"
+        if state.step not in ("submitted", "confirmed"):
+            state.step = "blocked"
         state.blocked = {"reason": reason, "message": message, "screenshot": shot, **details}
         state.save(self.state_dir)
         raise Blocked(reason, message, screenshot=shot, **details)
