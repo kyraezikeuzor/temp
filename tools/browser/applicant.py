@@ -202,7 +202,6 @@ class ApplicationRunner:
         state.save(self.state_dir)
         raise Blocked(reason, message, screenshot=shot, **details)
 
-<<<<<<< HEAD
     def _preflight(self, page, state: ApplicationState) -> None:
         """Before filling anything, prove this runner can read the résumé and upload it."""
         path = self.documents.get("resume")
@@ -255,7 +254,7 @@ class ApplicationRunner:
                         field="resume")
         state.checks.append(f"review: résumé {held['name']} selected and uploaded")
         state.save(self.state_dir)
-=======
+
     def _wait_for_verification(self, page, state):
         import sys
 
@@ -292,7 +291,6 @@ class ApplicationRunner:
 
                 if choice.strip().lower() == "q":
                     raise
->>>>>>> applicant-improvements
 
     def _check_blockers(self, page, state: ApplicationState) -> None:
         text = page.inner_text("body")
