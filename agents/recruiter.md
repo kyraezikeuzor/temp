@@ -26,7 +26,7 @@ Every weekday morning. The career review runs on Sundays. Manual runs: `python -
 
 - `context/career.md`, including Recruiter Guidance.
 - `context/writing.md`, for writing venues.
-- `context/resume.sh`
+- Kyra's resume: https://www.kyraezikeuzor.com/resume.pdf
 - `context/applications.md`
 - The Applications database.
 
