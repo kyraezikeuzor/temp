@@ -83,6 +83,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--mode", choices=["dry-run", "test", "live"], default="dry-run")
     p.add_argument("--url", help="override the record's official link, e.g. a test page")
     p.add_argument("--resume", help="path to the tailored resume PDF")
+    p.add_argument("--interactive", action="store_true")
     p.add_argument("--cover-letter", help="path to the cover letter PDF")
     p.add_argument("--answers", help="JSON file of question label -> truthful answer")
 
@@ -222,6 +223,7 @@ def _apply(args, config: Config) -> int:
         state_dir=ROOT / config.get("applicant.state_dir", ".state/applications"),
         screenshots_dir=ROOT / config.get("applicant.screenshots_dir", ".state/screenshots"),
     )
+    runner.interactive = args.interactive
     mark_applying(table, record)
     with sync_playwright() as p:
         # One persistent profile, owned by this runner, from preflight through submission.

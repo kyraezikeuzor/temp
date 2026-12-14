@@ -72,7 +72,7 @@ Book covers need no key. For movie and show posters, get a key from The Movie Da
 
 ### 6. Fill in your context
 
-Edit the files in `context/`. Every `TODO` is something agents will not guess. Put your existing `resume.sh` in `context/`.
+Edit the files in `context/`. Every `TODO` is something agents will not guess. Agents read your resume from https://www.kyraezikeuzor.com/resume.pdf, so keep the copy on your site current.
 
 `context/applications.md` holds your repeat application answers. Applicant blocks an application instead of guessing a missing answer.
 

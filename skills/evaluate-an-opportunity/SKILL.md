@@ -21,7 +21,7 @@ Check an opportunity's requirements against Kyra's real background, then decide 
 ## Inputs
 
 - Official posting.
-- `context/resume.sh`
+- Kyra's resume: https://www.kyraezikeuzor.com/resume.pdf
 - `context/career.md`, including Recruiter Guidance.
 - `context/applications.md`
 

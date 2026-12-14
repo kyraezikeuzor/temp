@@ -21,7 +21,7 @@ Write a short, specific cover letter in Kyra's voice that uses only true experie
 ## Inputs
 
 - Official posting.
-- `context/resume.sh`
+- Kyra's resume: https://www.kyraezikeuzor.com/resume.pdf
 - `context/writing.md`
 - Related records from Find Related Records.
 

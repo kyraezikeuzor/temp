@@ -22,7 +22,7 @@ Search official employer, university, lab, nonprofit, and research sources for o
 ## Inputs
 
 - `context/career.md`
-- `context/resume.sh`
+- Kyra's resume: https://www.kyraezikeuzor.com/resume.pdf
 - Recruiter Guidance in `context/career.md`.
 - `context/writing.md`, for writing venues.
 - Existing Applications records.

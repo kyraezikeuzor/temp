@@ -23,7 +23,7 @@ When an opportunity has Decision Apply and no Stage. The Recruiter workflow runs
 ## Inputs
 
 - The `apply_queue` job report: records with Decision Apply and no Stage.
-- `context/resume.sh`
+- Kyra's resume: https://www.kyraezikeuzor.com/resume.pdf
 - `context/applications.md`
 - `context/writing.md`
 - Related records.

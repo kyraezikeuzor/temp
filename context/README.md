@@ -2,9 +2,10 @@
 
 Small files that tell agents who Kyra is and how to work with her. Each file has one purpose.
 
+Kyra's resume is not kept here. Agents download the current copy from https://www.kyraezikeuzor.com/resume.pdf.
+
 | File | Contents |
 | --- | --- |
-| `resume.sh` | Kyra's resume source. Keep the existing file here. |
 | `career.md` | Role interests, industries, locations, constraints, direction, and Recruiter Guidance. |
 | `academic.md` | School, courses, research interests, study preferences. |
 | `writing.md` | Kyra's voice, preferences, and approved examples. |
