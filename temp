@@ -20,8 +20,9 @@ case "${1:-}" in
       echo "Live Applicant execution must be enabled in config.yaml and reviewed before use." >&2
     fi
     exec "$ROOT/.venv/bin/python" -m tools workflow run "$agent" $runner $live $preview ;;
+  usage) shift; exec "$ROOT/.venv/bin/python" -m tools.usage "$@" ;;
   agents) exec "$ROOT/.venv/bin/python" -m tools workflow list ;;
   validate) exec "$ROOT/.venv/bin/python" -m tools validate ;;
   schedule) exec "$ROOT/.venv/bin/python" -m tools workflow schedule ;;
-  *) echo 'Usage: temp run <agent> [--aside] [--live] | agents | validate | schedule' >&2; exit 2 ;;
+  *) echo 'Usage: temp run <agent> [--aside] [--live] | usage | agents | validate | schedule' >&2; exit 2 ;;
 esac

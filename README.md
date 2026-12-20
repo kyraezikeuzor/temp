@@ -9,6 +9,7 @@ A private assistant system that does recurring work in the background. It runs t
 | Organizer | Nightly | Fills blank fields in Books, Media, Resources, and Applications, and checks on Sundays that Notion and Drive still match. Never changes what you wrote. |
 | Recruiter | Weekday mornings, and Sunday | Finds open jobs, internships, labs, and writing venues from official sources. Adds them to Applications as Apply, Review, or Skip. On Sundays, writes a short career review. |
 | Applicant | After Recruiter marks Apply | Tailors documents, fills the form, submits, and writes the result in History. Stops as Blocked when it cannot answer truthfully. |
+| Connector | Daily, and after Applicant submits | Finds and verifies one to three people per submitted application, adds them to Contacts, and drafts outreach and follow-ups for you to send yourself. |
 | Registrar | Every morning | Keeps Assignments matched with Canvas. |
 | Notetaker | When a transcript appears, and before Curious Cardinals sessions | Notes and action items on the right Work or Projects page. Agendas and materials before each mentoring session. |
 | Assistant | On demand | What needs attention today. |
@@ -59,6 +60,7 @@ How Applications works:
 | Stage | Applicant | Applying, Blocked, Submitted, then your own Assessment, Interviewing, and so on |
 | Status | Applicant, then you | Submitted with Active means you applied and are waiting for a decision |
 | Group | Recruiter | The employer, university, lab, or program |
+| Contacts | Connector | One verified person per line: name, role, and a clickable profile link |
 
 ### 4. Connect Canvas (for Registrar)
 
@@ -139,3 +141,9 @@ The browser tests need Chromium. If the installed Playwright cannot find its bro
 ## Not Built Yet
 
 These are open on purpose: the final repository name, the scheduler and run times, live meeting recording, Apple Notes output, the Curious Cardinals connection, and personal life folders.
+
+## Usage snapshots
+
+Run `temp usage` to see local usage records for Codex and Claude. Record a balance shown in a provider's own usage interface with `temp usage set claude --remaining 40 --unit percent --bucket weekly`. Add `--reset` with an ISO timestamp including timezone when known. Each reading has an observation time and is a snapshot, not a live provider balance. Temp also records numeric usage fields returned by Codex and Claude agent runners. It does not save prompts or answers in the usage database. Runtime data lives in `.state/usage.sqlite3`, which is ignored by Git. Subscription balances unavailable through supported interfaces display as unknown.
+
+`temp usage --refresh` reads the newest structured Codex rate-limit event from local Codex session logs. It shows five-hour and weekly remaining percentages with reset times. These readings may lag the provider dashboard and do not include activity that has not reached local logs. Claude balances still require a supported provider interface or a manually entered observation.

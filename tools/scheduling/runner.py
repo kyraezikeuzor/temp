@@ -101,6 +101,8 @@ def run_workflow(name: str, config: Config, *, dry_run: bool, runner: str | None
                                       stdout=subprocess.PIPE, stderr=None)
             else:
                 done = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
+            from ..usage import record_run
+            record_run(runner or config.get("runner.default", "claude"), step["agent"], done.stdout, done.returncode)
             results.append({"step": f"agent:{step['agent']}", "exit_code": done.returncode,
                             "output": done.stdout[-4000:], "stderr": (done.stderr or "")[-1000:]})
             if done.returncode != 0:
