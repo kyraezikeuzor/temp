@@ -4,6 +4,28 @@ SCRIPT="$(readlink "$0" || printf %s "$0")"
 ROOT="$(CDPATH= cd -- "$(dirname -- "$SCRIPT")" && pwd)"
 cd "$ROOT"
 case "${1:-}" in
+  guide|help|-h|--help)
+    cat <<'GUIDE'
+Temp command guide
+
+  temp guide                         Show this guide
+  temp agents                        List available agents
+  temp run <agent>                   Run a workflow in dry-run mode
+  temp run applicant --aside         Run Applicant through Aside in dry-run mode
+  temp run <agent> --print-only      Show the agent prompt without running it
+  temp usage                         Show saved Codex and Claude usage readings
+  temp usage --refresh               Refresh Codex readings from local session logs
+  temp usage set claude --remaining N --unit percent --bucket weekly
+                                     Save a Claude balance you verified
+  temp validate                      Check Temp's repository structure
+  temp schedule                      Show configured schedule commands
+
+Use --live with temp run only when you intend an authorized live workflow.
+Applicant submission also requires applicant.live_submission_enabled in config.yaml.
+Aside may still be used as an Applicant runner. Its credits are excluded from temp usage.
+GUIDE
+    ;;
+
   run)
     shift
     agent="${1:?Usage: temp run <agent> [--aside] [--live]}"; shift
@@ -24,5 +46,5 @@ case "${1:-}" in
   agents) exec "$ROOT/.venv/bin/python" -m tools workflow list ;;
   validate) exec "$ROOT/.venv/bin/python" -m tools validate ;;
   schedule) exec "$ROOT/.venv/bin/python" -m tools workflow schedule ;;
-  *) echo 'Usage: temp run <agent> [--aside] [--live] | usage | agents | validate | schedule' >&2; exit 2 ;;
+  *) echo 'Usage: temp guide | run <agent> [--aside] [--live] | usage | agents | validate | schedule' >&2; exit 2 ;;
 esac
