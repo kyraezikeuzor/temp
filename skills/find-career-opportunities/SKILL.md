@@ -30,12 +30,12 @@ Search official employer, university, lab, nonprofit, and research sources for o
 ## Process
 
 1. Read the career context. Note role types, fields, locations, and constraints.
-2. Search official sources first: careers pages, university job boards, lab pages, and program pages. Use job boards only to find leads.
+2. Run up to five discovery workers in parallel for internship repositories, startups, established companies, general job boards, and research institutions. Include Simplify Summer 2027 Internships, startups.gallery, Direct Consideration, YC Jobs, Wellfound, Handshake, official career pages, university and research sites, and reputable directories. Directories provide leads; official postings provide final evidence.
 3. For writing, search magazine and contest pages for open calls that fit the genres and themes in `context/writing.md`. Add them with Type Publication or Contest.
-4. For each lead, open the official posting. Skip the lead if no official source exists.
+4. Combine leads, deduplicate against each other and all Applications records including archived records, then open each official posting. Skip closed roles and leads without an official application link.
 5. Run Evaluate an Opportunity.
 6. Run Add an Opportunity to Notion for each verified result.
-7. Stop after about ten strong results. Quality is more important than volume.
+7. Report discovery, duplicate, eligibility, added, submitted, and attention counts with industry, technical role, and source breakdowns. Do not cap discovery at ten leads.
 
 ## Output
 

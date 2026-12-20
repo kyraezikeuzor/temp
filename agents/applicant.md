@@ -7,6 +7,7 @@ skills:
 - tailor-a-resume
 - write-a-cover-letter
 - answer-application-questions
+- write-like-me
 - find-related-records
 ---
 
@@ -58,3 +59,5 @@ When an opportunity has Decision Apply and no Stage. The Recruiter workflow runs
 - Do not keep a separate activity log. History is the record.
 - Do not log answer values or personal data.
 - Follow `context/preferences.md` and the rules in `AGENTS.md`.
+
+Load `skills/write-like-me/SKILL.md` before drafting narrative answers or cover letters.

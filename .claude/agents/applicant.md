@@ -12,4 +12,5 @@ Skills this agent uses:
 - skills/tailor-a-resume/SKILL.md
 - skills/write-a-cover-letter/SKILL.md
 - skills/answer-application-questions/SKILL.md
+- skills/write-like-me/SKILL.md
 - skills/find-related-records/SKILL.md

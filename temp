@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+SCRIPT="$(readlink "$0" || printf %s "$0")"
+ROOT="$(CDPATH= cd -- "$(dirname -- "$SCRIPT")" && pwd)"
+cd "$ROOT"
+case "${1:-}" in
+  run)
+    shift
+    agent="${1:?Usage: temp run <agent> [--aside] [--live]}"; shift
+    runner=""; live=""; preview=""
+    for arg in "$@"; do
+      case "$arg" in
+        --aside) runner="--runner aside" ;;
+        --live) live="--live" ;;
+        --print-only) preview="--print-only" ;;
+        *) echo "Unknown option: $arg" >&2; exit 2 ;;
+      esac
+    done
+    if [ "$agent" = applicant ] && [ -n "$live" ]; then
+      echo "Live Applicant execution must be enabled in config.yaml and reviewed before use." >&2
+    fi
+    exec "$ROOT/.venv/bin/python" -m tools workflow run "$agent" $runner $live $preview ;;
+  agents) exec "$ROOT/.venv/bin/python" -m tools workflow list ;;
+  validate) exec "$ROOT/.venv/bin/python" -m tools validate ;;
+  schedule) exec "$ROOT/.venv/bin/python" -m tools workflow schedule ;;
+  *) echo 'Usage: temp run <agent> [--aside] [--live] | agents | validate | schedule' >&2; exit 2 ;;
+esac

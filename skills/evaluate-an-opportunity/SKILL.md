@@ -27,12 +27,12 @@ Check an opportunity's requirements against Kyra's real background, then decide 
 
 ## Process
 
-1. List every stated requirement: degree level, graduation year, citizenship or work authorization, location, and skills.
+1. List every stated requirement: degree level, graduation year (Kyra expects May 2029), citizenship or work authorization, technical skills, Summer 2027 availability, location, compensation, working conditions, and open status. Classify industry and technical role separately.
 2. Mark each one met, not met, or unclear. Use only facts from the context files. Write a short note for the Eligibility field.
 3. Decide:
    - Apply: open, eligible, a strong fit, and the application can be done truthfully.
    - Review: a good fit with an open question, such as an unclear requirement or an essay that needs Kyra.
-   - Skip: closed, a hard requirement not met, or a weak fit.
+   - Skip: closed, a hard requirement not met, or a weak fit. Do not skip solely because the industry is outside healthcare, biology, or AI.
 4. Give the reason in one or two sentences.
 
 ## Output

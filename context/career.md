@@ -6,6 +6,8 @@
 
 ## Industries and Fields
 
+Industry interests are not eligibility requirements. Search technical internships across all industries.
+
 - TODO
 
 ## Locations

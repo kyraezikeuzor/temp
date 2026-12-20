@@ -14,6 +14,7 @@ runner:
   commands:
     claude: ["claude", "-p", "{prompt}"]
     codex: ["codex", "exec", "{prompt}"]
+    aside: ["aside", "exec", "--json", "--title", "Temp Applicant", "{prompt}"]
 
 # Run times stay empty until you choose a runner and a scheduler.
 # Use 24-hour "HH:MM" in the timezone above.

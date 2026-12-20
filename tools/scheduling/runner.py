@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import yaml
@@ -39,7 +40,7 @@ def build_prompt(flow: dict, step: dict, dry_run: bool, report: dict | None, inp
             "LIVE. You may write through the tools in tools/ by adding --live to write commands.")
     lines = [
         f"You are running the {agent.title()} agent of Kyra's Personal AI.",
-        f"Read AGENTS.md, then agents/{agent}.md, and follow them exactly.",
+        f"Read AGENTS.md, then agents/{agent}.md, and follow them exactly. Load every listed skill that applies to this task.",
         f"Mode: {mode}",
         f"Task: {step['task'].strip()}",
     ]
@@ -84,13 +85,35 @@ def run_workflow(name: str, config: Config, *, dry_run: bool, runner: str | None
         elif "agent" in step:
             prompt = build_prompt(flow, step, dry_run, report, input_path)
             command = runner_command(config, runner, prompt)
-            if print_only or not shutil.which(command[0]):
+            if print_only:
                 results.append({"step": f"agent:{step['agent']}", "printed": True,
                                 "runner_found": bool(shutil.which(command[0])), "prompt": prompt})
                 continue
-            done = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
+            if not shutil.which(command[0]):
+                results.append({"step": f"agent:{step['agent']}", "error": "runner_not_found",
+                                "runner": command[0]})
+                return results
+            if (runner or config.get("runner.default")) == "aside":
+                print(f"Temp: starting {step['agent']} in Aside. Live progress follows:",
+                      file=sys.stderr, flush=True)
+                # Aside sends progress to stderr and final JSON to stdout.
+                done = subprocess.run(command, cwd=ROOT, text=True,
+                                      stdout=subprocess.PIPE, stderr=None)
+            else:
+                done = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
             results.append({"step": f"agent:{step['agent']}", "exit_code": done.returncode,
-                            "output": done.stdout[-4000:], "stderr": done.stderr[-1000:]})
+                            "output": done.stdout[-4000:], "stderr": (done.stderr or "")[-1000:]})
+            if done.returncode != 0:
+                return results
+            if (runner or config.get("runner.default")) == "aside":
+                try:
+                    outcome = json.loads(done.stdout)
+                except json.JSONDecodeError:
+                    results[-1]["error"] = "invalid_aside_response"
+                    return results
+                if not isinstance(outcome, dict) or not outcome.get("outcome"):
+                    results[-1]["error"] = "unverified_aside_outcome"
+                    return results
     seen = (_seen or set()) | {name}
     for follow in flow.get("then", []):
         if follow not in seen:

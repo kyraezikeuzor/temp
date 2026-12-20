@@ -189,7 +189,7 @@ def _dispatch(args) -> int:
         results = run_workflow(args.name, config, dry_run=_dry_run(args, config), runner=args.runner,
                                print_only=args.print_only, input_path=args.input)
         _print(results)
-        return 0
+        return 1 if any(x.get("error") or x.get("exit_code", 0) != 0 for x in results) else 0
     return 1
 
 

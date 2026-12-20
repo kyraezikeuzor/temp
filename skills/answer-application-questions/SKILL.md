@@ -26,12 +26,12 @@ Write truthful answers to custom application questions from context files and re
 
 ## Process
 
-1. Use `context/applications.md` for repeat questions such as graduation year or work authorization.
-2. Claude delegates each narrative answer to Codex. First read the employer's writing instructions. If original unaided writing is required, use an eligible answer supplied by Kyra or block. In a private scratch directory give Codex the exact prompt, word limit, relevant verified facts, and a few of Kyra's own approved writing samples. Exclude contact information and secrets. Use the signed-in Codex CLI: `codex exec --ephemeral --skip-git-repo-check --sandbox read-only -o statement.txt - < brief.txt`. Request only the answer, with a direct opening that captures the question, concrete details, and no exclamation points or em dashes. If Codex is unavailable, report the handoff failure.
-3. Claude checks every claim, the word limit, and the employer's instructions. Send corrections back to Codex. Preserve the final wording through submission.
-4. If a question needs a fact that no source gives, leave it out. The browser tool then marks the application Blocked with that field.
-5. Leave voluntary demographic questions to the configured policy.
-6. Save factual answers as strings. Mark every narrative answer, including single-line fields, as `{"<exact label>": {"statement": "<final text>"}}`. Before submission Applicant checks the final text of every custom free-text answer, including legacy plain strings. Store repeatable factual text under its exact field label in private runner context when needed. Verified facts and selection fields do not need a writing score. Keep briefs and answers outside Git.
+1. Read the exact question and understand the company, position, and constraints.
+2. Retrieve verified facts from career context, resume, and related records; choose the most relevant experiences.
+3. Actively load `skills/write-like-me/SKILL.md`, `context/writing.md`, and relevant approved private samples when accessible. This skill selects what to say; Write Like Me determines how to say it.
+4. Draft, compare with approved samples, and revise unnatural phrasing or unnecessary content. If private voice context is unavailable, report that limitation.
+5. Verify every claim, length limit, and application instruction. Preserve approved final wording. If original unaided writing is required, use Kyra-supplied eligible text or block.
+6. Leave unsupported facts out or block when required. Apply the configured demographic policy. Keep briefs and answers outside Git. Save factual answers as strings and narrative answers as `{"<exact label>": {"statement": "<final text>"}}`.
 
 ## Output
 
