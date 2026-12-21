@@ -1,8 +1,22 @@
 #!/bin/sh
 set -eu
-SCRIPT="$(readlink "$0" || printf %s "$0")"
+SCRIPT="$0"
+while [ -L "$SCRIPT" ]; do
+  LINK="$(readlink "$SCRIPT")"
+  case "$LINK" in
+    /*) SCRIPT="$LINK" ;;
+    *) SCRIPT="$(dirname -- "$SCRIPT")/$LINK" ;;
+  esac
+done
 ROOT="$(CDPATH= cd -- "$(dirname -- "$SCRIPT")" && pwd)"
 cd "$ROOT"
+if [ -x "$ROOT/.venv/bin/python" ]; then
+  PY="$ROOT/.venv/bin/python"
+elif command -v python3 >/dev/null 2>&1; then
+  PY="python3"
+else
+  echo "temp: no Python found. Create .venv or install python3." >&2; exit 1
+fi
 case "${1:-}" in
   guide|help|-h|--help)
     cat <<'GUIDE'
@@ -41,10 +55,10 @@ GUIDE
     if [ "$agent" = applicant ] && [ -n "$live" ]; then
       echo "Live Applicant execution must be enabled in config.yaml and reviewed before use." >&2
     fi
-    exec "$ROOT/.venv/bin/python" -m tools workflow run "$agent" $runner $live $preview ;;
-  usage) shift; exec "$ROOT/.venv/bin/python" -m tools.usage "$@" ;;
-  agents) exec "$ROOT/.venv/bin/python" -m tools workflow list ;;
-  validate) exec "$ROOT/.venv/bin/python" -m tools validate ;;
-  schedule) exec "$ROOT/.venv/bin/python" -m tools workflow schedule ;;
+    exec "$PY" -m tools workflow run "$agent" $runner $live $preview ;;
+  usage) shift; exec "$PY" -m tools.usage "$@" ;;
+  agents) exec "$PY" -m tools workflow list ;;
+  validate) exec "$PY" -m tools validate ;;
+  schedule) exec "$PY" -m tools workflow schedule ;;
   *) echo 'Usage: temp guide | run <agent> [--aside] [--live] | usage | agents | validate | schedule' >&2; exit 2 ;;
 esac
