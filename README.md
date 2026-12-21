@@ -44,7 +44,7 @@ cp .env.example .env
 Your Books, Media, Resources, Applications, and Assignments columns are already mapped in `config.example.yaml`. Applications and Assignments already have the extra columns the agents need.
 
 1. Create a Notion integration at notion.so/my-integrations.
-2. Share each database with the integration: Books, Media, Resources, Applications, Assignments, Projects, Writing, and Reviews.
+2. Share each database with the integration: Books, Media, Resources, Applications, Assignments, Tasks, Projects, Writing, and Reviews.
 3. Copy each database ID into `.env`. The ID is the 32-character part of the database link.
 4. Check it:
 
@@ -147,3 +147,27 @@ These are open on purpose: the final repository name, the scheduler and run time
 Run `temp usage` to see local usage records for Codex and Claude. Record a balance shown in a provider's own usage interface with `temp usage set claude --remaining 40 --unit percent --bucket weekly`. Add `--reset` with an ISO timestamp including timezone when known. Each reading has an observation time and is a snapshot, not a live provider balance. Temp also records numeric usage fields returned by Codex and Claude agent runners. It does not save prompts or answers in the usage database. Runtime data lives in `.state/usage.sqlite3`, which is ignored by Git. Subscription balances unavailable through supported interfaces display as unknown.
 
 `temp usage --refresh` reads the newest structured Codex rate-limit event from local Codex session logs. It shows five-hour and weekly remaining percentages with reset times. These readings may lag the provider dashboard and do not include activity that has not reached local logs. Claude balances still require a supported provider interface or a manually entered observation.
+
+## Task management
+
+Notion Tasks is the shared task list for every runner. The canonical
+`skills/task-management/SKILL.md` describes conversational capture, updates,
+and weekly reviews. There is no separate AI task store.
+
+Share your existing Tasks database with your Notion integration and set
+`NOTION_TASKS_DB` in your untracked local `.env`. Older local configurations
+can use the example mapping automatically without overwriting config.yaml.
+
+```sh
+temp tasks list
+temp tasks week
+temp tasks add "Finish project review" --type Technology --due 2026-12-27
+temp tasks add "Finish project review" --type Technology --due 2026-12-27 --live
+temp tasks update <page_id> --due 2026-12-28 --live
+temp tasks complete <page_id> --live
+```
+
+These commands use the Notion API directly, without an AI model. Add, update,
+and complete preview by default even if other workflows use live writes.
+`--live` applies the requested change. A matching existing task (including
+an archived one) is not duplicated. Dates are deadlines, not scheduled times.

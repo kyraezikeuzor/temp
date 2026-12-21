@@ -99,6 +99,16 @@ notion:
         status: {name: Status, type: status, user_authored: true}
         kind: {name: Type, type: select, user_authored: true}
         history: {name: History, type: rich_text, append_only: true}
+    tasks:
+      id_env: NOTION_TASKS_DB
+      dedupe_on: [[title]]
+      fields:
+        title: {name: Name, type: title}
+        status: {name: Status, type: status}                           # Inbox, Active, Archive
+        due: {name: Due, type: date}                                   # Date-only deadline or agreed target
+        kind: {name: Type, type: select}                               # Academic, Career, Nonprofit, Creative, Technology, Business
+        project: {name: Project, type: relation}                       # Optional existing project
+      # State is a calculated Notion formula, not a writable field.
     projects:
       id_env: NOTION_PROJECTS_DB
       dedupe_on: [[title]]

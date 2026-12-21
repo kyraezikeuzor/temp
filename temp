@@ -17,6 +17,11 @@ Temp command guide
   temp usage --refresh               Refresh Codex readings from local session logs
   temp usage set claude --remaining N --unit percent --bucket weekly
                                      Save a Claude balance you verified
+  temp tasks list                    List unfinished Notion tasks
+  temp tasks week                    List overdue and upcoming tasks
+  temp tasks add <title> [--due YYYY-MM-DD] [--live]
+  temp tasks complete <id> [--live]   Archive a task (preview by default)
+  temp tasks update <id> [options]   Change a task (preview by default)
   temp validate                      Check Temp's repository structure
   temp schedule                      Show configured schedule commands
 
@@ -42,9 +47,10 @@ GUIDE
       echo "Live Applicant execution must be enabled in config.yaml and reviewed before use." >&2
     fi
     exec "$ROOT/.venv/bin/python" -m tools workflow run "$agent" $runner $live $preview ;;
+  tasks) shift; exec "$ROOT/.venv/bin/python" -m tools.tasks "$@" ;;
   usage) shift; exec "$ROOT/.venv/bin/python" -m tools.usage "$@" ;;
   agents) exec "$ROOT/.venv/bin/python" -m tools workflow list ;;
   validate) exec "$ROOT/.venv/bin/python" -m tools validate ;;
   schedule) exec "$ROOT/.venv/bin/python" -m tools workflow schedule ;;
-  *) echo 'Usage: temp guide | run <agent> [--aside] [--live] | usage | agents | validate | schedule' >&2; exit 2 ;;
+  *) echo 'Usage: temp guide | run <agent> [--aside] [--live] | tasks | usage | agents | validate | schedule' >&2; exit 2 ;;
 esac

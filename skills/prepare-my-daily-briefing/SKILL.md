@@ -22,13 +22,14 @@ Give Kyra a short overview of what needs attention today: deadlines, assignments
 ## Inputs
 
 - Notion dashboards.
+- Tasks database.
 - Assignments database.
 - Applications database.
 - Important email, when an email connector is available.
 
 ## Process
 
-1. Read assignments due in the next seven days and anything overdue.
+1. Read Tasks due in the next seven days and anything overdue (`temp tasks week`), plus relevant assignments. Do not duplicate assignment records.
 2. Read applications with deadlines in the next fourteen days and every Blocked application.
 3. Read important email when a connector is available. Skip it when not.
 4. Group the result: Today, This Week, Needs You.
@@ -40,5 +41,6 @@ A short briefing in the current conversation.
 
 ## Tools
 
+- `temp tasks week`
 - `python -m tools notion list`
 - Email connector when available

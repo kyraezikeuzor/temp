@@ -22,10 +22,15 @@ This repository is Kyra's private, provider-neutral personal AI. Claude, Codex, 
 8. **No secrets in Git.** Tokens, database IDs, and logins come from environment variables or the runner's secret store. Never print them.
 9. **No external messages** unless a workflow explicitly allows it. No live meeting recording.
 10. **Keep output short.**
+11. **Capture commitments.** Use the shared Task Management skill when Kyra expresses a concrete commitment, changes a plan, or reports a task complete. Use Notion Tasks, not chat memory. Skip brainstorming, everyday chores, and records already owned by Assignments or Applications. Do not capture tasks during read-only or dry-run workflows unless authorized by their policy.
 
 ## Tool Commands
 
 ```sh
+temp tasks list | week                         # inspect tasks without a model
+temp tasks add "<title>" [--due YYYY-MM-DD] [--live]
+temp tasks complete <page_id> [--live]
+temp tasks update <page_id> [--title ...] [--due ...] [--status ...] [--live]
 python -m tools validate                        # check skills, agents, workflows, adapters, secrets
 python -m tools notion check                    # compare config with the real Notion columns
 python -m tools notion list <db> [--where field=value]
@@ -39,7 +44,7 @@ python -m tools apply <page_id> --mode dry-run|test|live --resume <pdf> [--cover
 python -m tools workflow list | schedule | run <name> [--live] [--runner claude|codex] [--print-only] [--input <file>]
 ```
 
-`<db>` is a logical name from `config.yaml`: `books`, `media`, `resources`, `applications`, `assignments`, `projects`, `writing`, `reviews`. JSON keys are logical field names from the same file, such as `deadline` or `group`.
+`<db>` is a logical name from `config.yaml`: `books`, `media`, `resources`, `applications`, `assignments`, `tasks`, `projects`, `writing`, `reviews`. JSON keys are logical field names from the same file, such as `deadline` or `group`.
 
 ## Agents
 
